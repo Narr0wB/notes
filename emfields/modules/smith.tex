@@ -1,0 +1,81 @@
+
+\section{Carta di Smith}
+    Ricordando la formula per il coefficiente di riflessione lungo $z$ a partire dall'impedenza normalizzata $\zeta$, si ha
+    \[
+        \Gamma = \frac{\zeta - 1}{\zeta + 1}
+    \]
+    $\Gamma$ è una trasformazione di Mobius in $\zeta$ non degenere, ovvero biettiva su $\mathbb{C}$, che trasforma il piano $\zeta$ in una struttura sovrapposta al piano $\Gamma$
+
+    % \begin{figure}[htbp]
+    %     \centering
+    %     \begin{tikzpicture}[
+    %             rline/.style={blue!70!black, thick},
+    %             xline/.style={red!70!black, thick},
+    %             axis/.style={->, >=stealth},
+    %             pt/.style={circle, fill=black, inner sep=1.3pt}
+    %         ]
+    %         Piano zeta
+    %         \begin{scope}[scale=0.85]
+    %             \fill[blue!6] (0,-2.6) rectangle (3.4,2.6);
+    %             \draw[axis] (-1.2,0) -- (3.6,0) node[below] {$r = \Re\zeta$};
+    %             \draw[axis] (0,-2.8) -- (0,2.9) node[left] {$x = \Im\zeta$};
+    %             Resistenza costante: rette verticali
+    %             \foreach \r in {0, 0.5, 1, 2} {
+    %                 \draw[rline] (\r,-2.6) -- (\r,2.6);
+    %             }
+    %             \foreach \r in {0.5, 1, 2} {
+    %                 \node[below right, font=\scriptsize, blue!70!black] at (\r,0) {$\r$};
+    %             }
+    %             Reattanza costante: rette orizzontali
+    %             \foreach \x in {0.5, 1, 2} {
+    %                 \draw[xline] (0,\x) -- (3.4,\x);
+    %                 \draw[xline] (0,-\x) -- (3.4,-\x);
+    %                 \node[left, font=\scriptsize, red!70!black] at (0,\x) {$\x$};
+    %                 \node[left, font=\scriptsize, red!70!black] at (0,-\x) {$-\x$};
+    %             }
+    %             \node[pt] at (0,0) {};
+    %             \node[pt] at (1,0) {};
+    %             \node[font=\scriptsize, below left] at (0,0) {$0$};
+    %             \node at (1.7,3.3) {Piano $\zeta$};
+    %         \end{scope}
+
+    %         Freccia della trasformazione
+    %         \draw[->, >=stealth, thick] (3.4,0.9) to[bend left=20]
+    %             node[above] {$\Gamma = \dfrac{\zeta - 1}{\zeta + 1}$} (6.1,0.9);
+
+    %         Piano Gamma
+    %         \begin{scope}[shift={(8.6,0)}, scale=2.2]
+    %             \fill[blue!6] (0,0) circle (1);
+    %             \draw[axis] (-1.3,0) -- (1.35,0) node[below] {$\Re\Gamma$};
+    %             \draw[axis] (0,-1.25) -- (0,1.3) node[left] {$\Im\Gamma$};
+    %             Resistenza costante: cerchi di centro (r/(1+r), 0) e raggio 1/(1+r)
+    %             \foreach \r in {0, 0.5, 1, 2} {
+    %                 \draw[rline] ({\r/(1+\r)},0) circle ({1/(1+\r)});
+    %             }
+    %             \foreach \r in {0.5, 1, 2} {
+    %                 \node[below right, font=\scriptsize, blue!70!black, inner sep=1pt]
+    %                     at ({(\r-1)/(\r+1)},0) {$\r$};
+    %             }
+    %             Reattanza costante: archi di centro (1, 1/x) e raggio 1/|x|
+    %             \begin{scope}
+    %                 \clip (0,0) circle (1);
+    %                 \foreach \x in {0.5, 1, 2} {
+    %                     \draw[xline] (1,{1/\x}) circle ({1/\x});
+    %                     \draw[xline] (1,{-1/\x}) circle ({1/\x});
+    %                 }
+    %             \end{scope}
+    %             \foreach \x/\ang in {0.5/126.87, 1/90, 2/53.13} {
+    %                 \node[font=\scriptsize, red!70!black] at (\ang:1.13) {$\x$};
+    %                 \node[font=\scriptsize, red!70!black] at (-\ang:1.13) {$-\x$};
+    %             }
+    %             \node[pt] at (-1,0) {};
+    %             \node[pt] at (0,0) {};
+    %             \node[pt] at (1,0) {};
+    %             \node[font=\scriptsize, above left] at (-1,0) {$-1$};
+    %             \node[font=\scriptsize, above right] at (1,0) {$1$};
+    %             \node at (0,1.5) {Piano $\Gamma$};
+    %         \end{scope}
+    %     \end{tikzpicture}
+    %     \caption{Trasformazione di Mobius dal piano $\zeta$ al piano $\Gamma$. Il semipiano $r \geq 0$ viene mappato nel disco unitario $|\Gamma| \leq 1$: le rette a resistenza costante (blu) diventano cerchi tangenti in $\Gamma = 1$, le rette a reattanza costante (rosso) diventano archi di cerchio passanti per $\Gamma = 1$. I punti $\zeta = 0$, $\zeta = 1$ e $\zeta \to \infty$ vengono mappati rispettivamente in $\Gamma = -1$, $\Gamma = 0$ e $\Gamma = 1$.}
+    %     \label{fig:smith-mobius}
+    % \end{figure}
