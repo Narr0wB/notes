@@ -225,7 +225,8 @@
             \draw (0, 0) to[short, o-o] (4.5, 0);
             \draw (4.5, 0) to[short] (4.5, 2);
             \draw (0, 0) to[open] (0, 2);
-            \draw[-latex, thick] (-1.2, 1) node[left] {$Z$} -- (0.6, 1);
+            \draw[-latex, thick] (0, 0.45) |- (0.7, 1.1);
+            \node[anchor=east] at (-0.05, 0.6) {$Z$};
 
             \draw[-latex] (-0.5, -0.6) -- (5.5, -0.6) node[right] {$z$};
             \draw (0, -0.5) -- (0, -0.7) node[below] {$-l$};
@@ -249,7 +250,8 @@
             \draw (0, 2) to[short, o-o] (4.5, 2);
             \draw (0, 0) to[short, o-o] (4.5, 0);
             \draw (0, 0) to[open] (0, 2);
-            \draw[-latex, thick] (-1.2, 1) node[left] {$Z$} -- (0.6, 1);
+            \draw[-latex, thick] (0, 0.45) |- (0.7, 1.1);
+            \node[anchor=east] at (-0.05, 0.6) {$Z$};
 
             \draw[-latex] (-0.5, -0.6) -- (5.5, -0.6) node[right] {$z$};
             \draw (0, -0.5) -- (0, -0.7) node[below] {$-l$};
@@ -274,7 +276,8 @@
             \draw (0, 0) to[short, o-o] (4.5, 0);
             \draw (4.5, 0) to[R, R=$Z_L$] (4.5, 2);
             \draw (0, 0) to[open] (0, 2);
-            \draw[-latex, thick] (-1.2, 1) node[left] {$Z$} -- (0.6, 1);
+            \draw[-latex, thick] (0, 0.45) |- (0.7, 1.1);
+            \node[anchor=east] at (-0.05, 0.6) {$Z$};
 
             \draw[-latex] (-0.5, -0.6) -- (5.5, -0.6) node[right] {$z$};
             \draw (0, -0.5) -- (0, -0.7) node[below] {$-l$};
@@ -297,7 +300,7 @@
     Tale condizione è detta condizione di \textit{carico adattato}.
 
 
-\section{Riflessione}
+\section{Riflessione e trasmissione}
     La riflessione è il fenomeno per cui un'onda progressiva in una linea di trasmissione si riflette creando un'eco, ovvero un'onda regressiva.
 
     \begin{definition}
@@ -320,10 +323,15 @@
     Ma, tenuto conto del fatto che $\Gamma^V(z) = \Gamma^V(0) e^{2jkz}$, in condizioni di carico adattato $\Gamma^V(z) = \Gamma^I(z) = 0$.
     Un altro modo di esprimere i coefficienti di riflessione di tensione e di corrente è
     \[
-        \Gamma^V(z) = \frac{V^-}{V^+} = \frac{Z(z)I(z) - Z_\infty I(z)}{Z(z)I(z) + Z_\infty I(z)} = \frac{Z(z) - Z_\infty}{Z(z) + Z_\infty}
+        \Gamma^V(z) = \frac{V^-}{V^+} = \frac{Z(z)I(z) - Z_\infty I(z)}{Z(z)I(z) + Z_\infty I(z)} = \frac{Z(z) - Z_\infty}{Z(z) + Z_\infty} = \frac{\zeta(z) - 1}{\zeta(z) + 1}
     \]
     \[
-        \Gamma^I(z) = \frac{I^-}{I^+} = \frac{Y(z)V(z) - Y_\infty V(z)}{Y(z)V(z) + Y_\infty V(z)} = \frac{Y(z) - Y_\infty}{Y(z) + Y_\infty}
+        \Gamma^I(z) = \frac{I^-}{I^+} = \frac{Y(z)V(z) - Y_\infty V(z)}{Y(z)V(z) + Y_\infty V(z)} = \frac{Y(z) - Y_\infty}{Y(z) + Y_\infty} = \frac{y(z) - 1}{y(z) + 1}
+    \]
+
+    Il coefficiente di tramisssione $T$ è definito invece come 
+    \[
+        T = \frac{V}{V^{+}} = \frac{V^+ + V^-}{V^+} = 1 + \Gamma^V
     \]
 
 

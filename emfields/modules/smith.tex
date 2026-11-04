@@ -6,76 +6,335 @@
     \]
     $\Gamma$ è una trasformazione di Mobius in $\zeta$ non degenere, ovvero biettiva su $\mathbb{C}$, che trasforma il piano $\zeta$ in una struttura sovrapposta al piano $\Gamma$
 
-    % \begin{figure}[htbp]
-    %     \centering
-    %     \begin{tikzpicture}[
-    %             rline/.style={blue!70!black, thick},
-    %             xline/.style={red!70!black, thick},
-    %             axis/.style={->, >=stealth},
-    %             pt/.style={circle, fill=black, inner sep=1.3pt}
-    %         ]
-    %         Piano zeta
-    %         \begin{scope}[scale=0.85]
-    %             \fill[blue!6] (0,-2.6) rectangle (3.4,2.6);
-    %             \draw[axis] (-1.2,0) -- (3.6,0) node[below] {$r = \Re\zeta$};
-    %             \draw[axis] (0,-2.8) -- (0,2.9) node[left] {$x = \Im\zeta$};
-    %             Resistenza costante: rette verticali
-    %             \foreach \r in {0, 0.5, 1, 2} {
-    %                 \draw[rline] (\r,-2.6) -- (\r,2.6);
-    %             }
-    %             \foreach \r in {0.5, 1, 2} {
-    %                 \node[below right, font=\scriptsize, blue!70!black] at (\r,0) {$\r$};
-    %             }
-    %             Reattanza costante: rette orizzontali
-    %             \foreach \x in {0.5, 1, 2} {
-    %                 \draw[xline] (0,\x) -- (3.4,\x);
-    %                 \draw[xline] (0,-\x) -- (3.4,-\x);
-    %                 \node[left, font=\scriptsize, red!70!black] at (0,\x) {$\x$};
-    %                 \node[left, font=\scriptsize, red!70!black] at (0,-\x) {$-\x$};
-    %             }
-    %             \node[pt] at (0,0) {};
-    %             \node[pt] at (1,0) {};
-    %             \node[font=\scriptsize, below left] at (0,0) {$0$};
-    %             \node at (1.7,3.3) {Piano $\zeta$};
-    %         \end{scope}
+    \begin{figure}[H]
+        \centering
+        \tikzset{
+            rline/.style={blue!70!black, semithick},
+            xline/.style={red!70!black, semithick},
+            axis/.style={->, >=stealth, gray},
+            region/.style={fill=blue!6},
+            pt/.style={circle, fill=black, inner sep=1.1pt},
+            ipt/.style={circle, draw=black, fill=white, inner sep=1.1pt},
+            title/.style={font=\small, anchor=south}
+        }
+        % (a) Piano zeta
+        \begin{tikzpicture}[scale=0.6, baseline=(current bounding box.center)]
+            \fill[region] (0,-2.5) rectangle (3.2,2.5);
+            \draw[axis] (-0.6,0) -- (3.4,0);
+            \draw[axis] (0,-2.7) -- (0,2.7);
+            \foreach \r in {0, 0.5, 1, 2} {
+                \draw[rline] (\r,-2.5) -- (\r,2.5);
+            }
+            \foreach \x in {0.5, 1, 2} {
+                \draw[xline] (0,\x) -- (3.2,\x);
+                \draw[xline] (0,-\x) -- (3.2,-\x);
+            }
+            \node[pt] at (0,0) {};
+            \node[pt] at (1,0) {};
+            \node[title] at (1.4,3.2) {(a) $\zeta$};
+        \end{tikzpicture}
+        $\xrightarrow{\;+1\;}$
+        % (b) Traslazione
+        \begin{tikzpicture}[scale=0.6, baseline=(current bounding box.center)]
+            \fill[region] (1,-2.5) rectangle (4.2,2.5);
+            \draw[axis] (-0.6,0) -- (4.4,0);
+            \draw[axis] (0,-2.7) -- (0,2.7);
+            \foreach \r in {0, 0.5, 1, 2} {
+                \draw[rline] ({1+\r},-2.5) -- ({1+\r},2.5);
+            }
+            \foreach \x in {0.5, 1, 2} {
+                \draw[xline] (1,\x) -- (4.2,\x);
+                \draw[xline] (1,-\x) -- (4.2,-\x);
+            }
+            \node[pt] at (1,0) {};
+            \node[pt] at (2,0) {};
+            \node[title] at (1.9,3.2) {(b) $\zeta + 1$};
+        \end{tikzpicture}
+        $\xrightarrow{\;1/(\cdot)\;}$
+        % (c) Inversione: rette -> cerchi passanti per l'origine
+        \begin{tikzpicture}[scale=1.9, baseline=(current bounding box.center)]
+            \fill[region] (0.5,0) circle (0.5);
+            \draw[axis] (-0.3,0) -- (1.25,0);
+            \draw[axis] (0,-0.85) -- (0,0.85);
+            \foreach \r in {0, 0.5, 1, 2} {
+                \draw[rline] ({1/(2*(1+\r))},0) circle ({1/(2*(1+\r))});
+            }
+            \begin{scope}
+                \clip (0.5,0) circle (0.5);
+                \foreach \x in {0.5, 1, 2} {
+                    \draw[xline] (0,{-1/(2*\x)}) circle ({1/(2*\x)});
+                    \draw[xline] (0,{1/(2*\x)}) circle ({1/(2*\x)});
+                }
+            \end{scope}
+            \node[pt] at (1,0) {};
+            \node[pt] at (0.5,0) {};
+            \node[ipt] at (0,0) {};
+            \node[title] at (0.45,1.0) {(c) $\dfrac{1}{\zeta + 1}$};
+        \end{tikzpicture}
 
-    %         Freccia della trasformazione
-    %         \draw[->, >=stealth, thick] (3.4,0.9) to[bend left=20]
-    %             node[above] {$\Gamma = \dfrac{\zeta - 1}{\zeta + 1}$} (6.1,0.9);
+        \vspace{1em}
 
-    %         Piano Gamma
-    %         \begin{scope}[shift={(8.6,0)}, scale=2.2]
-    %             \fill[blue!6] (0,0) circle (1);
-    %             \draw[axis] (-1.3,0) -- (1.35,0) node[below] {$\Re\Gamma$};
-    %             \draw[axis] (0,-1.25) -- (0,1.3) node[left] {$\Im\Gamma$};
-    %             Resistenza costante: cerchi di centro (r/(1+r), 0) e raggio 1/(1+r)
-    %             \foreach \r in {0, 0.5, 1, 2} {
-    %                 \draw[rline] ({\r/(1+\r)},0) circle ({1/(1+\r)});
-    %             }
-    %             \foreach \r in {0.5, 1, 2} {
-    %                 \node[below right, font=\scriptsize, blue!70!black, inner sep=1pt]
-    %                     at ({(\r-1)/(\r+1)},0) {$\r$};
-    %             }
-    %             Reattanza costante: archi di centro (1, 1/x) e raggio 1/|x|
-    %             \begin{scope}
-    %                 \clip (0,0) circle (1);
-    %                 \foreach \x in {0.5, 1, 2} {
-    %                     \draw[xline] (1,{1/\x}) circle ({1/\x});
-    %                     \draw[xline] (1,{-1/\x}) circle ({1/\x});
-    %                 }
-    %             \end{scope}
-    %             \foreach \x/\ang in {0.5/126.87, 1/90, 2/53.13} {
-    %                 \node[font=\scriptsize, red!70!black] at (\ang:1.13) {$\x$};
-    %                 \node[font=\scriptsize, red!70!black] at (-\ang:1.13) {$-\x$};
-    %             }
-    %             \node[pt] at (-1,0) {};
-    %             \node[pt] at (0,0) {};
-    %             \node[pt] at (1,0) {};
-    %             \node[font=\scriptsize, above left] at (-1,0) {$-1$};
-    %             \node[font=\scriptsize, above right] at (1,0) {$1$};
-    %             \node at (0,1.5) {Piano $\Gamma$};
-    %         \end{scope}
-    %     \end{tikzpicture}
-    %     \caption{Trasformazione di Mobius dal piano $\zeta$ al piano $\Gamma$. Il semipiano $r \geq 0$ viene mappato nel disco unitario $|\Gamma| \leq 1$: le rette a resistenza costante (blu) diventano cerchi tangenti in $\Gamma = 1$, le rette a reattanza costante (rosso) diventano archi di cerchio passanti per $\Gamma = 1$. I punti $\zeta = 0$, $\zeta = 1$ e $\zeta \to \infty$ vengono mappati rispettivamente in $\Gamma = -1$, $\Gamma = 0$ e $\Gamma = 1$.}
-    %     \label{fig:smith-mobius}
-    % \end{figure}
+        $\xrightarrow{\;\cdot \; (-2)\;}$
+        % (d) Rotazione di pi e scalatura di 2
+        \begin{tikzpicture}[scale=1.05, baseline=(current bounding box.center)]
+            \fill[region] (-1,0) circle (1);
+            \draw[axis] (-2.4,0) -- (0.5,0);
+            \draw[axis] (0,-1.4) -- (0,1.4);
+            \foreach \r in {0, 0.5, 1, 2} {
+                \draw[rline] ({-1/(1+\r)},0) circle ({1/(1+\r)});
+            }
+            \begin{scope}
+                \clip (-1,0) circle (1);
+                \foreach \x in {0.5, 1, 2} {
+                    \draw[xline] (0,{1/\x}) circle ({1/\x});
+                    \draw[xline] (0,{-1/\x}) circle ({1/\x});
+                }
+            \end{scope}
+            \node[pt] at (-2,0) {};
+            \node[pt] at (-1,0) {};
+            \node[ipt] at (0,0) {};
+            \node[title] at (-1,1.7) {(d) $-\dfrac{2}{\zeta + 1}$};
+        \end{tikzpicture}
+        $\xrightarrow{\;+1\;}$
+        % (e) Traslazione: piano Gamma
+        \begin{tikzpicture}[scale=1.05, baseline=(current bounding box.center)]
+            \fill[region] (0,0) circle (1);
+            \draw[axis] (-1.4,0) -- (1.5,0);
+            \draw[axis] (0,-1.4) -- (0,1.4);
+            \foreach \r in {0, 0.5, 1, 2} {
+                \draw[rline] ({\r/(1+\r)},0) circle ({1/(1+\r)});
+            }
+            \begin{scope}
+                \clip (0,0) circle (1);
+                \foreach \x in {0.5, 1, 2} {
+                    \draw[xline] (1,{1/\x}) circle ({1/\x});
+                    \draw[xline] (1,{-1/\x}) circle ({1/\x});
+                }
+            \end{scope}
+            \node[pt] at (-1,0) {};
+            \node[pt] at (0,0) {};
+            \node[ipt] at (1,0) {};
+            \node[title] at (0,1.7) {(e) $\Gamma = 1 - \dfrac{2}{\zeta + 1} = \dfrac{\zeta - 1}{\zeta + 1}$};
+        \end{tikzpicture}
+        \caption{Scomposizione della trasformazione $\Gamma = \frac{\zeta - 1}{\zeta + 1} = 1 - \frac{2}{\zeta + 1}$ in passi elementari: traslazione, inversione, rotazione di $\pi$ con scalatura di un fattore 2, traslazione. Le rette a resistenza costante $r = 0, \frac{1}{2}, 1, 2$ sono in blu, quelle a reattanza costante $x = \pm\frac{1}{2}, \pm 1, \pm 2$ in rosso; la regione ombreggiata è l'immagine del semipiano $r \geq 0$. I punti neri sono le immagini di $\zeta = 0$ e $\zeta = 1$, il punto bianco è l'immagine di $\zeta \to \infty$, che compare al passo (c) quando l'inversione porta il punto all'infinito nell'origine. Le scale dei pannelli sono diverse.}
+        \label{fig:smith-mobius-steps}
+    \end{figure}
+
+
+    \input{modules/smith_chart.tex}
+
+    Si osservi come il coefficiente di riflessione per le correnti $\Gamma_I$ è dato da
+    \[
+        \Gamma_I = \frac{y - 1}{y + 1}
+    \]
+    tale espressione rappresenta la stessa trasformazione di Mobius rappresentata nella carta di Smith, 
+    il che implica che è possibile utilizzare la stessa, a partire dall'ammettenza normalizzata, per 
+    ottenere il coefficiente di riflessione per la corrente.
+
+
+    \clearpage
+    \subsection{Andamento dell'impedenza (o ammettenza) su linee senza perdite}
+        Ricordando che, su linee senza perdite, il coefficiente di riflessione vale
+        \[
+            \Gamma(z) = \Gamma(0)e^{j2kz}, \; \textnormal{con} \; 2kz \in \mathbb{R} \implies
+            |\Gamma(z)| = |\Gamma(0)|, \; \arg(\Gamma(z)) = 2kz
+        \]
+        Di conseguenza, lungo una linea senza perdite, una volta trovato un singolo valore del coefficiente di riflessione sulla carta di Smith, è possibile trovare tutti i valori di impedenza (o ammettenza) sull'intera linea.
+
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[
+                    scale=2.8,
+                    rline/.style={blue!70!black!50, thin},
+                    xline/.style={red!70!black!50, thin},
+                    axis/.style={->, >=stealth, gray},
+                    pt/.style={circle, fill=black, inner sep=1.3pt}
+                ]
+                \draw[axis] (-1.25,0) -- (1.3,0) node[right, below] {$\Re\{\Gamma\}$};
+                \draw[axis] (0,-1.25) -- (0,1.3) node[above] {$\Im\{\Gamma\}$};
+                \foreach \r in {0.5, 1, 2} {
+                    \draw[rline] ({\r/(1+\r)},0) circle ({1/(1+\r)});
+                }
+                \begin{scope}
+                    \clip (0,0) circle (1);
+                    \foreach \x in {0.5, 1, 2} {
+                        \draw[xline] (1,{1/\x}) circle ({1/\x});
+                        \draw[xline] (1,{-1/\x}) circle ({1/\x});
+                    }
+                \end{scope}
+                \draw[thick] (0,0) circle (1);
+
+                % Gamma(0) per zeta = 1 + j: Gamma = j/(2 + j) = 0.2 + 0.4j
+                \pgfmathsetmacro{\gmag}{sqrt(0.2*0.2 + 0.4*0.4)}
+                \pgfmathsetmacro{\gang}{atan2(0.4, 0.2)}
+                \draw[green!50!black, very thick, dashed] (0,0) circle (\gmag);
+                \draw[->, >=stealth] (0,0) -- (\gang:\gmag);
+                \draw (0.12,0) arc[start angle=0, end angle=\gang, radius=0.12];
+                \node[font=\small] at ({\gang/2}:0.2) {$\varphi$};
+                \node[pt] at (\gang:\gmag) {};
+                \node[anchor=south west, font=\small, inner sep=2pt]
+                    at (\gang:\gmag) {$\Gamma(z_0)$};
+                \node[anchor=north east, font=\small, green!50!black, inner sep=1pt]
+                    at (-135:\gmag) {$|\Gamma| = |\Gamma(z_0)|$};
+            \end{tikzpicture}
+            \caption{In verde il luogo dei punti aventi modulo $|\Gamma(0)|$ permette di determinare, a seconda della fase di $\Gamma$ determinata dalla coordinata $z$, l'impedenza in $z$.}
+            \label{fig:smith-constant-gamma}
+        \end{figure}
+
+        Adottando una convenzione in cui l'asse $z$ punti verso il carico, si ha che, verso il carico, la fase del coefficiente di riflessione aumenti, muovento il punto in senso antioriario sulla circonferenza di modulo costante
+        e viceversa verso il generatore la fase diminuisce, muovendo il punto sulla circonferenza di modulo costante in senso orario.
+
+        Per quanto riguarda la fase, è possibile esprimerla in termini di \textit{lunghezza elettrica}, ovvero
+        \[
+            \arg(\Gamma(z)) = 2kz = 2 \frac{2\pi}{\lambda} z = 4 \pi \frac{z}{\lambda}
+        \]
+        La lunghezza elettrica è la coordinata $z$ normalizzata rispetto alla lunghezza d'onda della frequenza in analisi.
+
+    \subsection{Coefficiente di trasmissione nella carta di Smith e SWR}
+        Ricordando la definizione di coefficiente di trasmissione a partire dal coefficiente di riflessione
+        \[
+            T = 1 + \Gamma 
+        \]
+
+        Una volta identificato il coefficiente di riflessione sulla carta, si trova il (una versione traslata del) coefficiente di trasmissione sempre su quest'ultima congiungendo il punto $-1$ con il coefficiente di riflessione trovato
+
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[
+                    scale=2.2,
+                    rline/.style={blue!70!black!50, thin},
+                    xline/.style={red!70!black!50, thin},
+                    axis/.style={->, >=stealth, gray},
+                    pt/.style={circle, fill=black, inner sep=1.3pt}
+                ]
+                \draw[axis] (-1.25,0) -- (1.65,0) node[below] {$\Re\{\Gamma\}$};
+                \draw[axis] (0,-1.25) -- (0,1.3) node[above] {$\Im\{\Gamma\}$};
+                \foreach \r in {0.5, 1, 2} {
+                    \draw[rline] ({\r/(1+\r)},0) circle ({1/(1+\r)});
+                }
+                \begin{scope}
+                    \clip (0,0) circle (1);
+                    \foreach \x in {0.5, 1, 2} {
+                        \draw[xline] (1,{1/\x}) circle ({1/\x});
+                        \draw[xline] (1,{-1/\x}) circle ({1/\x});
+                    }
+                \end{scope}
+                \draw[thick] (0,0) circle (1);
+
+                % Stesso punto della figura precedente: Gamma = 0.2 + 0.4j, quindi T = 1.2 + 0.4j
+                \draw[gray, dashed] (0.2,0.4) -- (1.2,0.4);
+                \draw[gray, dashed] (1,0) -- (1.2,0.4);
+                \draw[->, >=stealth, thick] (0,0) -- (1,0);
+                \draw[->, >=stealth, thick] (0,0) -- (0.2,0.4);
+                \draw[->, >=stealth, very thick, green!50!black] (0,0) -- (1.2,0.4);
+                \draw[->, >=stealth, very thick, green!50!black, dashed] (-1,0) -- (0.2,0.4);
+
+                \node[pt] at (0.2,0.4) {};
+                \node[pt] at (1.2,0.4) {};
+                \node[pt] at (-1,0) {};
+                \node[pt] at (1,0) {};
+                \node[anchor=south, font=\small, inner sep=3pt] at (0.2,0.4) {$\Gamma$};
+                \node[anchor=west, font=\small, green!50!black, inner sep=3pt] at (1.2,0.4) {$T = 1 + \Gamma$};
+                \node[anchor=north east, font=\small, inner sep=2pt] at (-1,0) {$-1$};
+                \node[anchor=north west, font=\small, inner sep=2pt] at (1,0) {$1$};
+            \end{tikzpicture}
+            \caption{Il coefficiente di trasmissione come somma vettoriale traslata di $1$ e $\Gamma$ (regola del parallelogramma)}
+            \label{fig:smith-transmission}
+        \end{figure}
+
+        Si definisce lo \textit{Standing Wave Ratio} (SWR), in italiano Rapporto di Onda Stazionaria (ROS), come
+        \[
+            S = \frac{|V|_{max}}{|V|_{min}} = \frac{|T|_{max}}{|T|_{min}} = \frac{1 + |\Gamma|}{1 - |\Gamma|}
+        \]
+
+    
+\clearpage
+\section{Analisi di una linea in presenza di discontinuità}
+    In una linea di trasmissione, vi sono principalemente tre tipi di discontinuità:
+    \begin{enumerate}
+        \item Cambio di impedenza caratteristica
+        \item Elemento in parallelo 
+        \item Elemento in serie
+    \end{enumerate}
+
+    \subsection{Cambio di impedenza caratteristica}
+        Questo tipo di discontinuità consiste in una linea avente impedenza caratteristica $Z_{\infty, 1}$ la quale, oltre una determinata coordinata $z_0$, presenta una impedenza caratteristica $Z_{\infty, 2}$, diversa da quella precedente.
+
+        \begin{figure}[H]
+            \centering
+            \begin{circuitikz}
+                \draw (0, 2) to[short, o-o] (4.5, 2);
+                \draw (0, 0) to[short, o-o] (4.5, 0);
+                \draw (4.55, 2) to[short, -o] (9, 2);
+                \draw (4.55, 0) to[short, -o] (9, 0);
+
+                \node at (2, 1) {$Z_{\infty, 1}$};
+                \node at (7, 1) {$Z_{\infty, 2}$};
+
+                \draw[dashed, gray] (4.1, -0.1) -- (4.1, 2.1) node[above, black] {$B^-$};
+                \draw[dashed, gray] (4.9, -0.1) -- (4.9, 2.1) node[above, black] {$B^+$};
+
+                \draw[-latex, thick] (4.0, 0.45) |- (4.6, 1.1);
+                \draw[-latex, thick] (4.8, 0.45) |- (5.4, 1.1);
+                \node[anchor=east] at (4.05, 0.6) {$\Gamma(B^-)$};
+                \node[anchor=west] at (4.95, 0.6) {$\Gamma(B^+)$};
+
+                \draw[-latex] (-0.5, -0.6) -- (10, -0.6) node[right] {$z$};
+                \draw (4.5, -0.5) -- (4.5, -0.7) node[below] {$B = l_1$};
+                \draw (0, -0.5) -- (0, -0.7) node[below] {$A = 0$};
+                \draw (9, -0.5) -- (9, -0.7) node[below] {$C = l_1 + l_2$};
+            \end{circuitikz}
+            \label{fig:impedance-step}
+        \end{figure}
+
+        Da un punto di vista analitico in $B$ valgono le seguenti relazioni
+        \[
+            V(B^-) = V(B^+)
+        \]
+        \[
+            I(B^-) = I(B^+)
+        \]
+        Cambiano però le normalizzazioni $\zeta$ e $y$, il che implica che il coefficiente di riflessione (e di conseguenza anche il coefficiente di trasmissione) sia diverso prima e dopo la discontinuità.
+
+        Tornando indietro da $V_C$ a $V_A$
+        \[
+            V_{A} = V_C \frac{e^{jkl_2}}{1 + \Gamma_C} \frac{1 + \Gamma_{B^+}}{1 + \Gamma_{B^-}} e^{j k l_1} (1 + \Gamma_{A})
+        \]
+        Ottenendo la funzione di trasferimento
+        \[
+            \frac{V_C}{V_A} = \frac{1 + \Gamma_C}{1 + \Gamma_A} \frac{1 + \Gamma_{B^-}}{1 + \Gamma_{B^+}} e^{-jk(l_1 + l_2)}
+        \]
+
+    \subsection{Elemento parallelo}
+        Questo tipo di discontinuità consiste in un'impedenza $Z_p$ inserita in parallelo lungo la linea ad una determinata coordinata $z_0$.
+
+        \begin{figure}[H]
+            \centering
+            \begin{circuitikz}
+                \draw (0, 2) to[short, o-o] (4.5, 2);
+                \draw (0, 0) to[short, o-o] (4.5, 0);
+                \draw (4.55, 2) to[short, -o] (9, 2);
+                \draw (4.55, 0) to[short, -o] (9, 0);
+
+                \draw (4.5, 0.05) to[R, l=$Z_p$] (4.5, 1.95);
+
+                \node at (2, 1) {$Z_{\infty}$};
+                \node at (7, 1) {$Z_{\infty}$};
+
+                \node[above] at (4.1, 2.1) {$B^-$};
+                \node[above] at (4.9, 2.1) {$B^+$};
+
+                \draw[-latex] (-0.5, -0.6) -- (10, -0.6) node[right] {$z$};
+                \draw (4.5, -0.5) -- (4.5, -0.7) node[below] {$B = l_1$};
+                \draw (0, -0.5) -- (0, -0.7) node[below] {$A = 0$};
+                \draw (9, -0.5) -- (9, -0.7) node[below] {$C = l_1 + l_2$};
+            \end{circuitikz}
+            \label{fig:impedance-step}
+        \end{figure}
+
+
+    \subsection{Elemento serie}
+
+
+\clearpage
+\section{Adattatori}

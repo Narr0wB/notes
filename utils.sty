@@ -5,6 +5,7 @@
 \RequirePackage{amssymb}
 \RequirePackage{mathtools}
 \RequirePackage{titlesec}
+\RequirePackage{xcolor}
 
 \raggedbottom
 \setlength{\parindent}{0pt}
@@ -21,6 +22,7 @@
 \newcommand{\st}{\mathrel{:}}
 \newcommand{\mfrac}[2]{\displaystyle\frac{#1}{#2}}
 \newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\hl}[2][yellow!30]{{\setlength{\fboxsep}{2pt}\colorbox{#1}{$\displaystyle #2$}}}
 \newcommand{\qty}{%
   \@ifnextchar({%
     \qty@paren
