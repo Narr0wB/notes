@@ -203,6 +203,61 @@
             \]
         \end{lemma}
 
+
+    \subsection{Trasformata di segnali periodici}\label{sec:periodic_transform}
+        Sia $L^2(\mathbb{R}/T\mathbb{Z})$ lo spazio dei segnali $T$-periodici a quadrato integrabile sul periodo introdotto nella sezione \ref{def:L2-periodic}.
+        Si consideri la seguente immersione continua e iniettiva
+        \[
+            L^2(\mathbb{R}/T\mathbb{Z}) \hookrightarrow \mathcal{S}'(\mathbb{R}),
+            \; \text{dove} \;
+            \langle x, \varphi \rangle = \int_{\mathbb{R}} x(t)\, \varphi(t)\, dt,
+            \quad \varphi \in \mathcal{S}(\mathbb{R}, \mathbb{C}).
+        \]
+        Di conseguenza, dato un segnale $x \in L^2(\mathbb{R}/T\mathbb{Z})$, per il teorema della serie di Fourier (\Cref{thm:fourier_series}), vale
+        \[
+            x = \sum_{n \in \mathbb{Z}} a_{n} e^{i 2 n \pi f_{0} t} \; \text{in} \; L^2(\mathbb{R}/T\mathbb{Z})
+        \]
+        Dato che l'immersione da $L^2(\mathbb{R}/T\mathbb{Z})$ a $\mathcal{S}'$ è continua, si ha che
+        \[
+            x = \sum_{n \in \mathbb{Z}} a_{n} e^{i 2 n \pi f_{0} t} \; \text{in} \; \mathcal{S}'
+        \]
+        Segue allora che l'espressione $\mathcal{F}x$ è ben definita e dato che l'operatore di Fourier è continuo in $\mathcal{S}'$, che
+        \[
+            \mathcal{F}x = \mathcal{F} \qty{ \sum_{n \in \mathbb{Z}} a_{n} e^{i 2 n \pi f_{0} t} } 
+            = \sum_{n \in \mathbb{Z}} a_n \mathcal{F} \{ e^{i 2 n \pi f_0 t} \}
+            = \sum_{n \in \mathbb{Z}} a_n \delta(f - n f_0)
+        \]
+        
+
+    \subsection{Estensione alle distribuzioni}
+        Si consideri lo spazio di Schwartz $\mathcal{S}(\mathbb{R}, \mathbb{C}) \subset C^{\infty}(\mathbb{R}, \mathbb{C})$ di tutte le funzioni di test $\phi$ tali per cui
+        \[
+            \sup_{x \in \mathbb{R}} |x^{\alpha} \phi^{(\beta)}(x)| < \infty, \forall \alpha, \beta \in \mathbb{N}
+        \]
+
+        Il duale topologico $\mathcal{S}'$ è lo spazio dei funzionali lineari continui $T: \mathcal{S} \rightarrow \mathbb{C}$ detti \textit{distribuzioni temperate}, la cui applicazione è anche denotata come $T(\phi) := \langle T, \phi \rangle$.
+        Data una funzione localmente integrabile a crescita polinomiale $g(t)$, allora è possibile definire una \textit{distribuzione regolare} $T_g$ basata su $g$, ovvero
+        \[
+            \langle T_g, \phi \rangle := \int_{\mathbb{R}} g(t) \phi(t) dt
+        \]
+
+        \begin{lemma}
+            Se $\phi \in \mathcal{S}$ allora $\mathcal{F} \phi \in \mathcal{S}$
+        \end{lemma}
+
+        \begin{proof}
+            TODO 
+        \end{proof}
+    
+        \begin{definition}[Trasformata di una distribuzione temperata]
+            Sia $T \in \mathcal{S}'$ una distribuzione temperata.
+            Si definisce la trasformata di Fourier della distribuzione $\hat{T}$ come
+            \[
+                \langle \hat{T}, \phi \rangle = (T \circ \mathcal{F})(\phi) = \langle T, \hat{\phi} \rangle
+            \]
+        \end{definition}
+
+
     \subsection{Proprietà}
         \begin{property}[Linearità]
             $\mathcal{F}\{\alpha x + \beta y\} = \alpha \mathcal{F} x + \beta \mathcal{F} y$
@@ -326,14 +381,14 @@
         \end{proof}
 
         \begin{property}[Derivata di trasformata]
-            $\mathcal{F}\{tx\} = \frac{1}{i 2 \pi} (\mathcal{F}x)'$
+            $\mathcal{F}\{tx\} = \frac{i}{2 \pi} (\mathcal{F}x)'$
         \end{property}
         \begin{proof}
             \[
                 \mathcal{F}\{tx\} =
                 \int_{\mathbb{R}} t x(t) e^{-i 2 \pi f t} dt =
-                \frac{1}{i 2 \pi} \frac{\partial}{\partial f} \qty( \int_{\mathbb{R}} x(t) e^{-i 2 \pi f t} dt ) = 
-                \frac{1}{i 2 \pi} (\mathcal{F} x)'(f)
+                \frac{i}{2 \pi} \frac{\partial}{\partial f} \qty( \int_{\mathbb{R}} x(t) e^{-i 2 \pi f t} dt ) = 
+                \frac{i}{2 \pi} (\mathcal{F} x)'(f)
             \]
         \end{proof}
 
@@ -365,58 +420,24 @@
             Se il supporto di $\hat{x}$ è limitato, allora il supporto di $x$ è illimitato.
         \end{property}
 
-    \subsection{Estensione alle distribuzioni}
-        Si consideri lo spazio di Schwartz $\mathcal{S}(\mathbb{R}, \mathbb{C}) \subset C^{\infty}(\mathbb{R}, \mathbb{C})$ di tutte le funzioni di test $\phi$ tali per cui
-        \[
-            \sup_{x \in \mathbb{R}} |x^{\alpha} \phi^{(\beta)}(x)| < \infty, \forall \alpha, \beta \in \mathbb{N}
-        \]
-
-        Il duale topologico $\mathcal{S}'$ è lo spazio dei funzionali lineari continui $T: \mathcal{S} \rightarrow \mathbb{C}$ detti \textit{distribuzioni temperate}, la cui applicazione è anche denotata come $T(\phi) := \langle T, \phi \rangle$.
-        Data una funzione localmente integrabile a crescita polinomiale $g(t)$, allora è possibile definire una \textit{distribuzione regolare} $T_g$ basata su $g$, ovvero
-        \[
-            \langle T_g, \phi \rangle := \int_{\mathbb{R}} g(t) \phi(t) dt
-        \]
-
-        \begin{lemma}
-            Se $\phi \in \mathcal{S}$ allora $\mathcal{F} \phi \in \mathcal{S}$
-        \end{lemma}
-
-        \begin{proof}
-            TODO 
-        \end{proof}
-    
-        \begin{definition}[Trasformata di una distribuzione temperata]
-            Sia $T \in \mathcal{S}'$ una distribuzione temperata.
-            Si definisce la trasformata di Fourier della distribuzione $\hat{T}$ come
+        \begin{property}[Trasformata di un treno di delta]
+            Definito il pettine di Dirac di periodo $T_s$ come
             \[
-                \langle \hat{T}, \phi \rangle = (T \circ \mathcal{F})(\phi) = \langle T, \hat{\phi} \rangle
+                \operatorname{III}_{T_s}(t) := \sum_{n \in \mathbb{Z}} \delta(t - n T_s)
             \]
-        \end{definition}
-
-
-    \subsection{Trasformata di segnali periodici}\label{sec:periodic_transform}
-        Sia $L^2(\mathbb{R}/T\mathbb{Z})$ lo spazio dei segnali $T$-periodici a quadrato integrabile sul periodo introdotto nella sezione \ref{def:L2-periodic}.
-        Si consideri la seguente immersione continua e iniettiva
-        \[
-            L^2(\mathbb{R}/T\mathbb{Z}) \hookrightarrow \mathcal{S}'(\mathbb{R}),
-            \; \text{dove} \;
-            \langle x, \varphi \rangle = \int_{\mathbb{R}} x(t)\, \varphi(t)\, dt,
-            \quad \varphi \in \mathcal{S}(\mathbb{R}, \mathbb{C}).
-        \]
-        Di conseguenza, dato un segnale $x \in L^2(\mathbb{R}/T\mathbb{Z})$, per il teorema della serie di Fourier (\Cref{thm:fourier_series}), vale
-        \[
-            x = \sum_{n \in \mathbb{Z}} a_{n} e^{i 2 n \pi f_{0} t} \; \text{in} \; L^2(\mathbb{R}/T\mathbb{Z})
-        \]
-        Dato che l'immersione da $L^2(\mathbb{R}/T\mathbb{Z})$ a $\mathcal{S}'$ è continua, si ha che
-        \[
-            x = \sum_{n \in \mathbb{Z}} a_{n} e^{i 2 n \pi f_{0} t} \; \text{in} \; \mathcal{S}'
-        \]
-        Segue allora che l'espressione $\mathcal{F}x$ è ben definita e dato che l'operatore di Fourier è continuo in $\mathcal{S}'$, che
-        \[
-            \mathcal{F}x = \mathcal{F} \qty{ \sum_{n \in \mathbb{Z}} a_{n} e^{i 2 n \pi f_{0} t} } 
-            = \sum_{n \in \mathbb{Z}} a_n \mathcal{F} \{ e^{i 2 n \pi f_0 t} \}
-            = \sum_{n \in \mathbb{Z}} a_n \delta(f - n f_0)
-        \]
+            si osservi che $\operatorname{III}_{T_s}$ è un segnale $T_s$-periodico. 
+            Allora se ne calcolino (formalmente) i coefficienti di Fourier su un periodo centrato nell'origine
+            \[
+                a_k = \frac{1}{T_s} \int_{-\frac{T_s}{2}}^{\frac{T_s}{2}} \delta(t) e^{-i 2 \pi k f_s t} dt = \frac{1}{T_s} = f_s, \; k \in \mathbb{Z}
+            \]
+            da cui, analogamente a quanto visto in \cref{sec:periodic_transform} (con la serie che converge in $\mathcal{S}'$),
+            \[
+                \operatorname{III}_{T_s}(t) = f_s \sum_{k \in \mathbb{Z}} e^{i 2 \pi k f_s t}
+                \implies
+                \mathcal{F}\{ \operatorname{III}_{T_s} \}(f) = \sum_{k \in \mathbb{Z}} f_s \delta(f - k f_s) = f_s \operatorname{III}_{f_s}(f)
+            \]
+            ovvero la trasformata di un pettine di periodo $T_s$ è un pettine di periodo $f_s$, scalato di $f_s$.
+        \end{property}
 
 
     \subsection{Operatore di autocorrelazione}
@@ -603,7 +624,7 @@
         Se $h$ non fosse causale, si avrebbe che $\mathcal{H}\{x|_{(-\infty, t_0]}\}(t_0) \neq \mathcal{H}\{x|_{\mathbb{R}}\}(t_0)$.
 
     \subsection{Distorsione}
-        Un sistema \textbf{non} affetto da distorsione è un sistema tale per cui l'uscita, dato un segnale $x(t)$, è una versione scalata e ritardata dell'ingresso
+        Un sistema \textbf{non} affetto da distorsione è un sistema tale per cui l'uscita, dato un segnale $x(t)$, è al massimo una versione scalata e ritardata dell'ingresso
         \[
             (\mathcal{H} x)(t) = K x(t - t_0), \quad K \neq 0, t_0 \geq 0
         \]
@@ -616,15 +637,17 @@
         \begin{definition}[Distorsione di modulo]
             Un sistema $\mathcal{H}$ è affetto da distorsione di modulo qualora
             \[
-                \frac{d }{df} |H(f)| \neq 0 
+                |H(f)| \neq C 
             \]
+            con $C \in \mathbb{R}$ costante.
         \end{definition}
 
         \begin{definition}[Distorsione di fase]
             Un sistema $\mathcal{H}$ è affetto da distorsione di fase qualora
             \[
-                \frac{d}{df} \arg(H(f)) \neq K, \quad K \in \mathbb{R}
+                \arg(H(f)) \neq K f, \quad K \in \mathbb{R}
             \]
+            con $K \in \mathbb{R}$ costante.
         \end{definition}
 
 
@@ -646,31 +669,16 @@
         \[
             \tilde x = T_{s} \sum_{n \in \mathbb{Z}} x(n T_s) \delta(t - n T_s)
         \]
-        Definito il pettine di Dirac di periodo $T_s$
-        \[
-            \operatorname{III}_{T_s}(t) := \sum_{n \in \mathbb{Z}} \delta(t - n T_s)
-        \]
         e osservando che $x(t) \delta(t - n T_s) = x(n T_s) \delta(t - n T_s)$, il segnale campionato si può riscrivere come il prodotto tra $x$ e il pettine
         \[
-            \tilde x = T_s \sum_{n \in \mathbb{Z}} x(t) \delta(t - n T_s) = T_s \, x(t) \operatorname{III}_{T_s}(t)
+            \tilde x = x(t) \qty(T_s \sum_{n \in \mathbb{Z}} \delta(t - n T_s)) = T_s \, x(t) \operatorname{III}_{T_s}(t)
         \]
         Si osservi allora la trasformata di $\tilde x$: per dualità del teorema della convoluzione (P\ref{prop:conv}), la trasformata di un prodotto è la convoluzione delle trasformate, quindi
         \[
             \tilde X(f) = T_s \, \mathcal{F}\{ x \operatorname{III}_{T_s} \} = T_s \, (X * \mathcal{F}\{ \operatorname{III}_{T_s} \})
         \]
-        Rimane da calcolare la trasformata del pettine.
-        Essendo $\operatorname{III}_{T_s}$ un segnale $T_s$-periodico, se ne calcolino (formalmente) i coefficienti di Fourier su un periodo centrato nell'origine
-        \[
-            a_k = \frac{1}{T_s} \int_{-\frac{T_s}{2}}^{\frac{T_s}{2}} \delta(t) e^{-i 2 \pi k f_s t} dt = \frac{1}{T_s} = f_s, \; k \in \mathbb{Z}
-        \]
-        da cui, analogamente a quanto visto in \cref{sec:periodic_transform} (con la serie che converge in $\mathcal{S}'$),
-        \[
-            \operatorname{III}_{T_s}(t) = f_s \sum_{k \in \mathbb{Z}} e^{i 2 \pi k f_s t}
-            \implies
-            \mathcal{F}\{ \operatorname{III}_{T_s} \}(f) = f_s \sum_{k \in \mathbb{Z}} \delta(f - k f_s) = f_s \operatorname{III}_{f_s}(f)
-        \]
-        ovvero la trasformata di un pettine di periodo $T_s$ è un pettine di periodo $f_s$, scalato di $f_s$.
-        Riassemblando, e ricordando che $T_s f_s = 1$ e che $X * \delta(f - k f_s) = X(f - k f_s)$, si ottiene
+        Ricordando che la trasformata di un pettine $\operatorname{III}_{T_s}(t)$ non è altro che un secondo pettine in frequenza $f_s \operatorname{III}_{f_s}(f)$
+        e ricordando che $T_s f_s = 1$ e che $X * \delta(f - k f_s) = X(f - k f_s)$, si ottiene
         \[
             \tilde X(f) = T_s \, X(f) * f_s \sum_{k \in \mathbb{Z}} \delta(f - k f_s)
             = \sum_{k \in \mathbb{Z}} X(f) * \delta(f - k f_s)
@@ -686,6 +694,7 @@
             \]
             a patto che $f_s = \frac{1}{T_s} > 2B$.
         \end{theorem}
+
 
         \subsubsection{Aliasing}
             Il fenomeno dell'aliasing consiste nell'ottenere, da un segnale campionato, un segnale che è diverso dal segnale originale, e si ottiene quando si campiona un segnale la cui banda $B$ si estende oltre il limite di Nyquist $\frac{f_s}{2}$.
