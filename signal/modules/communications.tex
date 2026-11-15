@@ -1,2 +1,96 @@
 
-\section{}
+\section{Sistemi di trasmissione}
+    Formalmente, un sistema di trasmissione è un sistema adibito allo spostamento di informazione da uno stato A ad uno stato B.
+    Si distinguono in due grandi categorie:
+
+    \begin{itemize}
+        \item Sistemi analogici
+        \item Sistemi digitali
+    \end{itemize}
+
+    \subsection{Sistemi analogici}
+        Un sistema analogico è un sistema caratterizzato da un trasmettitore
+
+    \subsection{Sistemi digitali}
+
+
+\clearpage
+\section{Rumore termico}
+    Il rumore termico è definito come un processo casuale a media nulla che interessa la tensione di un determinato dipolo.
+
+    \begin{figure}[H]
+        \centering
+        \begin{circuitikz}
+            % Dipolo rumoroso
+            \draw (0, -0.5) to[generic, o-o, l_=$C$, v^>=$v_N(t)$] (0, 3);
+
+            \node at (1.5, 1.25) {\Large $\equiv$};
+
+            % Circuito equivalente: dipolo non rumoroso in serie a un generatore
+            \draw (2.7, -0.5) to[V, o-, l_=$v_N(t)$] (2.7, 1.25)
+                           to[generic, -o, l_=$C$] (2.7, 3);
+
+            \draw[-{Latex[length=3mm]}, thick] (4.3, 1.25) -- (5.8, 1.25);
+
+            % Grafico v_N(t)
+            \begin{scope}[xshift=7.2cm, yshift=1.25cm]
+                \draw[-latex] (0, 0) -- (6.5, 0) node[below] {$t$};
+                \draw[-latex] (0, -1.4) -- (0, 1.5) node[left] {$v_N(t)$};
+                \pgfmathsetseed{42}
+                \draw[thin] (0, 0)
+                    \foreach \x in {0.05, 0.10, ..., 6.0} {
+                        -- (\x, {0.5*rand})
+                    };
+            \end{scope}
+        \end{circuitikz}
+    \end{figure}
+
+    Sia $v_{N}(t)$ tale processo casuale. E' possibile dimostrare, nel caso in cui il dipolo sia un resistore di resistenza $R$, che lo spettro di potenza $\mathcal{P}\{v_N\}(f)$ è della forma
+    \[
+        \mathcal{P}\{v_N\}(f) = 2 R \qty[\frac{h |f|}{2} + \frac{h |f|}{e^{\frac{h |f|}{k T}} - 1}]
+    \]
+    dove $h$ è la costante di Planck e $k$ la costante di Boltzmann.
+    Il termine $\frac{h |f|}{2}$ è dovuto al principio di indeterminazione ed il termine $\frac{h |f|}{e^{\frac{h |f|}{k T}} - 1}$ è dovuto al moto termico degli elettroni.
+
+    Considerando la temperatura operativa $T \in [0, 50]^{\circ} C$ e la frequenza operativa $f \leq 100 \textnormal{GHz}$, si ha che
+    \[
+        \frac{h |f|}{2} \approx 0, \qquad e^{\frac{h |f|}{k T}} - 1 \approx \frac{h |f|}{k T} \implies
+        \mathcal{P}\{v_N\}(f) = 2 R k T
+    \]
+    il che porta ad un'espressione per calcolare la tensione media quadratica iniettata dal rumore lungo una banda $B$
+    \[
+        P_{N} = \int_{-B}^{B} \mathcal{P}\{v_N\}(f) \: df = \int_{-B}^{B} 2 R k T \: df = 4 R k T B
+    \]
+    La potenza massima che un resistore affeto da rumore termico può fornire all'esterno si ottiene quando ai capi dello stesso è posta un'impedenza $Z = Z_{g}^*$.
+    La tensione fornita diventa $v_{L} = \frac{v_{N}}{2}$ il che implica che $\mathcal{P}\{v_{L}\} = \frac{1}{4} \mathcal{P}\{v_{N}\} = \frac{R k T}{2}$.
+    Normalizzando lo spettro in W/Hz, si ha che $\mathcal{P}_{W}\{v_L\} = \frac{1}{R} \mathcal{P}\{v_L\} = \frac{kT}{2}$.
+
+
+    \begin{definition}[Temperatura equivalente di una sorgente]
+        Si consideri una sorgente di tensione reale dotata di resistenza interna $R$ e sia $P_{d}$ la potenza del rumore emesso dalla sorgente lungo una banda $B$.
+        Si definisce la temperature equivalente $T_{eq}$ il parametro $T$ in cui si dovrebbe trovare un resistore per fornire rumore la cui potenza vale $P_{d}$ lungo la banda $B$.
+        In simboli
+        \[
+            P_{d} = \int_{-B}^{B} \mathcal{P}_{N, \textnormal{sorgente}}(f) \: df = k T_{eq} B \implies T_{eq} = \frac{P_{d}}{k B}
+        \]
+    \end{definition}
+
+    \subsection{Doppi bipoli}
+        Si consideri l'effetto di un doppio bipolo LTI in tensione su una resistenza $R$ affetta da rumore termico alla temperatura $T_{0}$.
+        Si definisce il guadagno in potenza $G_{d}(f)$ come
+        \[
+            G_{d} = \frac{\mathcal{P}_{out}(f)}{\mathcal{P}_{in}(f)} = \frac{\mathcal{P}_{in}(f) |H(f)|^2}{\mathcal{P}_{in}(f)} = |H(f)|^2
+        \]
+
+        \begin{definition}[Cifra di rumore]
+            Si definisce la cifra di rumore di un doppio bipolo LTI come
+            \[
+                F(f) = \frac{\mathcal{P}_{\textnormal{reale}}}{\mathcal{P}_{out}} = 1 + \frac{\mathcal{P}_{\textnormal{interno}}(f)}{\mathcal{P}_{out}(f)}
+            \]
+        \end{definition}
+
+        Anche per i doppi dipoli LTI è possibile definire una temperatura equivalente, ovvero l'aumento di temperatura del resistore necessario ad ottenere, attraverso un doppio bipolo LTI ideale, lo stesso spettro di potenza di un doppio LTI reale.
+        Assumendo $G_{d}$ e $F$ costanti, si ottiene
+        \[
+            \mathcal{P}_{\textnormal{reale}}(f) = \frac{k T_{0}}{2} G_{d} F = \frac{k (T_{0} + T_{eq})}{2} G_{d} \implies T_{eq} = 1 + \frac{T_{eq}}{T_{0}}
+        \]
