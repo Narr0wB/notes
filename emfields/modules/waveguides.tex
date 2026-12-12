@@ -1,0 +1,123 @@
+
+\section{Introduzione}
+    Una guida d'onda è un dispositivo costituito da un'involucro di metallo conduttore con sezione trasversare cava e semplicemente connessa in grado di indirizzare energia elettromagnetica.
+    La forma della sezione della guida può variare, ma le più comuni sono le guide rettangolare e le guide circolari.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[
+            >=latex,
+            wg/.style={draw=black, very thick},
+            axis/.style={->, semithick},
+            ref/.style={gray, dashed, thin},
+            pt/.style={circle, fill=black, inner sep=1.2pt}
+        ]
+            % Parametri geometrici
+            \pgfmathsetmacro{\rectW}{3.4}      % larghezza guida rettangolare (a)
+            \pgfmathsetmacro{\rectH}{2.0}      % altezza guida rettangolare (b)
+            \pgfmathsetmacro{\axisPad}{0.4}    % sporgenza negativa degli assi cartesiani
+            \pgfmathsetmacro{\axisExt}{0.8}    % estensione positiva degli assi cartesiani
+            \pgfmathsetmacro{\px}{2.0}         % coordinata x del punto P
+            \pgfmathsetmacro{\py}{1.25}        % coordinata y del punto P
+            \pgfmathsetmacro{\gap}{1.8}        % spazio tra le due guide
+            \pgfmathsetmacro{\circR}{1.45}     % raggio guida circolare (R)
+            \pgfmathsetmacro{\polarExt}{0.65}  % estensione asse polare oltre la circonferenza
+            \pgfmathsetmacro{\pRho}{0.95}      % coordinata radiale rho del punto P
+            \pgfmathsetmacro{\pPhi}{45}        % coordinata angolare varphi del punto P (gradi)
+            \pgfmathsetmacro{\arcR}{0.45}      % raggio arco angolo varphi
+            \pgfmathsetmacro{\radAng}{-140}    % angolo freccia del raggio R (gradi)
+            \pgfmathsetmacro{\zSymR}{0.13}     % raggio simbolo asse z entrante
+
+            % Coordinate derivate
+            \pgfmathsetmacro{\xEnd}{\rectW + \axisExt}
+            \pgfmathsetmacro{\yEnd}{\rectH + \axisExt}
+            \pgfmathsetmacro{\circX}{\xEnd + \gap + \circR}
+            \pgfmathsetmacro{\circY}{\rectH/2}
+            \pgfmathsetmacro{\polarEnd}{\circR + \polarExt}
+            \pgfmathsetmacro{\halfPhi}{\pPhi/2}
+            \pgfmathsetmacro{\phiLabR}{\arcR + 0.22}
+            \pgfmathsetmacro{\zCross}{\zSymR*0.7071}
+
+            % Guida rettangolare (coordinate cartesiane)
+            \draw[wg] (0, 0) rectangle (\rectW, \rectH);
+            \draw[axis] (-\axisPad, 0) -- (\xEnd, 0) node[right] {$x$};
+            \draw[axis] (0, -\axisPad) -- (0, \yEnd) node[above] {$y$};
+
+            % Asse z entrante nel foglio
+            \draw[semithick, fill=white] (0, 0) circle (\zSymR);
+            \draw[semithick] (-\zCross, -\zCross) -- (\zCross, \zCross);
+            \draw[semithick] (-\zCross, \zCross) -- (\zCross, -\zCross);
+            \node[below left] at (-\zCross, -\zCross) {$z$};
+
+            \node[below] at (\rectW, 0) {$a$};
+            \node[left] at (0, \rectH) {$b$};
+
+            \draw[ref] (\px, \py) -- (\px, 0);
+            \draw[ref] (\px, \py) -- (0, \py);
+            \node[pt] at (\px, \py) {};
+            \node[above right, font=\small] at (\px, \py) {$P(x, y)$};
+
+            % Guida circolare (coordinate polari)
+            \begin{scope}[shift={(\circX, \circY)}]
+                \draw[wg] (0, 0) circle (\circR);
+                \draw[axis] (0, 0) -- (\polarEnd, 0) node[right] {$\varphi = 0$};
+
+                \draw[->, thin, gray!80!black] (0, 0) -- (\radAng:\circR)
+                    node[midway, above left, font=\small, black] {$R$};
+
+                \draw[axis] (0, 0) -- (\pPhi:\pRho)
+                    node[midway, above left, font=\small] {$\rho$};
+                \draw[->, thin] (\arcR, 0) arc (0:\pPhi:\arcR);
+                \node[font=\small] at (\halfPhi:\phiLabR) {$\varphi$};
+                \node[pt] at (\pPhi:\pRho) {};
+                \node[above left, font=\small] at (\pPhi:\pRho) {$P(\rho, \varphi)$};
+
+                % Asse z entrante nel foglio
+                \draw[semithick, fill=white] (0, 0) circle (\zSymR);
+                \draw[semithick] (-\zCross, -\zCross) -- (\zCross, \zCross);
+                \draw[semithick] (-\zCross, \zCross) -- (\zCross, -\zCross);
+                \node[below] at (0, -\zSymR) {$z$};
+            \end{scope}
+        \end{tikzpicture}
+        \caption{Sezione trasversale di una guida rettangolare in coordinate cartesiane e di una guida circolare in coordinate polari.}
+        \label{fig:sezioni-guide-onda}
+    \end{figure}
+
+\section{Modi di propagazione}
+    In una guida metallica senza perdite la cui sezione trasversale è omogena ed in assenza di sorgenti, le soluzioni alle equalizioni di Maxwell all'interno della guida sono deteriminabili.
+    Ogni soluzione è detta \textit{modo di propagazione} (o più velocemente \textit{modo}) e possiede una determinata frequenza, detta \textit{frequenza di taglio o critica}, oltre la quale si può propagare nella guida.
+    
+    \subsection{Modi TE}
+        I modi detti \textit{Trensverse Electric} (TE) sono i modi aventi componente $z$ del campo elettrico nulla.
+        In altre parole, il campo elettrico è perpendicolare alla direzione di propagazione.
+        Sono anche detti modi $H$.
+
+    \subsection{Modi TM}
+        I modi detti \textit{Trensverse Magnetic} (TM) sono i modi aventi componente $z$ del campo magnetico nulla.
+        In altre parole, il campo magnetico è perpendicolare alla direzione di propagazione.
+        Sono anche detti modi $E$.
+
+    \subsection{Espansione modale}
+        I campi elettrico e magnetico all'interno di una guida sono deteriminabili come combinazione lineare di autofunzioni soluzione alle equazioni di Maxwell con condizioni al contorno.
+        Infatti, i campi assumono la forma
+        \[
+            \mathbf{E}_t = \sum_{i} V_{i}(z) \mathbf{e}_{i}(x, y), \qquad \mathbf{H}_t = \sum_{i} I_{i}(z) \mathbf{h}_{i}(x, y)
+        \]
+        dove ogni indice $i$ rapprensenta un modo $(\mathbf{e}_i, \mathbf{h}_i)$ e i coefficienti $V_{i}(z), I_{i}(z)$ sono detti coefficienti di linee modali, ovvero ogni modo è schematizzabile in una linea monodimensionale le cui soluzioni sono proprio $V_{i}(z), I_{i}(z)$.
+
+\section{Linee equivalenti}
+    Nella sezione precedente abbiamo introdotto il concetto di linea equivalente per un determinato modo $(\mathbf{e}_i, \mathbf{h}_i)$, ovvero che i coefficienti $V_{i}(z), I_{i}(z)$ sono soluzioni delle equazioni del Telegrafo.
+    La costante di propagazione vale
+    \[
+        k_{i} = \sqrt{k^2 - k^{2}_{ci}}
+    \]
+    dove $k$ è un fattore che dipende da $\varepsilon$ del materiale nella sezione trasversale, mentre $k_{ci}$ è determinato completamente dalla geometria della guida $k_{ci} = \frac{2 \pi f_c}{c}$.
+    A seconda del materiale nella sezione trasversale, un determinato modo può propagarsi o meno attraverso la guida, infatti se  
+    \[
+        k > k_{ci} \implies k_{i} \in \mathbb{R}
+    \] 
+    si propaga, se invece
+    \[
+        k < k_{ci} \implies k_{i} \notin \mathbb{R}
+    \] 
+    tale modo non si propaga.

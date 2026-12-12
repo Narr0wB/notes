@@ -109,15 +109,6 @@
             b_{i} = S_{ij} a_{j} \implies S_{ij} = \frac{b_{i}}{a_{j}}
         \]
 
-    \subsection{Cambiamento del piano di riferimento}
-        E' possibile che su una porta del dispositivo vi sia connesso un'altro dispositivo oppure che vi siano presenti effetti modellabili con un dispositivo a $2$ porte.
-        Si vuole allora determinare l'effetto complessivo del dispositivo originale più il dispositivo ``extra'' connesso su una porta $k$.
-        Si osservi allora l'effetto sui coefficienti che interessano la porta $k$, ovvero
-        \[
-            S_{ik} = \frac{b_{i}}{a_{k}}, \qquad S_{kj} = \frac{b_{k}}{a_{j}}
-        \]
-        Si supponga allora di disporre della matrice $\mathbf{T}$ del 
-
 \section{Proprietà del dispositivo}
     \begin{definition}[Rapporto di riflessione]
         Si dice rapporto di riflessione ad una porta $k$ di un dispositivo la seguente espressione
@@ -200,3 +191,46 @@
             \mathbf{a}_{1}
         \end{bmatrix}
     \]
+
+    La matrice di trasmissione è utile per descrivere cascate di dispostivi, con $N$ porte in output collegate ad $N$ porte in input.
+    Infatti, si consideri due dispositivi a due porte in cascata fra di loro, ognugno con la propria matrice di trasmissione $\mathbf{T}_{1}, \mathbf{T}_{2}$.
+    Allora, l'output alla fine della cascata vale
+    \[
+        \begin{bmatrix}
+            a_{22} \\
+            b_{22}
+        \end{bmatrix} =
+        \mathbf{T}_{2}
+        \begin{bmatrix}
+            a_{12} \\
+            b_{12}
+        \end{bmatrix} =
+        \mathbf{T}_{2}
+        \mathbf{T}_{1}
+        \begin{bmatrix}
+            a_{11} \\
+            b_{11}
+        \end{bmatrix} \implies
+        \begin{bmatrix}
+            a^{eq}_{2} \\
+            b^{eq}_{2}
+        \end{bmatrix} =
+        \mathbf{T}_{eq}
+        \begin{bmatrix}
+            a_{11} \\
+            b_{11}
+        \end{bmatrix}
+    \]
+
+    % \subsection{Cambiamento del piano di riferimento}
+    %     E' possibile che su una porta del dispositivo vi sia connesso un'altro dispositivo oppure che vi siano presenti effetti modellabili con un dispositivo a $2$ porte.
+    %     Si vuole allora determinare l'effetto complessivo del dispositivo originale più il dispositivo ``extra'' connesso su una porta $k$.
+    %     Si osservi l'effetto sui coefficienti che interessano la porta $k$, ovvero
+    %     \[
+    %         S_{ik} = \frac{b_{i}}{a_{k}}, \qquad S_{kj} = \frac{b_{k}}{a_{j}}
+    %     \]
+    %     Si supponga di disporre della matrice $\mathbf{T}_{extra}$ del dispositivo connesso alla porta $k$.
+    %     Quest'ultima permette di determinare i nuovi $a_{k}, b_{k}$ a partire dall'ingresso $a^{in}_{k}$ e $b^{in}_{k}$
+    %     \[
+    %         a_{k} = T_{11} a^{in}_{k} + T_{12} b^{in}_{k}, \qquad b_{k} = T_{21} a^{in}_{k} + T_{22} b^{in}_{k}
+    %     \]
