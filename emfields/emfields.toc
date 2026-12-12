@@ -1,0 +1,32 @@
+\babel@toc {italian}{}\relax 
+\contentsline {chapter}{\numberline {1}Linee di trasmissione}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Modello con perdite}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Equazioni del Telegrafo}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Impedenza nella linea}{3}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Impedenza della linea in condizioni di corto circuito}{3}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Impedenza della linea in condizioni di circuito aperto}{3}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Impedenza della linea in condizioni di carico generico}{4}{subsection.1.3.3}%
+\contentsline {section}{\numberline {1.4}Riflessione e trasmissione}{4}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Potenza}{5}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Transitori}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Diagramma a rimbalzi}{6}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Interpretazione nel dominio della frequenza}{7}{section.2.2}%
+\contentsline {chapter}{\numberline {3}Metodi grafici}{9}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Carta di Smith}{9}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Andamento dell'impedenza (o ammettenza) su linee senza perdite}{11}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Coefficiente di trasmissione nella carta di Smith e SWR}{11}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}Analisi di una linea in presenza di discontinuità}{13}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Cambio di impedenza caratteristica}{13}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Elemento parallelo}{13}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Elemento serie}{13}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}Adattatori}{14}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Scattering}{15}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Matrice di scattering}{15}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Calcolo della matrice di scattering}{15}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Cambiamento del piano di riferimento}{16}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Proprietà del dispositivo}{16}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Simmetria}{16}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Reciprocità}{16}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Assenza di perdite}{16}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Dispositivo attivo}{16}{subsection.4.2.4}%
+\contentsline {section}{\numberline {4.3}Matrice di trasmissione}{17}{section.4.3}%

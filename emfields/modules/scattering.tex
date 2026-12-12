@@ -1,0 +1,202 @@
+
+\section{Matrice di scattering}
+    Una matrice scattering è una matrice $n \times n$ che rappresenta le relazioni lineari che sussistono in un dispositivo a $n$ porte.
+    Più precisamente, descrive i coefficienti che queste relazioni lineari assumono.
+    
+    \begin{figure}[H]
+        \centering
+        \begin{circuitikz}[>=latex, scale=0.88, every node/.style={transform shape}]
+            % Parametri geometrici
+            \pgfmathsetmacro{\boxW}{2.6}       % larghezza del blocco centrale
+            \pgfmathsetmacro{\boxH}{5.0}       % altezza del blocco centrale
+            \pgfmathsetmacro{\wireLen}{1.7}    % lunghezza dei fili delle porte
+            \pgfmathsetmacro{\portGap}{0.6}    % distanza verticale tra i due fili di una porta
+            \pgfmathsetmacro{\arrowOff}{0.3}   % distanza verticale delle frecce a_k, b_k dai fili
+            \pgfmathsetmacro{\arrowPad}{0.2}   % margine orizzontale delle frecce a_k, b_k
+            \pgfmathsetmacro{\portPad}{1.0}    % distanza dal bordo superiore/inferiore del blocco
+            \pgfmathsetmacro{\eqGap}{1.8}      % spazio tra i terminali destri e la freccia
+            \pgfmathsetmacro{\eqArrow}{1.1}    % lunghezza della freccia verso la matrice
+
+            % Coordinate derivate
+            \pgfmathsetmacro{\midY}{\boxH/2}
+            \pgfmathsetmacro{\topY}{\boxH - \portPad}
+            \pgfmathsetmacro{\botY}{\portPad}
+            \pgfmathsetmacro{\halfGap}{\portGap/2}
+            \pgfmathsetmacro{\waveOff}{\halfGap + \arrowOff}
+            \pgfmathsetmacro{\rightEnd}{\boxW + \wireLen}
+            \pgfmathsetmacro{\arrowStart}{\rightEnd + \eqGap}
+            \pgfmathsetmacro{\arrowEnd}{\arrowStart + \eqArrow}
+
+            % Corpo centrale del dispositivo a n porte
+            \draw[thick, rounded corners=6pt] (0, 0) rectangle (\boxW, \boxH);
+            \node at (\boxW/2, \midY) {$\mathbf{S}$};
+
+            % Porte a sinistra (1, 2)
+            \foreach \idx/\y in {1/\topY, 2/\botY} {
+                \draw (-\wireLen, \y + \halfGap) to[short, o-] (0, \y + \halfGap);
+                \draw (-\wireLen, \y - \halfGap) to[short, o-] (0, \y - \halfGap);
+                \draw[->] (-\wireLen + \arrowPad, \y + \waveOff) -- (-\arrowPad, \y + \waveOff)
+                    node[midway, above] {$a_{\idx}$};
+                \draw[<-] (-\wireLen + \arrowPad, \y - \waveOff) -- (-\arrowPad, \y - \waveOff)
+                    node[midway, below] {$b_{\idx}$};
+                \node[left=3pt] at (-\wireLen, \y) {Porta $\idx$};
+            }
+
+            % Porte a destra (3, n)
+            \foreach \idx/\y in {3/\topY, n/\botY} {
+                \draw (\boxW, \y + \halfGap) to[short, -o] (\rightEnd, \y + \halfGap);
+                \draw (\boxW, \y - \halfGap) to[short, -o] (\rightEnd, \y - \halfGap);
+                \draw[<-] (\boxW + \arrowPad, \y + \waveOff) -- (\rightEnd - \arrowPad, \y + \waveOff)
+                    node[midway, above] {$a_{\idx}$};
+                \draw[->] (\boxW + \arrowPad, \y - \waveOff) -- (\rightEnd - \arrowPad, \y - \waveOff)
+                    node[midway, below] {$b_{\idx}$};
+                \node[right=3pt] at (\rightEnd, \y) {Porta $\idx$};
+            }
+
+            % Ellissi tra la porta 3 e la porta n
+            \node at (\boxW + \wireLen/2, \midY + 0.05) {$\vdots$};
+
+            % Freccia e rappresentazione matriciale b = S a
+            \draw[thick, ->] (\arrowStart, \midY) -- (\arrowEnd, \midY);
+            \node[anchor=west] at (\arrowEnd + 0.2, \midY) {%
+                $\displaystyle
+                \begin{bmatrix}
+                    b_1 \\ b_2 \\ \vdots \\ b_n
+                \end{bmatrix}
+                =
+                \begin{bmatrix}
+                    S_{11} & S_{12} & \cdots & S_{1n} \\
+                    S_{21} & S_{22} & \cdots & S_{2n} \\
+                    \vdots & \vdots & \ddots & \vdots \\
+                    S_{n1} & S_{n2} & \cdots & S_{nn}
+                \end{bmatrix}
+                \begin{bmatrix}
+                    a_1 \\ a_2 \\ \vdots \\ a_n
+                \end{bmatrix}$%
+            };
+        \end{circuitikz}
+        \caption{Rappresentazione di un dispositivo a $n$ porte con onde incidenti $a_k$ e riflesse $b_k$.}
+        \label{fig:dispositivo-n-porte}
+    \end{figure}
+
+    Nel caso della linea di trasmissione, per una singola porta $k$, i misurabili sono $V_{k}, I_{k}$.
+    Si definiscano allora
+    \[
+        V^{+}_{k} = \frac{V_{k} + Z_{r} I_{k}}{2}, \qquad V^{-}_{k} = \frac{V_{k} - Z_{r} I_{k}}{2}
+    \]
+    dove $Z_{r}$ è un fattore di normalizzazione, detto \textit{impedenza di riferimento}, che permette di passare da una misura combinata di $V_{k}, I_{k}$ ad una misura progressiva $V^{+}_{k}$ ed una misura regressiva $V^{-}_{k}$.
+    Se $Z_{r}$ coincide con $Z_{\infty}$ della linea, allora $V^{+}_{k}$e $V^{-}_{k}$ sono le effetive onde progressive e regressive presenti lungo la linea.
+    Si utilizza allora la seguente convenzione per la matrice S
+    \[
+        a_{k} = \frac{V^{+}_{k}}{\sqrt{Z_{r}}}, \qquad b_{k} = \frac{V^{-}_{k}}{\sqrt{Z_{r}}}
+    \]
+    Questo perchè poi si ottiene
+    \[
+        \frac{1}{2} (|a|^{2} + |b|^{2}) 
+        = \frac{|V^{+}_{k}|^{2}}{2 Z_{r}} + \frac{|V^{-}_{k}|^{2}}{2 Z_{r}} 
+        = P_{k} 
+    \]
+
+    \subsection{Calcolo della matrice di scattering}
+        Si consideri un sistema ad $n$ porte, e si immagini di dover calcolare il coefficiente $S_{ij}$.
+        L'espressione alla quale è legato tale coefficiente è
+        \[
+            b_{i} = \sum_{k = 1}^{n} S_{ik} a_{k} = S_{ij} a_{j} + \sum_{k = 1, k \neq j}^{n} S_{ik} a_{k}
+        \]
+        Si supponga allora di apporte dei carichi adattati su tutte le porte $k \neq j$ e di iniettare un'onda solo su $k = j$. 
+        Si ha che $a_{k} = 0$ per tutti $k \neq j$ in quanto non vi sono più riflessioni, quindi
+        \[
+            b_{i} = S_{ij} a_{j} \implies S_{ij} = \frac{b_{i}}{a_{j}}
+        \]
+
+    \subsection{Cambiamento del piano di riferimento}
+        E' possibile che su una porta del dispositivo vi sia connesso un'altro dispositivo oppure che vi siano presenti effetti modellabili con un dispositivo a $2$ porte.
+        Si vuole allora determinare l'effetto complessivo del dispositivo originale più il dispositivo ``extra'' connesso su una porta $k$.
+        Si osservi allora l'effetto sui coefficienti che interessano la porta $k$, ovvero
+        \[
+            S_{ik} = \frac{b_{i}}{a_{k}}, \qquad S_{kj} = \frac{b_{k}}{a_{j}}
+        \]
+        Si supponga allora di disporre della matrice $\mathbf{T}$ del 
+
+\section{Proprietà del dispositivo}
+    \begin{definition}[Rapporto di riflessione]
+        Si dice rapporto di riflessione ad una porta $k$ di un dispositivo la seguente espressione
+        \[
+            S_{kk} 
+            = \frac{b_{k}}{a_{k}}
+            = \frac{V^{-}_{k}}{V^{+}_{k}}
+            = \Gamma_{k}
+        \] 
+        Il rapporto di riflessione coincide con il coefficiente di riflessione alla porta $k$.
+    \end{definition}
+
+    \subsection{Simmetria}
+        Un dispositivo a $n$ porte è detto \textit{simmetrico} qualora i rapporti di riflessione di tutte le porte siano identici fra di loro.
+        In altre parole, un dispositivo a $n$ porte è \textit{simmetrico} qualora $S_{ii} = S_{jj}$ per tutti $1 \leq i, j \leq n$.
+
+    \subsection{Reciprocità}
+        Un dispositivo a $n$ porte è detto \textit{reciproco} se, per una qualsiasi coppia di porte distinte $i, j$, si ha che
+        \[
+            S_{ij} = S_{ji}
+        \]
+        In altre parole, un dispositivo a $n$ porte è detto \textit{reciproco} se la sua matrice $\mathbf{S}$ è simmetrica.
+
+    \subsection{Assenza di perdite}
+        Un dispositivo a $n$ porte è detto \textit{senza perdite} se la sua matrice $\mathbf{S}$ è unitaria, ovvero
+        \[
+            \mathbf{S}^{-1} = \mathbf{S}^{\dagger}
+        \]
+        
+        Tale conclusione si dimostra facendo un conto sulla potenza totale in entrata del dispositivo contro la potenza totale in uscita.
+        Se il dispositivo è senza perdite, la potenza in uscita deve egualiare la potenza in entrata, ovvero
+        \[
+            \frac{1}{2} \mathbf{a}^{\dagger} \mathbf{a} = \frac{1}{2} \mathbf{b}^{\dagger} \mathbf{b} 
+            \implies \frac{1}{2} \mathbf{a}^{\dagger} \mathbf{a} - \frac{1}{2} \mathbf{a}^{\dagger} \mathbf{S}^{\dagger} \mathbf{S} \mathbf{a} = 0
+            \implies \frac{1}{2} \mathbf{a}^{\dagger} (\mathbf{1} - \mathbf{S}^{\dagger} \mathbf{S}) \mathbf{a} = 0
+            \implies \mathbf{1} - \mathbf{S}^{\dagger} \mathbf{S} = 0
+            \implies \mathbf{S}^{\dagger} \mathbf{S} = \mathbf{1}
+        \]
+
+    \subsection{Dispositivo attivo}
+        Un dispositivo a $n$ porte è detto \textit{attivo} se almeno un autovalore di $\mathbf{S}^{\dagger} \mathbf{S}$ ha modulo $> 1$.
+
+
+\section{Matrice di trasmissione}
+    La matrice di trasmissione è una matrice che descrive le relazioni lineari fra $a, b$ in maniera diversa rispetto alla matrice di scattering.
+    La matrice di trasmissione è quadrata solo per un numero pari di porte, in quanto essa ha senso se e solo se si vuole mettere in relazione $N$ porte in \textit{input} con $N$ porte in \textit{output}.
+    Formalizzando il sistema a $2N$ porte come
+    \[
+        \begin{bmatrix}
+            \mathbf{b}_{1} \\
+            \mathbf{b}_{2}
+        \end{bmatrix} =
+        \begin{bmatrix}
+            \mathbf{S}_{11} & \mathbf{S}_{12} \\
+            \mathbf{S}_{21} & \mathbf{S}_{22}
+        \end{bmatrix}
+        \begin{bmatrix}
+            \mathbf{a}_{1} \\
+            \mathbf{a}_{2}
+        \end{bmatrix}
+    \]
+
+    Riordinando le equazioni (assumendo $\mathbf{S}_{12}$ invertibile) per ottenere
+    \[
+        \begin{bmatrix}
+            \mathbf{b}_{2} \\
+            \mathbf{a}_{2}
+        \end{bmatrix} =
+        \begin{bmatrix}
+            \mathbf{S}_{22}\mathbf{S}_{12}^{-1} & \mathbf{S}_{21} - \mathbf{S}_{22}\mathbf{S}_{12}^{-1}\mathbf{S}_{11} \\
+            \mathbf{S}_{12}^{-1}                & -\mathbf{S}_{12}^{-1}\mathbf{S}_{11}
+        \end{bmatrix}
+        \begin{bmatrix}
+            \mathbf{b}_{1} \\
+            \mathbf{a}_{1}
+        \end{bmatrix}
+        = \mathbf{T}
+        \begin{bmatrix}
+            \mathbf{b}_{1} \\
+            \mathbf{a}_{1}
+        \end{bmatrix}
+    \]
