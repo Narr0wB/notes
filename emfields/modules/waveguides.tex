@@ -86,6 +86,86 @@
 \section{Modi di propagazione}
     In una guida metallica senza perdite la cui sezione trasversale è omogena ed in assenza di sorgenti, le soluzioni alle equalizioni di Maxwell all'interno della guida sono deteriminabili.
     Ogni soluzione è detta \textit{modo di propagazione} (o più velocemente \textit{modo}) e possiede una determinata frequenza, detta \textit{frequenza di taglio o critica}, oltre la quale si può propagare nella guida.
+    Osserviamo allora come determinare questi modi di propagazione.
+
+    \begin{definition}[Rotore]
+        Il rotore è un operatore differenziale definito su campi $\mathbf{A}: \mathbb{R}^{3} \rightarrow \mathbb{R}^{3}$ di classe $C^{1}$ come
+        \[
+            \nabla \times \mathbf{A} 
+            = \mathbf{u}_{x} \times \partial_{x} \mathbf{A} + \mathbf{u}_{y} \times \partial_{y} \mathbf{A} + \mathbf{u}_{z} \times \partial_{z} \mathbf{A} 
+            = \nabla_{t} \times \mathbf{A} + \mathbf{u}_{z} \times \partial_{z} \mathbf{A}
+        \]
+    \end{definition}
+
+    Sia $\mathbf E(\mathbf r,t)$ il campo elettrico (reale) nel dominio del tempo, e
+    supponiamo che per ogni $\mathbf r$ la funzione $t\mapsto\mathbf E(\mathbf r,t)$
+    sia una distribuzione temperata. Definiamo la trasformata di Fourier rispetto
+    al solo tempo
+    \[
+    \hat{\mathbf E}(\mathbf r,\omega) := \mathcal F_t\{\mathbf E(\mathbf r, t)\}(\omega),
+    \qquad
+    \hat{\mathbf H}(\mathbf r,\omega) := \mathcal F_t\{\mathbf H(\mathbf r, t)\}(\omega),
+    \]
+    intesa nel senso di $\mathcal S'$; quando
+    $\mathbf E(\mathbf r,\cdot)\in L^1(\mathbb R)$ essa coincide con
+    \[
+    \hat{\mathbf E}(\mathbf r,\omega) = \int_{-\infty}^{+\infty}\mathbf E(\mathbf r,t)\,e^{-j\omega t}\,dt .
+    \]
+
+    Useremo le proprietà, valide in $\mathcal S'$,
+    \[
+        \mathcal F_t\{\partial_t\mathbf E\} = j\omega\,\hat{\mathbf E},
+        \qquad
+        \mathcal F_t\{\nabla\times\mathbf E\} = \nabla\times\hat{\mathbf E}.
+    \]
+
+    Scomponiamo i campi in parte trasversa e longitudinale:
+    \[
+        \begin{aligned}
+            \hat{\mathbf E} &= \hat{\mathbf E}_t + \hat E_z\,\mathbf u_z, &
+            \hat{\mathbf E}_t &= \hat E_x\,\mathbf u_x + \hat E_y\,\mathbf u_y,\\
+            \hat{\mathbf H} &= \hat{\mathbf H}_t + \hat H_z\,\mathbf u_z, &
+            \hat{\mathbf H}_t &= \hat H_x\,\mathbf u_x + \hat H_y\,\mathbf u_y,
+        \end{aligned}
+    \]
+    dove $\hat E_z := \hat{\mathbf E}\cdot\mathbf u_z$, $\hat H_z := \hat{\mathbf H}\cdot\mathbf u_z$,
+    e tutte le componenti sono funzioni di $(\mathbf r,\omega)$.
+    Adesso, forti delle seguenti assunzioni:
+    \begin{enumerate}
+        \item Le guide siano riempite di un materiale omogeneo, senza perdite ($\mu$ e $\varepsilon$ costanti)
+        \item Siamo in assenza di sorgenti all'interno della guida ($\rho = 0$, $\mathbf{J} = 0$)
+    \end{enumerate}
+    possiamo scrivere le equazioni di Maxwell all'interno della guida come
+    \[
+        \begin{aligned} 
+            \nabla \times \hat{\mathbf E} = -j \omega \mu \hat{\mathbf H} &\implies (\nabla_t \times + \mathbf u_z \times \partial_z) (\hat{\mathbf E}_t + \hat E_z \mathbf u_z) = -j \omega \mu \hat{\mathbf H} \\ 
+            \nabla \times \hat{\mathbf H} = j \omega \varepsilon \hat{\mathbf E} &\implies (\nabla_t \times + \mathbf u_z \times \partial_z) (\hat{\mathbf H}_t + \hat H_z \mathbf u_z) = j \omega \varepsilon \hat{\mathbf E} \\
+        \end{aligned}
+    \]
+    scomponendo in parte longitudinale e trasversale, otteniamo
+    \[
+        \begin{aligned}
+            \underbrace{\nabla_t \times \hat{\mathbf E}_t}_{\textnormal{longitudinale}} + 
+            \underbrace{\mathbf u_z \times (\partial_z \hat{\mathbf E}_t - \nabla_t \hat E_z)}_{\textnormal{trasversale}} &= 
+            \underbrace{-j \omega \mu \hat{H_z} \mathbf u_z}_{\textnormal{longitudinale}} -
+            \underbrace{j \omega \mu \hat{\mathbf H}_t}_{\textnormal{trasversale}} \\
+            \underbrace{\nabla_t \times \hat{\mathbf H}_t}_{\textnormal{longitudinale}} + 
+            \underbrace{\mathbf u_z \times (\partial_z \hat{\mathbf H}_t - \nabla_t \hat H_z)}_{\textnormal{trasversale}} &=
+            \underbrace{j \omega \varepsilon \hat{E_z} \mathbf u_z}_{\textnormal{longitudinale}} +
+            \underbrace{j \omega \varepsilon \hat{\mathbf E}_t}_{\textnormal{trasversale}}
+        \end{aligned}
+    \]
+    dove si è usato $\nabla_t\times(\hat E_z\mathbf u_z) = -\mathbf u_z\times\nabla_t\hat E_z$ e $\mathbf u_z\times\partial_z(\hat E_z\mathbf u_z)=\mathbf 0$.
+    Egualiando le componenti trasverali e longitudinali
+    \[
+        \begin{aligned}
+            &\mathbf u_z\times\left(\partial_z\hat{\mathbf E}_t - \nabla_t\hat E_z\right) = -j\omega\mu\,\hat{\mathbf H}_t,
+            &\qquad& \nabla_t\times\hat{\mathbf E}_t = -j\omega\mu\,\hat H_z\,\mathbf u_z,\\
+            &\mathbf u_z\times\left(\partial_z\hat{\mathbf H}_t - \nabla_t\hat H_z\right) = j\omega\varepsilon\,\hat{\mathbf E}_t,
+            && \nabla_t\times\hat{\mathbf H}_t = j\omega\varepsilon\,\hat E_z\,\mathbf u_z.
+        \end{aligned}
+    \]
+
     
     \subsection{Modi TE}
         I modi detti \textit{Trensverse Electric} (TE) sono i modi aventi componente $z$ del campo elettrico nulla.
