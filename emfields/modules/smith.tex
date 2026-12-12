@@ -305,6 +305,11 @@
             \frac{V_C}{V_A} = \frac{1 + \Gamma_C}{1 + \Gamma_A} \frac{1 + \Gamma_{B^-}}{1 + \Gamma_{B^+}} e^{-jk(l_1 + l_2)}
         \]
 
+        % Si determinano $\Gamma_{B^+}$ e $\Gamma_{B^-}$ quindi come
+        % \[
+
+        % \]
+
     \subsection{Elemento parallelo}
         Questo tipo di discontinuità consiste in un'impedenza $Z_p$ inserita in parallelo lungo la linea ad una determinata coordinata $z_0$.
 
@@ -332,9 +337,38 @@
             \label{fig:impedance-step}
         \end{figure}
 
+        Procedendo da $V_C$ verso $V_A$
+        \[
+            V_A = V_C \frac{1}{1 + \Gamma_C} e^{j k l_2} \frac{1 + \Gamma_{B^-}}{1 + \Gamma_{B^+}} (1 + \Gamma_A) e^{j k l_2}
+        \]
 
-    \subsection{Elemento serie}
+        Ottenendo la seguente funzione di trasferimento
+        \[
+            \frac{V_C}{V_A} = \frac{1 + \Gamma_C}{1 + \Gamma_A} \frac{1 + \Gamma_{B^-}}{1 + \Gamma_{B^+}} e^{-jk(l_1 + l_2)}
+        \]
+        
+        Si determinano $\Gamma_{B^+}$ e $\Gamma_{B^-}$, assumendo linee senza perdite
+        \[
+            \Gamma_{B^+} = \Gamma_{C} e^{- 2 k j l_2}
+        \]
+        \[
+            Y_{B^-} = Y_p + Y_{B^+} \implies \Gamma_{B^-} = \frac{1 - \frac{Y_p + Y_{B^+}}{Y_{\infty}}}{1 + \frac{Y_p + Y_{B^+}}{Y_{\infty}}}
+            = \frac{1 - y_{B^-}}{1 + y_{B^-}}
+        \]
+
+    % \subsection{Elemento serie}
 
 
 \clearpage
 \section{Adattatori}
+    Un'adattatore è un dispositivo biporta, attivo o passivo, il cui compito è di imporre una determinata impedenza all'ingresso.
+    Vi sono due tipi principali di adattatori:
+    \begin{enumerate}
+        \item Adattatori di uniformità
+        \item Adattatori energetici
+    \end{enumerate}
+
+    \subsection{Adattatore di uniformità}
+        Un'adattatore di uniformità è un adattatore inserito tipicamente verso il carico in una linea di trasmissione per imporre $Z = Z_{\infty}$
+
+    \subsection{Adattatore energetico}
