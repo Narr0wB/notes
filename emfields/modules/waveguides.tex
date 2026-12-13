@@ -213,16 +213,13 @@
 
     \subsection{Soluzioni in modo TE}
         Si ponga $\hat{E}_z = 0$, le equazioni diventano
-        \[
-            \partial_z\hat{\mathbf E}_t = j\omega\mu\,\mathbf u_z\times\hat{\mathbf H}_t,
-            \qquad
-            \partial_z\hat{\mathbf H}_t = \nabla_t\hat H_z - j\omega\varepsilon\,\mathbf u_z\times\hat{\mathbf E}_t,
-        \]
-        \[
-            \nabla_t\times\hat{\mathbf E}_t = -j\omega\mu\,\hat H_z\,\mathbf u_z,
-            \qquad
-            \nabla_t\times\hat{\mathbf H}_t = \mathbf 0 .
-        \]
+        \begin{align}
+            \partial_z\hat{\mathbf E}_t     &= j\omega\mu\,\mathbf u_z\times\hat{\mathbf H}_t,                           \label{eq:TE1} \\
+            \partial_z\hat{\mathbf H}_t     &= \nabla_t\hat H_z - j\omega\varepsilon\,\mathbf u_z\times\hat{\mathbf E}_t, \label{eq:TE2} \\
+            \nabla_t\times\hat{\mathbf E}_t &= -j\omega\mu\,\hat H_z\,\mathbf u_z,                                        \label{eq:TE3} \\
+            \nabla_t\times\hat{\mathbf H}_t &= \mathbf 0 .                                                                \label{eq:TE4}
+        \end{align}
+        
 
         Sostituendo la forma di modo in $\hat{\mathbf E}_t, \hat{\mathbf H}_t$, si ottiene
         

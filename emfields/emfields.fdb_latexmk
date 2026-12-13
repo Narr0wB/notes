@@ -1,9 +1,0 @@
-# Fdb version 4
-["pdflatex"] 0 "/home/narrow/projects/notes/emfields/emfields.tex" "emfields.pdf" "emfields" 0 -1
-  "/home/narrow/projects/notes/emfields/emfields.tex" 0 -1 0 ""
-  "emfields.aux" 0 -1 0 "pdflatex"
-  (generated)
-  "emfields.aux"
-  "emfields.log"
-  "emfields.pdf"
-  (rewritten before read)
