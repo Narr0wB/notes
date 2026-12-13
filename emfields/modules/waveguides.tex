@@ -128,9 +128,9 @@
             \hat{\mathbf H}_t &= \hat H_x\,\mathbf u_x + \hat H_y\,\mathbf u_y,
         \end{aligned}
     \]
-    dove $\hat E_z := \hat{\mathbf E}\cdot\mathbf u_z$, $\hat H_z := \hat{\mathbf H}\cdot\mathbf u_z$,
-    e tutte le componenti sono funzioni di $(\mathbf r,\omega)$.
-    Adesso, forti delle seguenti assunzioni:
+    dove $\hat E_z := \hat{\mathbf E}\cdot\mathbf u_z$, $\hat H_z := \hat{\mathbf H}\cdot\mathbf u_z$, e tutte le componenti sono funzioni di $(\mathbf r,\omega)$.
+
+    Adesso, forti delle seguenti ipotesi:
     \begin{enumerate}
         \item Le guide siano riempite di un materiale omogeneo, senza perdite ($\mu$ e $\varepsilon$ costanti)
         \item Siamo in assenza di sorgenti all'interno della guida ($\rho = 0$, $\mathbf{J} = 0$)
@@ -156,48 +156,109 @@
         \end{aligned}
     \]
     dove si è usato $\nabla_t\times(\hat E_z\mathbf u_z) = -\mathbf u_z\times\nabla_t\hat E_z$ e $\mathbf u_z\times\partial_z(\hat E_z\mathbf u_z)=\mathbf 0$.
-    Egualiando le componenti trasverali e longitudinali
+
+    Egualiando le componenti trasversali e longitudinali
     \[
         \begin{aligned}
-            &\mathbf u_z\times\left(\partial_z\hat{\mathbf E}_t - \nabla_t\hat E_z\right) = -j\omega\mu\,\hat{\mathbf H}_t,
-            &\qquad& \nabla_t\times\hat{\mathbf E}_t = -j\omega\mu\,\hat H_z\,\mathbf u_z,\\
-            &\mathbf u_z\times\left(\partial_z\hat{\mathbf H}_t - \nabla_t\hat H_z\right) = j\omega\varepsilon\,\hat{\mathbf E}_t,
-            && \nabla_t\times\hat{\mathbf H}_t = j\omega\varepsilon\,\hat E_z\,\mathbf u_z.
+            &\mathbf u_z\times\left(\partial_z\hat{\mathbf E}_t - \nabla_t\hat E_z\right) = -j\omega\mu\,\hat{\mathbf H}_t \quad (1),
+            &\qquad& \nabla_t\times\hat{\mathbf E}_t = -j\omega\mu\,\hat H_z\,\mathbf u_z \quad (2),\\
+            &\mathbf u_z\times\left(\partial_z\hat{\mathbf H}_t - \nabla_t\hat H_z\right) = j\omega\varepsilon\,\hat{\mathbf E}_t \quad (3),
+            && \nabla_t\times\hat{\mathbf H}_t = j\omega\varepsilon\,\hat E_z\,\mathbf u_z \quad (4).
         \end{aligned}
     \]
 
-    
-    \subsection{Modi TE}
-        I modi detti \textit{Trensverse Electric} (TE) sono i modi aventi componente $z$ del campo elettrico nulla.
-        In altre parole, il campo elettrico è perpendicolare alla direzione di propagazione.
-        Sono anche detti modi $H$.
-
-    \subsection{Modi TM}
-        I modi detti \textit{Trensverse Magnetic} (TM) sono i modi aventi componente $z$ del campo magnetico nulla.
-        In altre parole, il campo magnetico è perpendicolare alla direzione di propagazione.
-        Sono anche detti modi $E$.
-
-    \subsection{Espansione modale}
-        I campi elettrico e magnetico all'interno di una guida sono deteriminabili come combinazione lineare di autofunzioni soluzione alle equazioni di Maxwell con condizioni al contorno.
-        Infatti, i campi assumono la forma
+    \begin{lemma} \label{lemma:cross}
+        Per un qualsiasi vettore trasversale $\mathbf v_t$ $(\mathbf v_t \cdot \mathbf u_z = 0)$, vale la seguente relazione
         \[
-            \mathbf{E}_t = \sum_{i} V_{i}(z) \mathbf{e}_{i}(x, y), \qquad \mathbf{H}_t = \sum_{i} I_{i}(z) \mathbf{h}_{i}(x, y)
+            \mathbf u_z \times (\mathbf u_z \times \mathbf v_t) = -\mathbf v_t
         \]
-        dove ogni indice $i$ rapprensenta un modo $(\mathbf{e}_i, \mathbf{h}_i)$ e i coefficienti $V_{i}(z), I_{i}(z)$ sono detti coefficienti di linee modali, ovvero ogni modo è schematizzabile in una linea monodimensionale le cui soluzioni sono proprio $V_{i}(z), I_{i}(z)$.
+    \end{lemma}
+    \begin{proof}
+        Si ricorra all'espressione nota $\mathbf a \times (\mathbf b \times \mathbf c) = \mathbf b (\mathbf a \cdot \mathbf c) - \mathbf c (\mathbf a \cdot \mathbf b)$ 
+        \[
+            \mathbf u_z \times (\mathbf u_z \times \mathbf v_t) 
+            = \mathbf u_z (\mathbf u_z \cdot \mathbf v_t) - \mathbf v_t (\mathbf u_z \cdot \mathbf u_z)
+            = 0 - \mathbf v_t
+            = -\mathbf v_t 
+        \]
+    \end{proof}
 
-\section{Linee equivalenti}
-    Nella sezione precedente abbiamo introdotto il concetto di linea equivalente per un determinato modo $(\mathbf{e}_i, \mathbf{h}_i)$, ovvero che i coefficienti $V_{i}(z), I_{i}(z)$ sono soluzioni delle equazioni del Telegrafo.
-    La costante di propagazione vale
+    Applicando il \Cref{lemma:cross} alle equazioni (1) e (3)
     \[
-        k_{i} = \sqrt{k^2 - k^{2}_{ci}}
+        \begin{aligned}
+            \partial_z\hat{\mathbf E}_t - \nabla_t\hat E_z &= -j\omega\mu\, \mathbf u_z \times \hat{\mathbf H}_t 
+            &\implies \partial_z\hat{\mathbf E}_t &= \nabla_t\hat E_z + j\omega\mu\, \mathbf u_z \times \hat{\mathbf H}_t \\
+            \partial_z\hat{\mathbf H}_t - \nabla_t\hat H_z &= j\omega\varepsilon\, \mathbf u_z \times \hat{\mathbf E}_t 
+            &\implies \partial_z\hat{\mathbf H}_t &= \nabla_t\hat H_z - j\omega\varepsilon\, \mathbf u_z \times \hat{\mathbf E}_t
+        \end{aligned}
     \]
-    dove $k$ è un fattore che dipende da $\varepsilon$ del materiale nella sezione trasversale, mentre $k_{ci}$ è determinato completamente dalla geometria della guida $k_{ci} = \frac{2 \pi f_c}{c}$.
-    A seconda del materiale nella sezione trasversale, un determinato modo può propagarsi o meno attraverso la guida, infatti se  
-    \[
-        k > k_{ci} \implies k_{i} \in \mathbb{R}
-    \] 
-    si propaga, se invece
-    \[
-        k < k_{ci} \implies k_{i} \notin \mathbb{R}
-    \] 
-    tale modo non si propaga.
+
+    \begin{definition}
+        Si dice \emph{modo} una soluzione la cui componente trasversale dei campi $\hat{\mathbf E}_t, \hat{\mathbf H}_t$ ha forma
+        \[
+            \hat{\mathbf E}_t = V(z)\mathbf e(x, y)
+            \qquad 
+            \hat{\mathbf H}_t = I(z)\mathbf h(x, y)
+        \]
+    \end{definition}
+
+    \begin{definition}
+        Si dice \emph{modo TE} (trasverso elettrico) una soluzione con $\hat E_z \equiv 0$,
+        e \emph{modo TM} (trasverso magnetico) una soluzione con $\hat H_z \equiv 0$.
+    \end{definition}
+
+    \begin{osservazione}
+        In una guida metallica a riempimento omogeneo ogni soluzione è somma di un modo TE ed un modo TM.
+    \end{osservazione}
+
+    \subsection{Soluzioni in modo TE}
+        Si ponga $\hat{E}_z = 0$, le equazioni diventano
+        \[
+            \partial_z\hat{\mathbf E}_t = j\omega\mu\,\mathbf u_z\times\hat{\mathbf H}_t,
+            \qquad
+            \partial_z\hat{\mathbf H}_t = \nabla_t\hat H_z - j\omega\varepsilon\,\mathbf u_z\times\hat{\mathbf E}_t,
+        \]
+        \[
+            \nabla_t\times\hat{\mathbf E}_t = -j\omega\mu\,\hat H_z\,\mathbf u_z,
+            \qquad
+            \nabla_t\times\hat{\mathbf H}_t = \mathbf 0 .
+        \]
+
+        Sostituendo la forma di modo in $\hat{\mathbf E}_t, \hat{\mathbf H}_t$, si ottiene
+        
+
+    
+%     \subsection{Modi TE}
+%         I modi detti \textit{} (TE) sono i modi aventi componente $z$ del campo elettrico nulla.
+%         In altre parole, il campo elettrico è perpendicolare alla direzione di propagazione.
+%         Sono anche detti modi $H$.
+
+%     \subsection{Modi TM}
+%         I modi detti \textit{Trensverse Magnetic} (TM) sono i modi aventi componente $z$ del campo magnetico nulla.
+%         In altre parole, il campo magnetico è perpendicolare alla direzione di propagazione.
+%         Sono anche detti modi $E$.
+
+%     \subsection{Espansione modale}
+%         I campi elettrico e magnetico all'interno di una guida sono deteriminabili come combinazione lineare di autofunzioni soluzione alle equazioni di Maxwell con condizioni al contorno.
+%         Infatti, i campi assumono la forma
+%         \[
+%             \mathbf{E}_t = \sum_{i} V_{i}(z) \mathbf{e}_{i}(x, y), \qquad \mathbf{H}_t = \sum_{i} I_{i}(z) \mathbf{h}_{i}(x, y)
+%         \]
+%         dove ogni indice $i$ rapprensenta un modo $(\mathbf{e}_i, \mathbf{h}_i)$ e i coefficienti $V_{i}(z), I_{i}(z)$ sono detti coefficienti di linee modali, ovvero ogni modo è schematizzabile in una linea monodimensionale le cui soluzioni sono proprio $V_{i}(z), I_{i}(z)$.
+
+% \section{Linee equivalenti}
+%     Nella sezione precedente abbiamo introdotto il concetto di linea equivalente per un determinato modo $(\mathbf{e}_i, \mathbf{h}_i)$, ovvero che i coefficienti $V_{i}(z), I_{i}(z)$ sono soluzioni delle equazioni del Telegrafo.
+%     La costante di propagazione vale
+%     \[
+%         k_{i} = \sqrt{k^2 - k^{2}_{ci}}
+%     \]
+%     dove $k$ è un fattore che dipende da $\varepsilon$ del materiale nella sezione trasversale, mentre $k_{ci}$ è determinato completamente dalla geometria della guida $k_{ci} = \frac{2 \pi f_c}{c}$.
+%     A seconda del materiale nella sezione trasversale, un determinato modo può propagarsi o meno attraverso la guida, infatti se  
+%     \[
+%         k > k_{ci} \implies k_{i} \in \mathbb{R}
+%     \] 
+%     si propaga, se invece
+%     \[
+%         k < k_{ci} \implies k_{i} \notin \mathbb{R}
+%     \] 
+%     tale modo non si propaga.
