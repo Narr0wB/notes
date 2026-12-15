@@ -83,8 +83,8 @@
         \label{fig:sezioni-guide-onda}
     \end{figure}
 
-\section{Modi di propagazione}
-    In una guida metallica senza perdite la cui sezione trasversale è omogena ed in assenza di sorgenti, le soluzioni alle equalizioni di Maxwell all'interno della guida sono deteriminabili.
+\section{Modi di propagazione}\label{section:modes}
+    In una guida metallica senza perdite la cui sezione trasversale è omogenea ed in assenza di sorgenti, le soluzioni alle equazioni di Maxwell all'interno della guida sono determinabili.
     Ogni soluzione è detta \textit{modo di propagazione} (o più velocemente \textit{modo}) e possiede una determinata frequenza, detta \textit{frequenza di taglio o critica}, oltre la quale si può propagare nella guida.
     Osserviamo allora come determinare questi modi di propagazione.
 
@@ -102,14 +102,14 @@
     sia una distribuzione temperata. Definiamo la trasformata di Fourier rispetto
     al solo tempo
     \[
-    \hat{\mathbf E}(\mathbf r,\omega) := \mathcal F_t\{\mathbf E(\mathbf r, t)\}(\omega),
-    \qquad
-    \hat{\mathbf H}(\mathbf r,\omega) := \mathcal F_t\{\mathbf H(\mathbf r, t)\}(\omega),
+        \hat{\mathbf E}(\mathbf r,\omega) := \mathcal F_t\{\mathbf E(\mathbf r, t)\}(\omega),
+        \qquad
+        \hat{\mathbf H}(\mathbf r,\omega) := \mathcal F_t\{\mathbf H(\mathbf r, t)\}(\omega),
     \]
     intesa nel senso di $\mathcal S'$; quando
     $\mathbf E(\mathbf r,\cdot)\in L^1(\mathbb R)$ essa coincide con
     \[
-    \hat{\mathbf E}(\mathbf r,\omega) = \int_{-\infty}^{+\infty}\mathbf E(\mathbf r,t)\,e^{-j\omega t}\,dt .
+        \hat{\mathbf E}(\mathbf r,\omega) = \int_{-\infty}^{+\infty}\mathbf E(\mathbf r,t)\,e^{-j\omega t}\,dt .
     \]
 
     Useremo le proprietà, valide in $\mathcal S'$,
@@ -147,25 +147,23 @@
         \begin{aligned}
             \underbrace{\nabla_t \times \hat{\mathbf E}_t}_{\textnormal{longitudinale}} + 
             \underbrace{\mathbf u_z \times (\partial_z \hat{\mathbf E}_t - \nabla_t \hat E_z)}_{\textnormal{trasversale}} &= 
-            \underbrace{-j \omega \mu \hat{H_z} \mathbf u_z}_{\textnormal{longitudinale}} -
+            \underbrace{-j \omega \mu \hat H_z \mathbf u_z}_{\textnormal{longitudinale}} -
             \underbrace{j \omega \mu \hat{\mathbf H}_t}_{\textnormal{trasversale}} \\
             \underbrace{\nabla_t \times \hat{\mathbf H}_t}_{\textnormal{longitudinale}} + 
             \underbrace{\mathbf u_z \times (\partial_z \hat{\mathbf H}_t - \nabla_t \hat H_z)}_{\textnormal{trasversale}} &=
-            \underbrace{j \omega \varepsilon \hat{E_z} \mathbf u_z}_{\textnormal{longitudinale}} +
+            \underbrace{j \omega \varepsilon \hat E_z \mathbf u_z}_{\textnormal{longitudinale}} +
             \underbrace{j \omega \varepsilon \hat{\mathbf E}_t}_{\textnormal{trasversale}}
         \end{aligned}
     \]
     dove si è usato $\nabla_t\times(\hat E_z\mathbf u_z) = -\mathbf u_z\times\nabla_t\hat E_z$ e $\mathbf u_z\times\partial_z(\hat E_z\mathbf u_z)=\mathbf 0$.
 
     Egualiando le componenti trasversali e longitudinali
-    \[
-        \begin{aligned}
-            &\mathbf u_z\times\left(\partial_z\hat{\mathbf E}_t - \nabla_t\hat E_z\right) = -j\omega\mu\,\hat{\mathbf H}_t \quad (1),
-            &\qquad& \nabla_t\times\hat{\mathbf E}_t = -j\omega\mu\,\hat H_z\,\mathbf u_z \quad (2),\\
-            &\mathbf u_z\times\left(\partial_z\hat{\mathbf H}_t - \nabla_t\hat H_z\right) = j\omega\varepsilon\,\hat{\mathbf E}_t \quad (3),
-            && \nabla_t\times\hat{\mathbf H}_t = j\omega\varepsilon\,\hat E_z\,\mathbf u_z \quad (4).
-        \end{aligned}
-    \]
+    \begin{align}
+        \mathbf u_z\times\left(\partial_z\hat{\mathbf E}_t - \nabla_t\hat E_z\right) &= -j\omega\mu\,\hat{\mathbf H}_t,        \label{eq:maxwell-1} \\
+        \nabla_t\times\hat{\mathbf E}_t                                              &= -j\omega\mu\,\hat H_z\,\mathbf u_z,     \label{eq:maxwell-2} \\
+        \mathbf u_z\times\left(\partial_z\hat{\mathbf H}_t - \nabla_t\hat H_z\right) &= j\omega\varepsilon\,\hat{\mathbf E}_t,  \label{eq:maxwell-3} \\
+        \nabla_t\times\hat{\mathbf H}_t                                              &= j\omega\varepsilon\,\hat E_z\,\mathbf u_z. \label{eq:maxwell-4}
+    \end{align}
 
     \begin{lemma} \label{lemma:cross}
         Per un qualsiasi vettore trasversale $\mathbf v_t$ $(\mathbf v_t \cdot \mathbf u_z = 0)$, vale la seguente relazione
@@ -183,15 +181,22 @@
         \]
     \end{proof}
 
-    Applicando il \Cref{lemma:cross} alle equazioni (1) e (3)
-    \[
-        \begin{aligned}
-            \partial_z\hat{\mathbf E}_t - \nabla_t\hat E_z &= -j\omega\mu\, \mathbf u_z \times \hat{\mathbf H}_t 
-            &\implies \partial_z\hat{\mathbf E}_t &= \nabla_t\hat E_z + j\omega\mu\, \mathbf u_z \times \hat{\mathbf H}_t \\
-            \partial_z\hat{\mathbf H}_t - \nabla_t\hat H_z &= j\omega\varepsilon\, \mathbf u_z \times \hat{\mathbf E}_t 
-            &\implies \partial_z\hat{\mathbf H}_t &= \nabla_t\hat H_z - j\omega\varepsilon\, \mathbf u_z \times \hat{\mathbf E}_t
-        \end{aligned}
-    \]
+    Applicando il \Cref{lemma:cross} alle equazioni \eqref{eq:maxwell-1} e \eqref{eq:maxwell-3}, si ottiene il sistema finale
+    \begin{align}
+        \partial_z\hat{\mathbf E}_t     &= \nabla_t \hat E_z + j\omega\mu\,\mathbf u_z\times\hat{\mathbf H}_t,        \label{eq:wg-1} \\
+        \partial_z\hat{\mathbf H}_t     &= \nabla_t\hat H_z - j\omega\varepsilon\,\mathbf u_z\times\hat{\mathbf E}_t, \label{eq:wg-2} \\
+        \nabla_t\times\hat{\mathbf E}_t &= -j\omega\mu\,\hat H_z\,\mathbf u_z,                                        \label{eq:wg-3} \\
+        \nabla_t\times\hat{\mathbf H}_t &= j\omega\varepsilon\,\hat E_z\,\mathbf u_z.                                 \label{eq:wg-4}
+    \end{align}
+
+    % \[
+    %     \begin{aligned}
+    %         \partial_z\hat{\mathbf E}_t - \nabla_t\hat E_z &= j\omega\mu\, \mathbf u_z \times \hat{\mathbf H}_t 
+    %         &\implies \partial_z\hat{\mathbf E}_t &= \nabla_t\hat E_z + j\omega\mu\, \mathbf u_z \times \hat{\mathbf H}_t \\
+    %         \partial_z\hat{\mathbf H}_t - \nabla_t\hat H_z &= -j\omega\varepsilon\, \mathbf u_z \times \hat{\mathbf E}_t 
+    %         &\implies \partial_z\hat{\mathbf H}_t &= \nabla_t\hat H_z - j\omega\varepsilon\, \mathbf u_z \times \hat{\mathbf E}_t
+    %     \end{aligned}
+    % \]
 
     \begin{definition}
         Si dice \emph{modo} una soluzione la cui componente trasversale dei campi $\hat{\mathbf E}_t, \hat{\mathbf H}_t$ ha forma
@@ -214,48 +219,363 @@
     \subsection{Soluzioni in modo TE}
         Si ponga $\hat{E}_z = 0$, le equazioni diventano
         \begin{align}
-            \partial_z\hat{\mathbf E}_t     &= j\omega\mu\,\mathbf u_z\times\hat{\mathbf H}_t,                           \label{eq:TE1} \\
+            \partial_z\hat{\mathbf E}_t     &= j\omega\mu\,\mathbf u_z\times\hat{\mathbf H}_t,                            \label{eq:TE1} \\
             \partial_z\hat{\mathbf H}_t     &= \nabla_t\hat H_z - j\omega\varepsilon\,\mathbf u_z\times\hat{\mathbf E}_t, \label{eq:TE2} \\
             \nabla_t\times\hat{\mathbf E}_t &= -j\omega\mu\,\hat H_z\,\mathbf u_z,                                        \label{eq:TE3} \\
             \nabla_t\times\hat{\mathbf H}_t &= \mathbf 0 .                                                                \label{eq:TE4}
         \end{align}
         
-
         Sostituendo la forma di modo in $\hat{\mathbf E}_t, \hat{\mathbf H}_t$, si ottiene
+
+        \begin{align}
+            V'(z)\,\mathbf e                &= j\omega\mu I(z)\,\mathbf u_z \times \mathbf h,                          \label{eq:TE5} \\
+            I'(z)\,\mathbf h                &= \nabla_t\hat H_z - j\omega\varepsilon V(z)\,\mathbf u_z\times\mathbf e, \label{eq:TE6} \\
+            V(z)\,\nabla_t \times \mathbf e &= -j\omega\mu\,\hat H_z\,\mathbf u_z,                                     \label{eq:TE7} \\
+            \nabla_t \times \mathbf h       &= \mathbf 0 .                                                             \label{eq:TE8}
+        \end{align}
+
+        Dalla \eqref{eq:TE5}, separando la dipendenza da $z$ da quella trasversale $(x, y)$, i vettori modali devono essere legati da una relazione di proporzionalità; fissando la convenzione
+        \[
+            \mathbf h = \mathbf u_z \times \mathbf e \iff \mathbf u_z \times \mathbf h = -\mathbf e
+        \]
+        (per il \Cref{lemma:cross}), la \eqref{eq:TE5} si riduce alla prima equazione del telegrafo:
+        \[
+            V'(z) = -j\omega\mu\,I(z).
+        \]
+
+        Poiché la sezione trasversale della guida è semplicemente connessa, la condizione di irrotazionalità \eqref{eq:TE8} implica l'esistenza di un potenziale scalare $\psi(x, y)$ tale che
+        \[
+            \mathbf h = -\nabla_t \psi, \qquad \mathbf e = \mathbf h \times \mathbf u_z = \mathbf u_z \times \nabla_t \psi.
+        \]
+        Ricordando che $(\nabla_t \times \mathbf e)\cdot\mathbf u_z = -\nabla_t \cdot \mathbf h = \nabla_t^2 \psi$, dalla \eqref{eq:TE7} si ricava la componente longitudinale del campo magnetico:
+        \[
+            \hat H_z(x, y, z) = -\frac{V(z)}{j\omega\mu}\,\nabla_t^2 \psi.
+        \]
+
+        Applicando $\nabla_t$ a $\hat H_z$ e sostituendo nella \eqref{eq:TE6} (usando $\mathbf u_z \times \mathbf e = \mathbf h = -\nabla_t\psi$), si ottiene
+        \[
+            I'(z)\,\mathbf h = -\frac{V(z)}{j\omega\mu}\,\nabla_t(\nabla_t^2 \psi) - j\omega\varepsilon V(z)\,\mathbf h.
+        \]
+        Raccogliendo i termini proporzionali a $\mathbf h = -\nabla_t\psi$ e dividendo per $-\frac{V(z)}{j\omega\mu}$, si separano la dipendenza longitudinale e quella trasversale:
+        \[
+            \underbrace{\qty(j\omega\mu\,\frac{I'(z) + j\omega\varepsilon V(z)}{V(z)})}_{\textnormal{funzione solo di } z}\,\nabla_t\psi
+            = \underbrace{\nabla_t\bigl(\nabla_t^2 \psi\bigr)}_{\textnormal{funzione solo di } (x, y)}.
+        \]
+        Affinché l'uguaglianza valga per un modo non banale ($\nabla_t\psi \not\equiv \mathbf 0$), il fattore dipendente solo da $z$ deve essere uguale a una costante di separazione $-k_t^2$.
+        Risulta allora immediata la seconda equazione del telegrafo per il modo TE:
+        \[
+            j\omega\mu\,\frac{I'(z) + j\omega\varepsilon V(z)}{V(z)} = -k_t^2
+            \implies I'(z) = -\left(j\omega\varepsilon + \frac{k_t^2}{j\omega\mu}\right) V(z) = -\frac{j k_z^2}{\omega\mu}\,V(z),
+        \]
+        dove si è posto $k_z^2 := \omega^2\mu\varepsilon - k_t^2$. Combinandola con l'equazione ricavata precedentemente, si ottiene il seguente sistema di trasmissione:
+        \[
+            \begin{aligned}
+                V'(z) &= -j\omega\mu\,I(z) \\
+                I'(z) &= -\left(j\omega\varepsilon + \frac{k_t^2}{j\omega\mu}\right) V(z) = -\frac{j k_z^2}{\omega\mu}\,V(z)
+            \end{aligned}
+        \]
+
+        I valori ammissibili della costante $k_t^2$ e la forma trasversale del modo sono determinati dalla condizione:
+        \[
+            \nabla_t\bigl(\nabla_t^2 \psi + k_t^2 \psi\bigr) = \mathbf 0
+            \implies \nabla_t^2 \psi + k_t^2 \psi = C,
+        \]
+        con $C$ costante spaziale. Poiché $\psi$ è definito a meno di una costante additiva ($\mathbf h = -\nabla_t\psi$ è invariante per $\psi \mapsto \psi + c_0$), per $k_t^2 \neq 0$ si può ridefinire $\psi \mapsto \psi - C/k_t^2$ senza alterare i campi $\mathbf e, \mathbf h$, ottenendo l'equazione di Helmholtz bidimensionale omogenea e il profilo longitudinale $\hat H_z$:
+        \[
+            \nabla_t^2 \psi + k_t^2 \psi = 0
+            \implies \hat H_z(x, y, z) = \frac{k_t^2}{j\omega\mu}\,V(z)\,\psi(x, y).
+        \]
+
+    \subsection{Soluzioni in modo TM}
+        Sostituendo la forma di modo in $\hat{\mathbf E}_t, \hat{\mathbf H}_t$ e ponendo $\hat H_z = 0$, si ottiene
+        \begin{align}
+            V'(z)\,\mathbf e                &= \nabla_t\hat E_z + j\omega\mu I(z)\,\mathbf u_z \times \mathbf h, \label{eq:TM1} \\
+            I'(z)\,\mathbf h                &= -j\omega\varepsilon V(z)\,\mathbf u_z \times \mathbf e,           \label{eq:TM2} \\
+            \nabla_t \times \mathbf e       &= \mathbf 0,                                                        \label{eq:TM3} \\
+            I(z)\,\nabla_t \times \mathbf h &= j\omega\varepsilon\,\hat E_z\,\mathbf u_z.                        \label{eq:TM4}
+        \end{align}
+
+        La derivazione per i modi TM ($\hat H_z = 0$) è del tutto analoga, scambiando i ruoli di $\hat{\mathbf E}_t$ e $\hat{\mathbf H}_t$.
+        Mantenendo la convenzione $\mathbf h = \mathbf u_z \times \mathbf e$, la \eqref{eq:TM2} fornisce direttamente $I'(z) = -j\omega\varepsilon\,V(z)$, mentre la \eqref{eq:TM3} consente di introdurre un potenziale scalare $\phi(x, y)$ con
+        \[
+            \mathbf e = -\nabla_t \phi, \qquad \mathbf h = \mathbf u_z \times \mathbf e = -\mathbf u_z \times \nabla_t \phi, \qquad \nabla_t^2 \phi + k_t^2 \phi = 0.
+        \]
+        Ricavando dalla \eqref{eq:TM4} $\hat E_z = -\frac{I(z)}{j\omega\varepsilon}\nabla_t^2 \phi = \frac{k_t^2}{j\omega\varepsilon} I(z)\,\phi$ e sostituendo $\nabla_t \hat E_z = -\frac{k_t^2}{j\omega\varepsilon} I(z)\,\mathbf e$ nella \eqref{eq:TM1}, si ottengono le equazioni del telegrafo per il modo TM:
+        \[
+            \begin{aligned}
+                V'(z) &= -\left(j\omega\mu + \frac{k_t^2}{j\omega\varepsilon}\right) I(z) = -\frac{j k_z^2}{\omega\varepsilon}\,I(z), \\
+                I'(z) &= -j\omega\varepsilon\,V(z),
+            \end{aligned}
+        \]
+        con $k_z^2 = \omega^2\mu\varepsilon - k_t^2$.
+
+    \subsection{Parametri ausiliari}
+        In regime propagativo ($\omega^2\mu\varepsilon > k_t^2$, ovvero $f > f_c := \frac{k_t}{2\pi\sqrt{\mu\varepsilon}}$), indicando con $k = \omega\sqrt{\mu\varepsilon}$, $\lambda = \frac{2\pi}{k}$ e $v = \frac{1}{\sqrt{\mu\varepsilon}}$ rispettivamente il numero d'onda, la lunghezza d'onda e la velocità di propagazione nel mezzo omogeneo indefinito, si ha $k_z = \sqrt{k^2 - k_t^2} = k\sqrt{1 - (f_c/f)^2}$.
+
+        \begin{definition}[Lunghezza d'onda guidata]
+            Per lunghezza d'onda guidata $\lambda_g$ si intende la periodicità spaziale del campo lungo l'asse $z$ della guida:
+            \[
+                \lambda_g = \frac{2\pi}{k_z} = \frac{\lambda}{\sqrt{1 - \left(\dfrac{f_c}{f}\right)^2}}.
+            \]
+        \end{definition}
+
+        \begin{definition}[Velocità di fase]
+            Per velocità di fase $v_f$ si intende la velocità con cui si propagano lungo $z$ i piani a fase costante del modo:
+            \[
+                v_f = \frac{\omega}{k_z} = \frac{v}{\sqrt{1 - \left(\dfrac{f_c}{f}\right)^2}}.
+            \]
+        \end{definition}
+
+        \begin{definition}[Velocità di gruppo]
+            Per velocità di gruppo $v_g$ si intende la velocità di propagazione dell'inviluppo (e dell'energia elettromagnetica) lungo la guida:
+            \[
+                v_g = \left(\frac{\mathrm d k_z}{\mathrm d\omega}\right)^{-1} = \frac{\mathrm d\omega}{\mathrm d k_z} = \frac{k_z}{\omega\mu\varepsilon} = v\sqrt{1 - \left(\frac{f_c}{f}\right)^2}.
+            \]
+        \end{definition}
+
+        Si osservi che, per $f > f_c$, valgono $\lambda_g > \lambda$, $v_g < v < v_f$ e la relazione notevole $v_f\,v_g = v^2 = \frac{1}{\mu\varepsilon}$.
+
+\section{Linee equivalenti dei modi}
+    In generale, un qualsiasi sistema retto dalle equazioni del telegrafo può essere scritto nella forma
+    \[
+        \begin{aligned}
+            V'(z) &= -Z\,I(z), \\
+            I'(z) &= -Y\,V(z),
+        \end{aligned}
+    \]
+    dove $Z$ e $Y$ rappresentano rispettivamente l'impedenza serie e l'ammettenza parallelo per unità di lunghezza.
+    Disaccoppiando il sistema si ottiene l'equazione di Helmholtz monodimensionale
+    \[
+        V''(z) = ZY\,V(z) = \gamma^2 V(z), \qquad \gamma = \sqrt{ZY} = j k_z,
+    \]
+    la cui soluzione generale è la sovrapposizione di un'onda progressiva e di una regressiva:
+    \[
+        V(z) = V^+ e^{-\gamma z} + V^- e^{\gamma z}.
+    \]
+    Sostituendo nella prima equazione del telegrafo si ricava la corrente:
+    \[
+        I(z) = -\frac{1}{Z} V'(z) = \frac{\gamma}{Z}\left(V^+ e^{-\gamma z} - V^- e^{\gamma z}\right).
+    \]
+    Data la definizione di \textit{impedenza caratteristica} come rapporto $Z_\infty := V^+/I^+$ per una singola onda progressiva (o $-V^-/I^-$ per un'onda regressiva), dal confronto con l'espressione della corrente si ottiene:
+    \[
+        Z_\infty = \frac{Z}{\gamma} = \frac{\gamma}{Y} = \sqrt{\frac{Z}{Y}}.
+    \]
+
+    Applicando tale espressione ai modi TE e TM, in analogia con una linea di trasmissione ordinaria, si ottengono i parametri riassunti in \Cref{tab:impedenze-modi}.
+
+    \begin{table}[H]
+        \centering
+        \renewcommand{\arraystretch}{2.0}
+        \begin{tabular}{lcccc}
+            \hline
+            \textbf{Sistema} & $Z$ & $Y$ & $\gamma = \sqrt{ZY}$ & $Z_\infty = \sqrt{Z/Y}$ \\
+            \hline
+            Linea standard & $R + j\omega L$ & $G + j\omega C$ & $\sqrt{(R+j\omega L)(G+j\omega C)}$ & $\sqrt{\dfrac{R+j\omega L}{G+j\omega C}}$ \\[6pt]
+            Modo TE & $j\omega\mu$ & $\dfrac{j k_z^2}{\omega\mu}$ & $j k_z$ & $\dfrac{\omega\mu}{k_z}$ \\[6pt]
+            Modo TM & $\dfrac{j k_z^2}{\omega\varepsilon}$ & $j\omega\varepsilon$ & $j k_z$ & $\dfrac{k_z}{\omega\varepsilon}$ \\[6pt]
+            \hline
+        \end{tabular}
+        \label{tab:impedenze-modi}
+    \end{table}
+
+\section{Discontinuità in guida}
+    Per \emph{discontinuità} in guida d'onda si intende presenza di regioni a parametri disomogenei ($\varepsilon_d \neq \varepsilon$ oppure $\mu_d \neq \mu$) rispetto al resto della sezione.
+
+   \subsection{Iridi} 
+        Un'\emph{iride} è una discontinuità in guida composta da una sottile lastra in metallo dotata di una apertura.
+        A seconda della forma dell'apertura cambia l'effetto dell'iride introdotto sull'onda:
         
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[
+                >=latex,
+                wg/.style={draw=black, very thick},
+                iris/.style={draw=black, semithick, fill=gray!25},
+                efield/.style={->, semithick, red!70!black}
+            ]
+                % Parametri geometrici
+                \pgfmathsetmacro{\rectW}{3.6}    % larghezza guida rettangolare
+                \pgfmathsetmacro{\rectH}{2.0}    % altezza guida rettangolare
+                \pgfmathsetmacro{\finW}{0.95}    % larghezza alette induttive rettangolari
+                \pgfmathsetmacro{\finH}{0.55}    % altezza alette capacitive rettangolari
+                \pgfmathsetmacro{\circR}{1.15}   % raggio esterno guida circolare
+                \pgfmathsetmacro{\holeR}{0.68}   % raggio apertura circolare induttiva
+                \pgfmathsetmacro{\circFin}{0.45} % semialtezza apertura capacitiva circolare
+                \pgfmathsetmacro{\colGap}{6.4}   % distanza orizzontale tra le colonne
+                \pgfmathsetmacro{\rowGap}{-4.5}  % distanza verticale tra le righe
 
-    
-%     \subsection{Modi TE}
-%         I modi detti \textit{} (TE) sono i modi aventi componente $z$ del campo elettrico nulla.
-%         In altre parole, il campo elettrico è perpendicolare alla direzione di propagazione.
-%         Sono anche detti modi $H$.
+                % 1. Rettangolare induttiva (TE10)
+                \begin{scope}[shift={(0, 0)}]
+                    \node[above, font=\small\bfseries] at (\rectW/2, \rectH + 0.15) {Rettangolare -- Induttiva};
+                    \draw[iris] (0, 0) rectangle (\finW, \rectH);
+                    \draw[iris] (\rectW - \finW, 0) rectangle (\rectW, \rectH);
+                    \draw[wg] (0, 0) rectangle (\rectW, \rectH);
+                    \foreach \dx in {-0.45, 0, 0.45} {
+                        \draw[efield] (\rectW/2 + \dx, 0.2) -- (\rectW/2 + \dx, \rectH - 0.2);
+                    }
+                    \node[below, font=\footnotesize, align=center] at (\rectW/2, -0.15) {Modo $\mathrm{TE}_{10}$ ($B < 0$)\\bordi $\parallel \mathbf E$};
+                \end{scope}
 
-%     \subsection{Modi TM}
-%         I modi detti \textit{Trensverse Magnetic} (TM) sono i modi aventi componente $z$ del campo magnetico nulla.
-%         In altre parole, il campo magnetico è perpendicolare alla direzione di propagazione.
-%         Sono anche detti modi $E$.
+                % 2. Rettangolare capacitiva (TE10)
+                \begin{scope}[shift={(\colGap, 0)}]
+                    \node[above, font=\small\bfseries] at (\rectW/2, \rectH + 0.15) {Rettangolare -- Capacitiva};
+                    \draw[iris] (0, 0) rectangle (\rectW, \finH);
+                    \draw[iris] (0, \rectH - \finH) rectangle (\rectW, \rectH);
+                    \draw[wg] (0, 0) rectangle (\rectW, \rectH);
+                    \foreach \dx in {-0.9, 0, 0.9} {
+                        \draw[efield] (\rectW/2 + \dx, \finH + 0.12) -- (\rectW/2 + \dx, \rectH - \finH - 0.12);
+                    }
+                    \node[below, font=\footnotesize, align=center] at (\rectW/2, -0.15) {Modo $\mathrm{TE}_{10}$ ($B > 0$)\\bordi $\perp \mathbf E$};
+                \end{scope}
 
-%     \subsection{Espansione modale}
-%         I campi elettrico e magnetico all'interno di una guida sono deteriminabili come combinazione lineare di autofunzioni soluzione alle equazioni di Maxwell con condizioni al contorno.
-%         Infatti, i campi assumono la forma
-%         \[
-%             \mathbf{E}_t = \sum_{i} V_{i}(z) \mathbf{e}_{i}(x, y), \qquad \mathbf{H}_t = \sum_{i} I_{i}(z) \mathbf{h}_{i}(x, y)
-%         \]
-%         dove ogni indice $i$ rapprensenta un modo $(\mathbf{e}_i, \mathbf{h}_i)$ e i coefficienti $V_{i}(z), I_{i}(z)$ sono detti coefficienti di linee modali, ovvero ogni modo è schematizzabile in una linea monodimensionale le cui soluzioni sono proprio $V_{i}(z), I_{i}(z)$.
+                % 3. Circolare induttiva (TE11)
+                \begin{scope}[shift={(\rectW/2, \rowGap + \circR)}]
+                    \node[above, font=\small\bfseries] at (0, \circR + 0.15) {Circolare -- Induttiva};
+                    \fill[gray!25, even odd rule] (0, 0) circle (\circR) (0, 0) circle (\holeR);
+                    \draw[wg] (0, 0) circle (\circR);
+                    \draw[semithick] (0, 0) circle (\holeR);
+                    \draw[efield] (-0.34, -0.50) to[bend left=14] (-0.34, 0.50);
+                    \draw[efield] (0, -0.56) -- (0, 0.56);
+                    \draw[efield] (0.34, -0.50) to[bend right=14] (0.34, 0.50);
+                    \node[below, font=\footnotesize, align=center] at (0, -\circR - 0.15) {Modo $\mathrm{TE}_{11}$ ($B < 0$)\\apertura concentrica (o alette $\parallel \mathbf E$)};
+                \end{scope}
 
-% \section{Linee equivalenti}
-%     Nella sezione precedente abbiamo introdotto il concetto di linea equivalente per un determinato modo $(\mathbf{e}_i, \mathbf{h}_i)$, ovvero che i coefficienti $V_{i}(z), I_{i}(z)$ sono soluzioni delle equazioni del Telegrafo.
-%     La costante di propagazione vale
-%     \[
-%         k_{i} = \sqrt{k^2 - k^{2}_{ci}}
-%     \]
-%     dove $k$ è un fattore che dipende da $\varepsilon$ del materiale nella sezione trasversale, mentre $k_{ci}$ è determinato completamente dalla geometria della guida $k_{ci} = \frac{2 \pi f_c}{c}$.
-%     A seconda del materiale nella sezione trasversale, un determinato modo può propagarsi o meno attraverso la guida, infatti se  
-%     \[
-%         k > k_{ci} \implies k_{i} \in \mathbb{R}
-%     \] 
-%     si propaga, se invece
-%     \[
-%         k < k_{ci} \implies k_{i} \notin \mathbb{R}
-%     \] 
-%     tale modo non si propaga.
+                % 4. Circolare capacitiva (TE11)
+                \begin{scope}[shift={(\colGap + \rectW/2, \rowGap + \circR)}]
+                    \node[above, font=\small\bfseries] at (0, \circR + 0.15) {Circolare -- Capacitiva};
+                    \begin{scope}
+                        \clip (0, 0) circle (\circR);
+                        \draw[iris] (-\circR - 0.1, \circFin) rectangle (\circR + 0.1, \circR + 0.1);
+                        \draw[iris] (-\circR - 0.1, -\circR - 0.1) rectangle (\circR + 0.1, -\circFin);
+                    \end{scope}
+                    \draw[wg] (0, 0) circle (\circR);
+                    \draw[efield] (-0.52, -\circFin + 0.10) to[bend left=10] (-0.52, \circFin - 0.10);
+                    \draw[efield] (0, -\circFin + 0.10) -- (0, \circFin - 0.10);
+                    \draw[efield] (0.52, -\circFin + 0.10) to[bend right=10] (0.52, \circFin - 0.10);
+                    \node[below, font=\footnotesize, align=center] at (0, -\circR - 0.15) {Modo $\mathrm{TE}_{11}$ ($B > 0$)\\alette $\perp \mathbf E$ (dipendente dalla polarizzazione)};
+                \end{scope}
+            \end{tikzpicture}
+            \caption{Iridi induttive e capacitive in guida rettangolare (valide per il modo fondamentale $\mathrm{TE}_{10}$) e in guida circolare (valide per il modo fondamentale $\mathrm{TE}_{11}$); le frecce indicano le linee di campo elettrico $\mathbf E$.}
+            \label{fig:iridi-guide-onda}
+        \end{figure}
+
+\section{Forme dei modi}
+    Per \emph{forma} di un modo si intende il campo trasversale $\mathbf e$ o $\mathbf h$ di un modo.
+    A seconda del modo (TE o TM), come ricavato in \Cref{section:modes}, una forma è determinata dai rispettivi potenziali scalari (la \emph{forma principale del modo}, ovvero se modo TE la forma $\mathbf h$ e viceversa) mentre l'altra dalla relazione di proporzionalità fra forma principale e prodotto vettoriale tra forma secondaria e il versore $\mathbf u_z$.
+
+    Di conseguenza, le forme di un modo sono completamente determinabili a partire dal potenziale scalare trasversale, il quale a sua volta dipende unicamente dalla geometria della guida e dalle condizioni al contorno.
+
+    \subsection{Forme in guide rettangolari}
+        Si consideri una guida rettangolare di sezione $[0, a] \times [0, b]$ in coordinate cartesiane (\Cref{fig:sezioni-guide-onda}).
+        Per un generico potenziale scalare $\Phi(x, y)$ ($\psi$ nel caso TE, $\phi$ nel caso TM), l'equazione di Helmholtz bidimensionale $\partial_{xx}\Phi + \partial_{yy}\Phi + k_t^2\Phi = 0$ si risolve per separazione di variabili ponendo $\Phi(x, y) = X(x)\,Y(y)$:
+        \[
+            \frac{X''(x)}{X(x)} + \frac{Y''(y)}{Y(y)} = -k_t^2
+            \implies
+            \begin{aligned}
+                X''(x) + k_x^2 X(x) &= 0, \\
+                Y''(y) + k_y^2 Y(y) &= 0,
+            \end{aligned}
+            \qquad k_t^2 = k_x^2 + k_y^2.
+        \]
+        Le pareti metalliche impongono l'annullamento della componente tangenziale del campo elettrico ($\mathbf E_{\mathrm{tan}} = \mathbf 0$ su $x \in \{0, a\}$ e $y \in \{0, b\}$), quantizzando $k_x$ e $k_y$ tramite due interi $(m, n)$:
+
+        \begin{itemize}
+            \item \textbf{Modi $\mathrm{TE}_{mn}$:} Si ottiene
+            \[
+                \psi_{mn}(x, y) = C_{mn}\cos\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right),
+                \qquad m, n \in \mathbb N, \quad (m, n) \neq (0, 0),
+            \]
+            dove $(0, 0)$ è escluso perché produce $\psi$ costante e dunque campo nullo. Le forme modali risultano
+            \[
+                \begin{aligned}
+                    \mathbf h_{mn}(x, y) &= C_{mn}\left[\frac{m\pi}{a}\sin\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right)\mathbf u_x + \frac{n\pi}{b}\cos\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right)\mathbf u_y\right], \\
+                    \mathbf e_{mn}(x, y) &= C_{mn}\left[\frac{n\pi}{b}\cos\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right)\mathbf u_x - \frac{m\pi}{a}\sin\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right)\mathbf u_y\right].
+                \end{aligned}
+            \]
+
+            \item \textbf{Modi $\mathrm{TM}_{mn}$:} Si ottiene
+            \[
+                \phi_{mn}(x, y) = D_{mn}\sin\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right),
+                \qquad m, n \in \mathbb N_{\ge 1},
+            \]
+            dove né $m$ né $n$ possono annullarsi (altrimenti $\phi_{mn} \equiv 0$). Le forme modali risultano
+            \[
+                \begin{aligned}
+                    \mathbf e_{mn}(x, y) &= -D_{mn}\left[\frac{m\pi}{a}\cos\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right)\mathbf u_x + \frac{n\pi}{b}\sin\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right)\mathbf u_y\right], \\
+                    \mathbf h_{mn}(x, y) &= D_{mn}\left[\frac{n\pi}{b}\sin\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right)\mathbf u_x - \frac{m\pi}{a}\cos\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right)\mathbf u_y\right].
+                \end{aligned}
+            \]
+        \end{itemize}
+
+        In entrambi i casi si ha $k_x = \frac{m\pi}{a}$ e $k_y = \frac{n\pi}{b}$, per cui il numero d'onda trasversale e la frequenza di taglio del modo $(m, n)$ valgono
+        \[
+            k_{t,mn} = \sqrt{\left(\frac{m\pi}{a}\right)^2 + \left(\frac{n\pi}{b}\right)^2},
+            \qquad
+            f_{c,mn} = \frac{k_{t,mn}}{2\pi\sqrt{\mu\varepsilon}} = \frac{v}{2}\sqrt{\left(\frac{m}{a}\right)^2 + \left(\frac{n}{b}\right)^2}.
+        \]
+        Imponendo la normalizzazione unitaria delle forme modali sulla sezione trasversale $S = [0, a] \times [0, b]$, ovvero $\iint_S \abs{\mathbf e_{mn}}^2\,\mathrm dS = \iint_S \abs{\mathbf h_{mn}}^2\,\mathrm dS = 1$, le costanti $C_{mn}$ e $D_{mn}$ risultano
+        \[
+            C_{mn} = \frac{\sqrt{(2 - \delta_{m0})(2 - \delta_{n0})}}{k_{t,mn}\sqrt{ab}},
+            \qquad
+            D_{mn} = \frac{2}{k_{t,mn}\sqrt{ab}},
+        \]
+        dove $\delta_{k0}$ è il delta di Kronecker ($\delta_{00} = 1$ e $\delta_{k0} = 0$ per $k \ge 1$).
+        I due interi $m$ e $n$ rappresentano il numero di mezze lunghezze d'onda contenute rispettivamente lungo i lati $a$ e $b$. Assumendo $a > b$, il modo con frequenza di taglio minima (detto \emph{modo fondamentale}) è il modo $\mathrm{TE}_{10}$, con $f_{c,10} = \frac{v}{2a}$, mentre il primo modo TM è il $\mathrm{TM}_{11}$.
+
+    \subsection{Forme in guide circolari}
+        Si consideri una guida circolare di raggio $R$ in coordinate polari $(\rho, \varphi)$ con $\rho \in [0, R]$ e $\varphi \in [0, 2\pi)$ (\Cref{fig:sezioni-guide-onda}).
+        Applicando il cambio di variabili $x = \rho\cos\varphi$, $y = \rho\sin\varphi$, l'equazione di Helmholtz bidimensionale $\nabla_t^2\Phi + k_t^2\Phi = 0$ per un generico potenziale scalare $\Phi(\rho, \varphi)$ ($\psi$ nel caso TE, $\phi$ nel caso TM) assume la forma
+        \[
+            \partial_{\rho\rho}\Phi + \frac{1}{\rho}\partial_\rho\Phi + \frac{1}{\rho^2}\partial_{\varphi\varphi}\Phi + k_t^2\Phi = 0.
+        \]
+        Separando le variabili in una componente radiale e una angolare ponendo $\Phi(\rho, \varphi) = P(\rho)\,Q(\varphi)$, dividendo per $P(\rho)\,Q(\varphi)$ e moltiplicando per $\rho^2$, si ottiene
+        \[
+            \frac{\rho^2 P''(\rho) + \rho P'(\rho)}{P(\rho)} + k_t^2\rho^2 = -\frac{Q''(\varphi)}{Q(\varphi)}.
+        \]
+        Poiché il primo membro dipende solo da $\rho$ e il secondo solo da $\varphi$, entrambi devono essere uguali a una costante di separazione $m^2$, generando il sistema disaccoppiato
+        \[
+            \begin{aligned}
+                Q''(\varphi) + m^2 Q(\varphi) &= 0, \\
+                \rho^2 P''(\rho) + \rho P'(\rho) + \bigl(k_t^2\rho^2 - m^2\bigr)P(\rho) &= 0.
+            \end{aligned}
+        \]
+
+        La componente angolare deve essere periodica di periodo $2\pi$ per la continuità fisica del campo ($Q(\varphi + 2\pi) = Q(\varphi)$), il che impone $m \in \mathbb N$ e soluzioni nella forma
+        \[
+            Q(\varphi) = A\cos(m\varphi) + B\sin(m\varphi).
+        \]
+
+        Per la componente radiale, ponendo il cambio di variabile adimensionale $u = k_t\rho$, si riconosce l'\emph{equazione differenziale di Bessel} di ordine $m$:
+        \[
+            u^2 \frac{\mathrm d^2 P}{\mathrm du^2} + u \frac{\mathrm d P}{\mathrm du} + \left(u^2 - m^2\right) P = 0.
+        \]
+        La soluzione generale di tale equazione è una combinazione lineare delle \emph{funzioni di Bessel di prima specie} $J_m$ e di \emph{seconda specie} (o funzioni di Neumann) $Y_m$:
+        \[
+            P(\rho) = c_1\,J_m(k_t\rho) + c_2\,Y_m(k_t\rho).
+        \]
+        Poiché l'asse $\rho = 0$ appartiene alla sezione cava della guida e $Y_m(u)$ diverge per $u \to 0^+$, la finitezza fisica dei campi sull'asse impone $c_2 = 0$, riducendo la dipendenza radiale a
+        \[
+            P(\rho) = c_1 J_m(k_t\rho).
+        \]
+
+        Il numero d'onda trasversale $k_t$ viene quindi quantizzato imponendo le condizioni al contorno sulla parete metallica $\rho = R$ ($\mathbf E_{\mathrm{tan}} = \mathbf 0$):
+        \begin{itemize}
+            \item \textbf{Modi $\mathrm{TE}_{mn}$:} in coordinate polari $\mathbf e = \mathbf u_z \times \nabla_t\psi = -\frac{1}{\rho}\partial_\varphi\psi\,\mathbf u_\rho + \partial_\rho\psi\,\mathbf u_\varphi$, per cui l'annullamento della componente tangenziale $e_\varphi$ in $\rho = R$ impone $\partial_\rho\psi|_{\rho=R} = 0$, ovvero
+            \[
+                J'_m(k_t R) = 0 \implies k_{t,mn}^{\mathrm{TE}} = \frac{p'_{mn}}{R},
+                \qquad
+                f_{c,mn}^{\mathrm{TE}} = \frac{p'_{mn}}{2\pi R\sqrt{\mu\varepsilon}} = \frac{v\,p'_{mn}}{2\pi R},
+            \]
+            dove $p'_{mn}$ ($n \in \mathbb N_{\ge 1}$) indica l'$n$-esimo zero positivo di $J'_m(u)$.
+
+            \item \textbf{Modi $\mathrm{TM}_{mn}$:} poiché $\hat E_z \propto \phi$, l'annullamento della componente tangenziale $\hat E_z$ in $\rho = R$ impone $\phi|_{\rho=R} = 0$, ovvero
+            \[
+                J_m(k_t R) = 0 \implies k_{t,mn}^{\mathrm{TM}} = \frac{p_{mn}}{R},
+                \qquad
+                f_{c,mn}^{\mathrm{TM}} = \frac{p_{mn}}{2\pi R\sqrt{\mu\varepsilon}} = \frac{v\,p_{mn}}{2\pi R},
+            \]
+            dove $p_{mn}$ ($n \in \mathbb N_{\ge 1}$) indica l'$n$-esimo zero positivo di $J_m(u)$.
+        \end{itemize}
+
+        A differenza della guida rettangolare, $k_{t,mn}$ non è espresso da una formula elementare nei due indici, ma dagli zeri delle funzioni di Bessel: $m \in \mathbb N$ determina l'ordine (numero di variazioni angolari lungo $\varphi$), mentre $n \in \mathbb N_{\ge 1}$ seleziona l'$n$-esimo zero positivo in direzione radiale (per $m \ge 1$, le scelte $\cos(m\varphi)$ e $\sin(m\varphi)$ producono due polarizzazioni ortogonali degeneri con la stessa frequenza di taglio).
+        Poiché il più piccolo zero positivo è $p'_{11} \approx 1{,}841$ (seguito da $p_{01} \approx 2{,}405$), il \emph{modo fondamentale} di una guida circolare è il modo $\mathrm{TE}_{11}$, seguito dal primo modo TM, il $\mathrm{TM}_{01}$.
