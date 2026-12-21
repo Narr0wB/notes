@@ -361,7 +361,7 @@
         Z_\infty = \frac{Z}{\gamma} = \frac{\gamma}{Y} = \sqrt{\frac{Z}{Y}}.
     \]
 
-    Applicando tale espressione ai modi TE e TM, in analogia con una linea di trasmissione ordinaria, si ottengono i parametri riassunti in \Cref{tab:impedenze-modi}.
+    Applicando tale espressione ai modi TE e TM, in analogia con una linea di trasmissione ordinaria, si ottengono i parametri riassunti nella seguente tabella:
 
     \begin{table}[H]
         \centering
@@ -375,89 +375,7 @@
             Modo TM & $\dfrac{j k_z^2}{\omega\varepsilon}$ & $j\omega\varepsilon$ & $j k_z$ & $\dfrac{k_z}{\omega\varepsilon}$ \\[6pt]
             \hline
         \end{tabular}
-        \label{tab:impedenze-modi}
     \end{table}
-
-\section{Discontinuità in guida}
-    Per \emph{discontinuità} in guida d'onda si intende presenza di regioni a parametri disomogenei ($\varepsilon_d \neq \varepsilon$ oppure $\mu_d \neq \mu$) rispetto al resto della sezione.
-
-   \subsection{Iridi} 
-        Un'\emph{iride} è una discontinuità in guida composta da una sottile lastra in metallo dotata di una apertura.
-        A seconda della forma dell'apertura cambia l'effetto dell'iride introdotto sull'onda:
-        
-        \begin{figure}[H]
-            \centering
-            \begin{tikzpicture}[
-                >=latex,
-                wg/.style={draw=black, very thick},
-                iris/.style={draw=black, semithick, fill=gray!25},
-                efield/.style={->, semithick, red!70!black}
-            ]
-                % Parametri geometrici
-                \pgfmathsetmacro{\rectW}{3.6}    % larghezza guida rettangolare
-                \pgfmathsetmacro{\rectH}{2.0}    % altezza guida rettangolare
-                \pgfmathsetmacro{\finW}{0.95}    % larghezza alette induttive rettangolari
-                \pgfmathsetmacro{\finH}{0.55}    % altezza alette capacitive rettangolari
-                \pgfmathsetmacro{\circR}{1.15}   % raggio esterno guida circolare
-                \pgfmathsetmacro{\holeR}{0.68}   % raggio apertura circolare induttiva
-                \pgfmathsetmacro{\circFin}{0.45} % semialtezza apertura capacitiva circolare
-                \pgfmathsetmacro{\colGap}{6.4}   % distanza orizzontale tra le colonne
-                \pgfmathsetmacro{\rowGap}{-4.5}  % distanza verticale tra le righe
-
-                % 1. Rettangolare induttiva (TE10)
-                \begin{scope}[shift={(0, 0)}]
-                    \node[above, font=\small\bfseries] at (\rectW/2, \rectH + 0.15) {Rettangolare -- Induttiva};
-                    \draw[iris] (0, 0) rectangle (\finW, \rectH);
-                    \draw[iris] (\rectW - \finW, 0) rectangle (\rectW, \rectH);
-                    \draw[wg] (0, 0) rectangle (\rectW, \rectH);
-                    \foreach \dx in {-0.45, 0, 0.45} {
-                        \draw[efield] (\rectW/2 + \dx, 0.2) -- (\rectW/2 + \dx, \rectH - 0.2);
-                    }
-                    \node[below, font=\footnotesize, align=center] at (\rectW/2, -0.15) {Modo $\mathrm{TE}_{10}$ ($B < 0$)\\bordi $\parallel \mathbf E$};
-                \end{scope}
-
-                % 2. Rettangolare capacitiva (TE10)
-                \begin{scope}[shift={(\colGap, 0)}]
-                    \node[above, font=\small\bfseries] at (\rectW/2, \rectH + 0.15) {Rettangolare -- Capacitiva};
-                    \draw[iris] (0, 0) rectangle (\rectW, \finH);
-                    \draw[iris] (0, \rectH - \finH) rectangle (\rectW, \rectH);
-                    \draw[wg] (0, 0) rectangle (\rectW, \rectH);
-                    \foreach \dx in {-0.9, 0, 0.9} {
-                        \draw[efield] (\rectW/2 + \dx, \finH + 0.12) -- (\rectW/2 + \dx, \rectH - \finH - 0.12);
-                    }
-                    \node[below, font=\footnotesize, align=center] at (\rectW/2, -0.15) {Modo $\mathrm{TE}_{10}$ ($B > 0$)\\bordi $\perp \mathbf E$};
-                \end{scope}
-
-                % 3. Circolare induttiva (TE11)
-                \begin{scope}[shift={(\rectW/2, \rowGap + \circR)}]
-                    \node[above, font=\small\bfseries] at (0, \circR + 0.15) {Circolare -- Induttiva};
-                    \fill[gray!25, even odd rule] (0, 0) circle (\circR) (0, 0) circle (\holeR);
-                    \draw[wg] (0, 0) circle (\circR);
-                    \draw[semithick] (0, 0) circle (\holeR);
-                    \draw[efield] (-0.34, -0.50) to[bend left=14] (-0.34, 0.50);
-                    \draw[efield] (0, -0.56) -- (0, 0.56);
-                    \draw[efield] (0.34, -0.50) to[bend right=14] (0.34, 0.50);
-                    \node[below, font=\footnotesize, align=center] at (0, -\circR - 0.15) {Modo $\mathrm{TE}_{11}$ ($B < 0$)\\apertura concentrica (o alette $\parallel \mathbf E$)};
-                \end{scope}
-
-                % 4. Circolare capacitiva (TE11)
-                \begin{scope}[shift={(\colGap + \rectW/2, \rowGap + \circR)}]
-                    \node[above, font=\small\bfseries] at (0, \circR + 0.15) {Circolare -- Capacitiva};
-                    \begin{scope}
-                        \clip (0, 0) circle (\circR);
-                        \draw[iris] (-\circR - 0.1, \circFin) rectangle (\circR + 0.1, \circR + 0.1);
-                        \draw[iris] (-\circR - 0.1, -\circR - 0.1) rectangle (\circR + 0.1, -\circFin);
-                    \end{scope}
-                    \draw[wg] (0, 0) circle (\circR);
-                    \draw[efield] (-0.52, -\circFin + 0.10) to[bend left=10] (-0.52, \circFin - 0.10);
-                    \draw[efield] (0, -\circFin + 0.10) -- (0, \circFin - 0.10);
-                    \draw[efield] (0.52, -\circFin + 0.10) to[bend right=10] (0.52, \circFin - 0.10);
-                    \node[below, font=\footnotesize, align=center] at (0, -\circR - 0.15) {Modo $\mathrm{TE}_{11}$ ($B > 0$)\\alette $\perp \mathbf E$ (dipendente dalla polarizzazione)};
-                \end{scope}
-            \end{tikzpicture}
-            \caption{Iridi induttive e capacitive in guida rettangolare (valide per il modo fondamentale $\mathrm{TE}_{10}$) e in guida circolare (valide per il modo fondamentale $\mathrm{TE}_{11}$); le frecce indicano le linee di campo elettrico $\mathbf E$.}
-            \label{fig:iridi-guide-onda}
-        \end{figure}
 
 \section{Forme dei modi}
     Per \emph{forma} di un modo si intende il campo trasversale $\mathbf e$ o $\mathbf h$ di un modo.
@@ -480,7 +398,7 @@
         Le pareti metalliche impongono l'annullamento della componente tangenziale del campo elettrico ($\mathbf E_{\mathrm{tan}} = \mathbf 0$ su $x \in \{0, a\}$ e $y \in \{0, b\}$), quantizzando $k_x$ e $k_y$ tramite due interi $(m, n)$:
 
         \begin{itemize}
-            \item \textbf{Modi $\mathrm{TE}_{mn}$:} Si ottiene
+            \item \textbf{Modi $\mathrm{TE}_{mn}$:} poiché $\mathbf e = \mathbf u_z \times \nabla_t\psi = (-\partial_y\psi)\,\mathbf u_x + (\partial_x\psi)\,\mathbf u_y$, l'annullamento di $e_y$ su $x = 0, a$ e di $e_x$ su $y = 0, b$ impone condizioni di Neumann ($\partial_x\psi = 0$ su $x = 0, a$ e $\partial_y\psi = 0$ su $y = 0, b$). Si ottiene quindi
             \[
                 \psi_{mn}(x, y) = C_{mn}\cos\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right),
                 \qquad m, n \in \mathbb N, \quad (m, n) \neq (0, 0),
@@ -493,7 +411,7 @@
                 \end{aligned}
             \]
 
-            \item \textbf{Modi $\mathrm{TM}_{mn}$:} Si ottiene
+            \item \textbf{Modi $\mathrm{TM}_{mn}$:} poiché $\hat E_z \propto \phi$, l'annullamento della componente tangenziale $\hat E_z$ sulle quattro pareti impone condizioni di Dirichlet ($\phi = 0$ su $x = 0, a$ e $y = 0, b$). Si ottiene quindi
             \[
                 \phi_{mn}(x, y) = D_{mn}\sin\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right),
                 \qquad m, n \in \mathbb N_{\ge 1},
@@ -579,3 +497,262 @@
 
         A differenza della guida rettangolare, $k_{t,mn}$ non è espresso da una formula elementare nei due indici, ma dagli zeri delle funzioni di Bessel: $m \in \mathbb N$ determina l'ordine (numero di variazioni angolari lungo $\varphi$), mentre $n \in \mathbb N_{\ge 1}$ seleziona l'$n$-esimo zero positivo in direzione radiale (per $m \ge 1$, le scelte $\cos(m\varphi)$ e $\sin(m\varphi)$ producono due polarizzazioni ortogonali degeneri con la stessa frequenza di taglio).
         Poiché il più piccolo zero positivo è $p'_{11} \approx 1{,}841$ (seguito da $p_{01} \approx 2{,}405$), il \emph{modo fondamentale} di una guida circolare è il modo $\mathrm{TE}_{11}$, seguito dal primo modo TM, il $\mathrm{TM}_{01}$.
+
+    \subsection{Forme in cavi coassiali}
+        Un cavo coassiale è schematizzabile come una guida circolare dentro cui è posto trasversalmente un cilindro conduttore.
+        Di conseguenza la sezione trasversale non è più un cerchio ma bensì una corona circolare determinata da due raggi: $a$, il raggio esterno, e $b$ il raggio interno (\Cref{fig:cavo-coassiale}).
+
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[
+                >=latex,
+                wg/.style={draw=black, very thick},
+                metal/.style={draw=black, semithick, fill=gray!35},
+                diel/.style={draw=black, thin, fill=gray!8},
+                axis/.style={->, semithick},
+                pt/.style={circle, fill=black, inner sep=1.2pt}
+            ]
+                % Parametri geometrici (sezione trasversale)
+                \pgfmathsetmacro{\radA}{1.65}     % raggio esterno dielettrico (a)
+                \pgfmathsetmacro{\wallT}{0.16}    % spessore guaina conduttrice esterna
+                \pgfmathsetmacro{\radB}{0.56}     % raggio conduttore interno (b)
+                \pgfmathsetmacro{\polarExt}{0.55} % estensione asse polare
+                \pgfmathsetmacro{\pRho}{1.05}     % coordinata radiale rho di P
+                \pgfmathsetmacro{\pPhi}{52}       % coordinata angolare varphi di P (gradi)
+                \pgfmathsetmacro{\arcR}{0.80}     % raggio arco angolo varphi
+                \pgfmathsetmacro{\angA}{-145}     % angolo freccia raggio a
+                \pgfmathsetmacro{\angB}{-60}      % angolo freccia raggio b
+                \pgfmathsetmacro{\zSymR}{0.12}    % raggio simbolo asse z entrante
+                \pgfmathsetmacro{\zCross}{\zSymR*0.7071}
+
+                % Parametri geometrici (vista longitudinale)
+                \pgfmathsetmacro{\shiftX}{4.3}    % spostamento orizzontale pannello destro
+                \pgfmathsetmacro{\lOut}{2.1}      % lunghezza conduttore esterno
+                \pgfmathsetmacro{\lDiel}{3.1}     % lunghezza dielettrico
+                \pgfmathsetmacro{\lIn}{4.0}       % lunghezza conduttore interno
+                \pgfmathsetmacro{\rOut}{1.05}     % raggio esterno vista 3D
+                \pgfmathsetmacro{\rDiel}{0.90}    % raggio dielettrico vista 3D
+                \pgfmathsetmacro{\rIn}{0.30}      % raggio conduttore interno vista 3D
+
+                % --- Pannello sinistro: sezione trasversale ---
+                \begin{scope}[shift={(0, 0)}]
+                    % Conduttore esterno (anello metallico)
+                    \fill[gray!35, even odd rule]
+                        (0, 0) circle (\radA + \wallT) (0, 0) circle (\radA);
+                    \draw[semithick] (0, 0) circle (\radA + \wallT);
+                    % Dielettrico (corona circolare b < rho < a)
+                    \fill[gray!6, even odd rule]
+                        (0, 0) circle (\radA) (0, 0) circle (\radB);
+                    % Conduttore interno
+                    \fill[gray!35] (0, 0) circle (\radB);
+                    \draw[wg] (0, 0) circle (\radA);
+                    \draw[wg] (0, 0) circle (\radB);
+
+                    % Asse polare e punto P(rho, varphi)
+                    \draw[axis] (0, 0) -- (\radA + \wallT + \polarExt, 0) node[right, font=\small] {$\varphi = 0$};
+                    \draw[axis] (0, 0) -- (\pPhi:\pRho)
+                        node[pos=0.72, left=1pt, font=\small] {$\rho$};
+                    \draw[->, thin] (\arcR, 0) arc (0:\pPhi:\arcR);
+                    \node[font=\small] at ({\pPhi/2}:{\arcR + 0.22}) {$\varphi$};
+                    \node[pt] at (\pPhi:\pRho) {};
+                    \node[above=2pt, font=\footnotesize] at (\pPhi:\pRho) {$P(\rho, \varphi)$};
+
+                    % Raggi a e b
+                    \draw[->, semithick] (0, 0) -- (\angA:\radA)
+                        node[pos=0.68, above left, font=\small] {$a$};
+                    \draw[->, semithick] (0, 0) -- (\angB:\radB);
+                    \node[font=\small] at (\angB - 18:\radB*0.58) {$b$};
+
+                    % Asse z entrante nel foglio
+                    \draw[semithick, fill=white] (0, 0) circle (\zSymR);
+                    \draw[semithick] (-\zCross, -\zCross) -- (\zCross, \zCross);
+                    \draw[semithick] (-\zCross, \zCross) -- (\zCross, -\zCross);
+                    \node[above left, font=\footnotesize] at (-\zCross, \zCross) {$z$};
+                \end{scope}
+
+                % --- Pannello destro: struttura fisica (spaccato) ---
+                \begin{scope}[shift={(\shiftX, 0)}]
+                    % 1. Guaina conduttrice esterna
+                    \draw[semithick, fill=gray!35] (0, -\rOut) rectangle (\lOut, \rOut);
+
+                    % 2. Strato dielettrico
+                    \draw[semithick, fill=gray!8] (\lOut, -\rDiel) rectangle (\lDiel, \rDiel);
+
+                    % 3. Conduttore interno
+                    \draw[semithick, fill=gray!35] (\lDiel, -\rIn) rectangle (\lIn, \rIn);
+
+                    % Asse di propagazione z
+                    \draw[axis, dashed] (\lIn + 0.12, 0) -- (\lIn + 0.95, 0) node[right, font=\small] {$z$};
+
+                    % Etichette componenti
+                    \draw[thin] (\lOut/2, \rOut) -- (\lOut/2, \rOut + 0.45)
+                        node[above, font=\footnotesize, align=center] {Conduttore\\esterno};
+                    \draw[thin] ({(\lOut + \lDiel)/2}, -\rDiel) -- ({(\lOut + \lDiel)/2}, -\rOut - 0.45)
+                        node[below, font=\footnotesize] {Dielettrico ($\varepsilon, \mu$)};
+                    \draw[thin] ({(\lDiel + \lIn)/2}, \rIn) -- ({(\lDiel + \lIn)/2}, \rOut + 0.45)
+                        node[above, font=\footnotesize, align=center] {Conduttore\\interno};
+                \end{scope}
+            \end{tikzpicture}
+            \caption{Sezione trasversale (a sinistra) e struttura fisica in spaccato (a destra) di un cavo coassiale di raggio interno $b$ e raggio esterno $a$.}
+            \label{fig:cavo-coassiale}
+        \end{figure}
+        Sebbene la corona circolare non sia semplicemente connessa, per tutti i modi con $k_t \neq 0$ l'esistenza di un potenziale scalare univoco resta comunque garantita direttamente dalle equazioni trasversali: per i modi TE la \eqref{eq:TE6} impone $(I'(z) + j\omega\varepsilon V(z))\,\mathbf h = \nabla_t\hat H_z$ (quindi $\psi \propto \hat H_z$ è univoco), mentre per i modi TM la \eqref{eq:TM1} impone $(V'(z) + j\omega\mu I(z))\,\mathbf e = \nabla_t\hat E_z$ (quindi $\phi \propto \hat E_z$ è univoco).
+
+        La soluzione all'equazione di Helmholtz all'interno di un cavo coassiale è pressoché identica al caso di guida circolare, con l'accortezza che, dato che $b < \rho < a$, la costante $c_2$ nell'espressione di $P(\rho)$ non è necessariamente nulla:
+        \[
+            \begin{aligned}
+                P(\rho)             &= c_1 J_m(k_t \rho) + c_2 Y_m(k_t \rho), \\
+                Q(\varphi)          &= A \cos(m \varphi) + B \sin(m \varphi), \\
+                \Phi(\rho, \varphi) &= P(\rho)Q(\varphi),
+            \end{aligned}
+            \qquad m \in \mathbb N.
+        \]
+
+        Le costanti $c_1, c_2$ e il numero d'onda trasversale $k_t$ si determinano imponendo l'annullamento del campo elettrico tangenziale su entrambe le pareti metalliche $\rho = b$ e $\rho = a$:
+        \begin{itemize}
+            \item \textbf{Modo TEM:} Per determinare le forme in modo TEM è necessario fare un passo indietro e tornare alle equazioni \eqref{eq:wg-1}--\eqref{eq:wg-4} con $\hat E_z = \hat H_z = 0$, sostituendo i modi $\hat{\mathbf E}_t = V(z)\mathbf e$ e $\hat{\mathbf H}_t = I(z)\mathbf h$:
+            \[
+                \begin{aligned}
+                    V'(z)\,\mathbf e          &= j\omega\mu I(z)\,\mathbf u_z \times \mathbf h, \\
+                    I'(z)\,\mathbf h          &= -j\omega\varepsilon V(z)\,\mathbf u_z \times \mathbf e, \\
+                    \nabla_t \times \mathbf e &= \mathbf 0, \\
+                    \nabla_t \times \mathbf h &= \mathbf 0.
+                \end{aligned}
+            \]
+            Dalle prime due equazioni si evincono subito le equazioni del telegrafo che descrivono questa linea di trasmissione, mentre la terza equazione, combinata con la condizione al contorno di circuitazione nulla sul bordo interno $\oint_{\partial S_{b}} \mathbf e \cdot d \mathbf l = 0$, permette di affermare che $\mathbf e = -\nabla_t \phi$.
+            Allora
+            \[
+                \nabla_t \times (\mathbf u_z \times \mathbf e) = \mathbf 0
+                \implies \nabla_t \cdot \mathbf e = \nabla_t \cdot (-\nabla_t \phi) = 0
+                \implies \nabla_t^2 \phi = 0.
+            \]
+            Al posto di ottenere una condizione di Helmholtz sulla sezione trasversale si ottiene un'equazione di Laplace, la cui soluzione soddisfa condizioni di potenziale costante su ciascuna delle due pareti conduttrici ($\phi|_{\rho=b} = \phi_b$ e $\phi|_{\rho=a} = \phi_a$, con $\phi_b \neq \phi_a$ poiché i due conduttori sono separati).
+            Per simmetria cilindrica ($\partial_\varphi \phi = 0$), l'equazione di Laplace in coordinate polari si riduce a
+            \[
+                \frac{1}{\rho}\frac{\mathrm d}{\mathrm d\rho}\!\left(\rho\frac{\mathrm d\phi}{\mathrm d\rho}\right) = 0
+                \implies \rho\frac{\mathrm d\phi}{\mathrm d\rho} = -C
+                \implies \phi(\rho) = -C\ln\rho + D,
+            \]
+            da cui le forme modali risultano
+            \[
+                \mathbf e(\rho) = -\nabla_t\phi = \frac{C}{\rho}\,\mathbf u_\rho,
+                \qquad
+                \mathbf h(\rho) = \mathbf u_z \times \mathbf e = \frac{C}{\rho}\,\mathbf u_\varphi.
+            \]
+            Imponendo la normalizzazione unitaria sulla corona circolare $S$, si ricava la costante $C$:
+            \[
+                \iint_S \abs{\mathbf e}^2\,\mathrm dS
+                = \int_0^{2\pi}\int_b^a \frac{C^2}{\rho^2}\,\rho\,\mathrm d\rho\,\mathrm d\varphi
+                = 2\pi C^2 \ln\!\left(\frac{a}{b}\right) = 1
+                \implies C = \frac{1}{\sqrt{2\pi\ln(a/b)}}.
+            \]
+
+            \item \textbf{Modi $\mathrm{TE}_{mn}$:} in coordinate polari $\mathbf e = \mathbf u_z \times \nabla_t\psi = -\frac{1}{\rho}\partial_\varphi\psi\,\mathbf u_\rho + \partial_\rho\psi\,\mathbf u_\varphi$; l'annullamento di $e_\varphi$ sia in $\rho = b$ sia in $\rho = a$ impone condizioni di Neumann $P'(b) = P'(a) = 0$:
+            \[
+                \begin{aligned}
+                    c_1 J'_m(k_t b) + c_2 Y'_m(k_t b) &= 0, \\
+                    c_1 J'_m(k_t a) + c_2 Y'_m(k_t a) &= 0.
+                \end{aligned}
+            \]
+            Affinché esista una soluzione non banale $(c_1, c_2) \neq (0, 0)$, il determinante del sistema deve annullarsi:
+            \[
+                J'_m(k_t b)\,Y'_m(k_t a) - J'_m(k_t a)\,Y'_m(k_t b) = 0,
+            \]
+            la cui $n$-esima radice positiva ($n \in \mathbb N_{\ge 1}$) determina $k_{t,mn}^{\mathrm{TE}}$ (e quindi $f_{c,mn}^{\mathrm{TE}} = \frac{v\,k_{t,mn}^{\mathrm{TE}}}{2\pi}$) e fissa il rapporto $c_2/c_1$ a meno di una costante di normalizzazione.
+
+            \item \textbf{Modi $\mathrm{TM}_{mn}$:} poiché $\hat E_z \propto \phi$, l'annullamento della componente tangenziale $\hat E_z$ sia in $\rho = b$ sia in $\rho = a$ impone condizioni di Dirichlet $P(b) = P(a) = 0$:
+            \[
+                \begin{aligned}
+                    c_1 J_m(k_t b) + c_2 Y_m(k_t b) &= 0, \\
+                    c_1 J_m(k_t a) + c_2 Y_m(k_t a) &= 0.
+                \end{aligned}
+            \]
+            L'esistenza di soluzioni non banali impone analogamente l'annullamento del determinante:
+            \[
+                J_m(k_t b)\,Y_m(k_t a) - J_m(k_t a)\,Y_m(k_t b) = 0,
+            \]
+            la cui $n$-esima radice positiva ($n \in \mathbb N_{\ge 1}$) determina $k_{t,mn}^{\mathrm{TM}}$ (e $f_{c,mn}^{\mathrm{TM}} = \frac{v\,k_{t,mn}^{\mathrm{TM}}}{2\pi}$) e fissa $c_2/c_1$ a meno di una costante di normalizzazione.
+        \end{itemize}
+
+        Il primo modo di ordine superiore oltre al modo fondamentale TEM ($f_c = 0$) è il modo $\mathrm{TE}_{11}$, la cui frequenza di taglio è ben approssimata da $f_{c,11}^{\mathrm{TE}} \approx \frac{v}{\pi(a + b)}$ (mentre il primo modo TM è il $\mathrm{TM}_{01}$, con $f_{c,01}^{\mathrm{TM}} \approx \frac{v}{2(a - b)}$): la banda di funzionamento monomodale del cavo coassiale è quindi $0 < f < f_{c,11}^{\mathrm{TE}}$.
+
+\section{Discontinuità in guida}
+    Per \emph{discontinuità} in guida d'onda si intende presenza di regioni a parametri disomogenei ($\varepsilon_d \neq \varepsilon$ oppure $\mu_d \neq \mu$) rispetto al resto della sezione.
+
+    \subsection{Iridi}
+        Un'\emph{iride} è una discontinuità in guida composta da una sottile lastra in metallo dotata di una apertura.
+        A seconda della forma dell'apertura cambia l'effetto dell'iride introdotto sull'onda:
+        
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[
+                >=latex,
+                wg/.style={draw=black, very thick},
+                iris/.style={draw=black, semithick, fill=gray!25},
+                efield/.style={->, semithick, red!70!black}
+            ]
+                % Parametri geometrici
+                \pgfmathsetmacro{\rectW}{3.6}    % larghezza guida rettangolare
+                \pgfmathsetmacro{\rectH}{2.0}    % altezza guida rettangolare
+                \pgfmathsetmacro{\finW}{0.95}    % larghezza alette induttive rettangolari
+                \pgfmathsetmacro{\finH}{0.55}    % altezza alette capacitive rettangolari
+                \pgfmathsetmacro{\circR}{1.15}   % raggio esterno guida circolare
+                \pgfmathsetmacro{\holeR}{0.68}   % raggio apertura circolare induttiva
+                \pgfmathsetmacro{\circFin}{0.45} % semialtezza apertura capacitiva circolare
+                \pgfmathsetmacro{\colGap}{6.4}   % distanza orizzontale tra le colonne
+                \pgfmathsetmacro{\rowGap}{-4.5}  % distanza verticale tra le righe
+
+                % 1. Rettangolare induttiva (TE10)
+                \begin{scope}[shift={(0, 0)}]
+                    \node[above, font=\small\bfseries] at (\rectW/2, \rectH + 0.15) {Rettangolare -- Induttiva};
+                    \draw[iris] (0, 0) rectangle (\finW, \rectH);
+                    \draw[iris] (\rectW - \finW, 0) rectangle (\rectW, \rectH);
+                    \draw[wg] (0, 0) rectangle (\rectW, \rectH);
+                    \foreach \dx in {-0.45, 0, 0.45} {
+                        \draw[efield] (\rectW/2 + \dx, 0.2) -- (\rectW/2 + \dx, \rectH - 0.2);
+                    }
+                    \node[below, font=\footnotesize, align=center] at (\rectW/2, -0.15) {Modo $\mathrm{TE}_{10}$ ($B < 0$)\\bordi $\parallel \mathbf E$};
+                \end{scope}
+
+                % 2. Rettangolare capacitiva (TE10)
+                \begin{scope}[shift={(\colGap, 0)}]
+                    \node[above, font=\small\bfseries] at (\rectW/2, \rectH + 0.15) {Rettangolare -- Capacitiva};
+                    \draw[iris] (0, 0) rectangle (\rectW, \finH);
+                    \draw[iris] (0, \rectH - \finH) rectangle (\rectW, \rectH);
+                    \draw[wg] (0, 0) rectangle (\rectW, \rectH);
+                    \foreach \dx in {-0.9, 0, 0.9} {
+                        \draw[efield] (\rectW/2 + \dx, \finH + 0.12) -- (\rectW/2 + \dx, \rectH - \finH - 0.12);
+                    }
+                    \node[below, font=\footnotesize, align=center] at (\rectW/2, -0.15) {Modo $\mathrm{TE}_{10}$ ($B > 0$)\\bordi $\perp \mathbf E$};
+                \end{scope}
+
+                % 3. Circolare induttiva (TE11)
+                \begin{scope}[shift={(\rectW/2, \rowGap + \circR)}]
+                    \node[above, font=\small\bfseries] at (0, \circR + 0.15) {Circolare -- Induttiva};
+                    \fill[gray!25, even odd rule] (0, 0) circle (\circR) (0, 0) circle (\holeR);
+                    \draw[wg] (0, 0) circle (\circR);
+                    \draw[semithick] (0, 0) circle (\holeR);
+                    \draw[efield] (-0.34, -0.50) to[bend left=14] (-0.34, 0.50);
+                    \draw[efield] (0, -0.56) -- (0, 0.56);
+                    \draw[efield] (0.34, -0.50) to[bend right=14] (0.34, 0.50);
+                    \node[below, font=\footnotesize, align=center] at (0, -\circR - 0.15) {Modo $\mathrm{TE}_{11}$ ($B < 0$)\\apertura concentrica (o alette $\parallel \mathbf E$)};
+                \end{scope}
+
+                % 4. Circolare capacitiva (TE11)
+                \begin{scope}[shift={(\colGap + \rectW/2, \rowGap + \circR)}]
+                    \node[above, font=\small\bfseries] at (0, \circR + 0.15) {Circolare -- Capacitiva};
+                    \begin{scope}
+                        \clip (0, 0) circle (\circR);
+                        \draw[iris] (-\circR - 0.1, \circFin) rectangle (\circR + 0.1, \circR + 0.1);
+                        \draw[iris] (-\circR - 0.1, -\circR - 0.1) rectangle (\circR + 0.1, -\circFin);
+                    \end{scope}
+                    \draw[wg] (0, 0) circle (\circR);
+                    \draw[efield] (-0.52, -\circFin + 0.10) to[bend left=10] (-0.52, \circFin - 0.10);
+                    \draw[efield] (0, -\circFin + 0.10) -- (0, \circFin - 0.10);
+                    \draw[efield] (0.52, -\circFin + 0.10) to[bend right=10] (0.52, \circFin - 0.10);
+                    \node[below, font=\footnotesize, align=center] at (0, -\circR - 0.15) {Modo $\mathrm{TE}_{11}$ ($B > 0$)\\alette $\perp \mathbf E$ (dipendente dalla polarizzazione)};
+                \end{scope}
+            \end{tikzpicture}
+            \caption{Iridi induttive e capacitive in guida rettangolare (valide per il modo fondamentale $\mathrm{TE}_{10}$) e in guida circolare (valide per il modo fondamentale $\mathrm{TE}_{11}$); le frecce indicano le linee di campo elettrico $\mathbf E$.}
+            \label{fig:iridi-guide-onda}
+        \end{figure}

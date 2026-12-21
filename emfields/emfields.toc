@@ -37,8 +37,9 @@
 \contentsline {subsection}{\numberline {5.2.2}Soluzioni in modo TM}{22}{subsection.5.2.2}%
 \contentsline {subsection}{\numberline {5.2.3}Parametri ausiliari}{22}{subsection.5.2.3}%
 \contentsline {section}{\numberline {5.3}Linee equivalenti dei modi}{23}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Discontinuità in guida}{23}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Iridi}{23}{subsection.5.4.1}%
-\contentsline {section}{\numberline {5.5}Forme dei modi}{24}{section.5.5}%
-\contentsline {subsection}{\numberline {5.5.1}Forme in guide rettangolari}{24}{subsection.5.5.1}%
-\contentsline {subsection}{\numberline {5.5.2}Forme in guide circolari}{25}{subsection.5.5.2}%
+\contentsline {section}{\numberline {5.4}Forme dei modi}{23}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Forme in guide rettangolari}{23}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Forme in guide circolari}{24}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Forme in cavi coassiali}{25}{subsection.5.4.3}%
+\contentsline {section}{\numberline {5.5}Discontinuità in guida}{27}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Iridi}{27}{subsection.5.5.1}%
