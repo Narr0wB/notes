@@ -1,0 +1,52 @@
+
+\section{Equazioni di Maxwell}
+    Le equazioni di Maxwell sono un sistema di quattro equazioni che descrivono i campi \emph{elettrico} $\mathbf E$ e \emph{magnetico} $\mathbf H$
+    \begin{align}
+        \oint_{\partial \Omega} \mathbf E \cdot d\mathbf S &= \frac{q_{\emph{cont.}}}{\varepsilon_0}
+            && \textnormal{Equazione di Gauss per il campo elettrico} \label{eq:gauss-electric} \\
+        \oint_{\partial \Omega} \mathbf H \cdot d\mathbf S &= 0
+            && \textnormal{Equazione di Gauss per il campo magnetico} \label{eq:gauss-magnetic} \\
+        \oint_{\partial \Sigma} \mathbf E \cdot d\mathbf l &= -\mu_0 \frac{d}{dt} \int_{\Sigma} \mathbf H \cdot d\mathbf S
+            && \textnormal{Equazione di Faraday-Neumann-Lenz} \label{eq:faraday} \\
+        \oint_{\partial \Sigma} \mathbf H \cdot d\mathbf l &= \int_{\Sigma} \mathbf J \cdot d\mathbf S + \varepsilon_0 \frac{d}{dt} \int_{\Sigma} \mathbf E \cdot d\mathbf S
+            && \textnormal{Equazione di Ampère-Maxwell} \label{eq:ampere-maxwell}
+    \end{align}
+    dove $\Omega$ è un volume con frontiera $\partial \Omega$, $q_{\emph{cont.}}$ è la carica totale contenuta in $\Omega$, $\Sigma$ è una superficie fissa nel tempo con bordo $\partial \Sigma$ e $\mathbf J$ è la densità di corrente.
+
+    Vi sono due modi o, per meglio dire, vi sono due forme delle equazioni di Maxwell.
+    Quella mostrata precedentemente è detta \emph{forma integrale}, dalla quale si ricava un'altra forma, più compatta, la \emph{forma differenziale}.
+
+    \begin{lemma}[Annullamento dell'integranda] \label{lemma:vanishing-integrand}
+        Sia $f: A \subseteq \mathbb R^{n} \rightarrow \mathbb R$ una funzione continua, con $A$ aperto. Se per ogni volume $\Omega \subseteq A$ vale
+        \[
+            \int_{\Omega} f \: d\Omega = 0
+        \]
+        allora $f = 0$ in tutto $A$.
+    \end{lemma}
+    \begin{proof}
+        Si supponga per assurdo che esista $\mathbf r_0 \in A$ tale che $f(\mathbf r_0) \neq 0$, ad esempio $f(\mathbf r_0) > 0$ (altrimenti si consideri $-f$).
+        Per continuità, esiste una palla chiusa $B \subseteq A$ centrata in $\mathbf r_0$ su cui $f > \frac{f(\mathbf r_0)}{2}$. Scegliendo $\Omega = B$ si ha
+        \[
+            \int_{B} f \: d\Omega \geq \frac{f(\mathbf r_0)}{2} \operatorname{vol}(B) > 0
+        \]
+        che contraddice l'ipotesi.
+    \end{proof}
+
+    Si assuma che i campi siano di classe $C^{1}$ e che le densità di carica $\rho$ e di corrente $\mathbf J$ siano continue.
+    Applicando il teorema della divergenza ai membri di sinistra delle equazioni \eqref{eq:gauss-electric} e \eqref{eq:gauss-magnetic} e scrivendo $q_{\emph{cont.}} = \int_{\Omega} \rho \: dV$, si ottiene
+    \[
+        \begin{aligned}
+            \int_{\Omega} \left(\nabla \cdot \mathbf E - \frac{\rho}{\varepsilon_0}\right) dV &= 0 &&\implies& \nabla \cdot \mathbf E &= \frac{\rho}{\varepsilon_0} \\
+            \int_{\Omega} \nabla \cdot \mathbf H \: dV &= 0 &&\implies& \nabla \cdot \mathbf H &= 0
+        \end{aligned}
+    \]
+    dove le implicazioni seguono dal \Cref{lemma:vanishing-integrand}, dato che le uguaglianze valgono per ogni volume $\Omega$.
+
+    Adesso, partendo dalle equazioni \eqref{eq:faraday} e \eqref{eq:ampere-maxwell}, si applichi ai membri di sinistra il teorema di Stokes. Dato che $\Sigma$ è fissa nel tempo, la derivata temporale può essere portata sotto il segno di integrale, ad ottenere
+    \[
+        \begin{aligned}
+            \int_{\Sigma} \left(\nabla \times \mathbf E + \mu_0 \frac{\partial \mathbf H}{\partial t}\right) \cdot d\mathbf S &= 0 &&\implies& \nabla \times \mathbf E &= -\mu_0 \frac{\partial \mathbf H}{\partial t} \\
+            \int_{\Sigma} \left(\nabla \times \mathbf H - \mathbf J - \varepsilon_0 \frac{\partial \mathbf E}{\partial t}\right) \cdot d\mathbf S &= 0 &&\implies& \nabla \times \mathbf H &= \mathbf J + \varepsilon_0 \frac{\partial \mathbf E}{\partial t}
+        \end{aligned}
+    \]
+    Dato che le uguaglianze valgono per ogni superficie $\Sigma$, valgono in particolare per quelle piane ortogonali a $\mathbf u_x$, $\mathbf u_y$ e $\mathbf u_z$; applicando il \Cref{lemma:vanishing-integrand} con $n = 2$ su ciascun piano, si annullano tutte e tre le componenti delle integrande, da cui le implicazioni.
