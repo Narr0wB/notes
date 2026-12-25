@@ -1,17 +1,17 @@
 
 \section{Equazioni di Maxwell}
-    Le equazioni di Maxwell sono un sistema di quattro equazioni che descrivono i campi \emph{elettrico} $\mathbf E$ e \emph{magnetico} $\mathbf H$
+    Le equazioni di Maxwell sono un sistema di quattro equazioni che descrivono i campi \emph{elettrico} $\mathbf E$ e \emph{magnetico} $\mathbf H$ in un mezzo qualsiasi
     \begin{align}
-        \oint_{\partial \Omega} \mathbf E \cdot d\mathbf S &= \frac{q_{\emph{cont.}}}{\varepsilon_0}
+        \oint_{\partial \Omega} \mathbf D \cdot d\mathbf S &= q_{\emph{cont.}}
             && \textnormal{Equazione di Gauss per il campo elettrico} \label{eq:gauss-electric} \\
-        \oint_{\partial \Omega} \mathbf H \cdot d\mathbf S &= 0
+        \oint_{\partial \Omega} \mathbf B \cdot d\mathbf S &= 0
             && \textnormal{Equazione di Gauss per il campo magnetico} \label{eq:gauss-magnetic} \\
-        \oint_{\partial \Sigma} \mathbf E \cdot d\mathbf l &= -\mu_0 \frac{d}{dt} \int_{\Sigma} \mathbf H \cdot d\mathbf S
+        \oint_{\partial \Sigma} \mathbf E \cdot d\mathbf l &= -\frac{d}{dt} \int_{\Sigma} \mathbf B \cdot d\mathbf S
             && \textnormal{Equazione di Faraday-Neumann-Lenz} \label{eq:faraday} \\
-        \oint_{\partial \Sigma} \mathbf H \cdot d\mathbf l &= \int_{\Sigma} \mathbf J \cdot d\mathbf S + \varepsilon_0 \frac{d}{dt} \int_{\Sigma} \mathbf E \cdot d\mathbf S
+        \oint_{\partial \Sigma} \mathbf H \cdot d\mathbf l &= \int_{\Sigma} \mathbf J \cdot d\mathbf S + \frac{d}{dt} \int_{\Sigma} \mathbf D \cdot d\mathbf S
             && \textnormal{Equazione di Ampère-Maxwell} \label{eq:ampere-maxwell}
     \end{align}
-    dove $\Omega$ è un volume con frontiera $\partial \Omega$, $q_{\emph{cont.}}$ è la carica totale contenuta in $\Omega$, $\Sigma$ è una superficie fissa nel tempo con bordo $\partial \Sigma$ e $\mathbf J$ è la densità di corrente.
+    dove $\Omega$ è un volume con frontiera $\partial \Omega$, $q_{\emph{cont.}}$ è la carica libera contenuta in $\Omega$, $\Sigma$ è una superficie fissa nel tempo con bordo $\partial \Sigma$ e $\mathbf J$ è la densità di corrente libera. I campi $\mathbf D$ e $\mathbf B$ sono le densità di flusso elettrico e magnetico, che tengono conto della risposta del mezzo e che verranno definite a breve.
 
     Vi sono due modi o, per meglio dire, vi sono due forme delle equazioni di Maxwell.
     Quella mostrata precedentemente è detta \emph{forma integrale}, dalla quale si ricava un'altra forma, più compatta, la \emph{forma differenziale}.
@@ -32,12 +32,12 @@
         che contraddice l'ipotesi.
     \end{proof}
 
-    Si assuma che i campi siano di classe $C^{1}$ e che le densità di carica $\rho$ e di corrente $\mathbf J$ siano continue.
+    Si assuma che, all'interno del mezzo, i campi siano di classe $C^{1}$ e che le densità di carica $\rho$ e di corrente $\mathbf J$ siano continue.
     Applicando il teorema della divergenza ai membri di sinistra delle equazioni \eqref{eq:gauss-electric} e \eqref{eq:gauss-magnetic} e scrivendo $q_{\emph{cont.}} = \int_{\Omega} \rho \: dV$, si ottiene
     \[
         \begin{aligned}
-            \int_{\Omega} \left(\nabla \cdot \mathbf E - \frac{\rho}{\varepsilon_0}\right) dV &= 0 &&\implies& \nabla \cdot \mathbf E &= \frac{\rho}{\varepsilon_0} \\
-            \int_{\Omega} \nabla \cdot \mathbf H \: dV &= 0 &&\implies& \nabla \cdot \mathbf H &= 0
+            \int_{\Omega} \left(\nabla \cdot \mathbf D - \rho\right) dV &= 0 &&\implies& \nabla \cdot \mathbf D &= \rho \\
+            \int_{\Omega} \nabla \cdot \mathbf B \: dV &= 0 &&\implies& \nabla \cdot \mathbf B &= 0
         \end{aligned}
     \]
     dove le implicazioni seguono dal \Cref{lemma:vanishing-integrand}, dato che le uguaglianze valgono per ogni volume $\Omega$.
@@ -45,8 +45,281 @@
     Adesso, partendo dalle equazioni \eqref{eq:faraday} e \eqref{eq:ampere-maxwell}, si applichi ai membri di sinistra il teorema di Stokes. Dato che $\Sigma$ è fissa nel tempo, la derivata temporale può essere portata sotto il segno di integrale, ad ottenere
     \[
         \begin{aligned}
-            \int_{\Sigma} \left(\nabla \times \mathbf E + \mu_0 \frac{\partial \mathbf H}{\partial t}\right) \cdot d\mathbf S &= 0 &&\implies& \nabla \times \mathbf E &= -\mu_0 \frac{\partial \mathbf H}{\partial t} \\
-            \int_{\Sigma} \left(\nabla \times \mathbf H - \mathbf J - \varepsilon_0 \frac{\partial \mathbf E}{\partial t}\right) \cdot d\mathbf S &= 0 &&\implies& \nabla \times \mathbf H &= \mathbf J + \varepsilon_0 \frac{\partial \mathbf E}{\partial t}
+            \int_{\Sigma} \left(\nabla \times \mathbf E + \frac{\partial \mathbf B}{\partial t}\right) \cdot d\mathbf S &= 0 &&\implies& \nabla \times \mathbf E &= -\frac{\partial \mathbf B}{\partial t} \\
+            \int_{\Sigma} \left(\nabla \times \mathbf H - \mathbf J - \frac{\partial \mathbf D}{\partial t}\right) \cdot d\mathbf S &= 0 &&\implies& \nabla \times \mathbf H &= \mathbf J + \frac{\partial \mathbf D}{\partial t}
         \end{aligned}
     \]
     Dato che le uguaglianze valgono per ogni superficie $\Sigma$, valgono in particolare per quelle piane ortogonali a $\mathbf u_x$, $\mathbf u_y$ e $\mathbf u_z$; applicando il \Cref{lemma:vanishing-integrand} con $n = 2$ su ciascun piano, si annullano tutte e tre le componenti delle integrande, da cui le implicazioni.
+
+    La forma differenziale delle equazioni di Maxwell è quindi
+    \begin{align}
+        \nabla \cdot \mathbf D &= \rho \label{eq:gauss-electric-diff} \\
+        \nabla \cdot \mathbf B &= 0 \label{eq:gauss-magnetic-diff} \\
+        \nabla \times \mathbf E &= -\frac{\partial \mathbf B}{\partial t} \label{eq:faraday-diff} \\
+        \nabla \times \mathbf H &= \mathbf J + \frac{\partial \mathbf D}{\partial t} \label{eq:ampere-maxwell-diff}
+    \end{align}
+
+\subsection{Relazioni costitutive}
+    In presenza di un campo, un mezzo si polarizza e si magnetizza. Dette $\mathbf P$ la \emph{polarizzazione} e $\mathbf M$ la \emph{magnetizzazione} del mezzo, si definiscono
+    \begin{align}
+        \mathbf D &:= \varepsilon_0 \mathbf E + \mathbf P
+            && \textnormal{Densità di flusso elettrico o spostamento elettrico } [\mathrm{C/m^2}] \label{eq:def-D} \\
+        \mathbf B &:= \mu_0 (\mathbf H + \mathbf M)
+            && \textnormal{Densità di flusso magnetico o induzione magnetica } [\mathrm{Wb/m^2}] \label{eq:def-B}
+    \end{align}
+    Le cariche e le correnti indotte nel mezzo sono contenute in $\mathbf P$ e $\mathbf M$: per questo $\rho$ e $\mathbf J$ sono soltanto quelle libere e le equazioni di Maxwell mantengono la stessa forma in ogni mezzo.
+
+    Ciò che cambia da un mezzo all'altro è il legame tra $\mathbf D, \mathbf B$ ed $\mathbf E, \mathbf H$, espresso dalle \emph{relazioni costitutive}. In un mezzo lineare, isotropo e non dispersivo esse sono
+    \begin{equation} \label{eq:constitutive}
+        \mathbf D = \varepsilon \mathbf E, \qquad \mathbf B = \mu \mathbf H
+    \end{equation}
+    dove $\varepsilon$ e $\mu$ sono la \emph{permittività} e la \emph{permeabilità} del mezzo, costanti nello spazio se il mezzo è anche omogeneo. Nel vuoto $\mathbf P = \mathbf M = \mathbf 0$, quindi $\varepsilon = \varepsilon_0$ e $\mu = \mu_0$.
+
+\subsection{Sorgenti magnetiche}
+    Le equazioni ottenute non sono simmetriche: il campo elettrico ha come sorgenti $\rho$ e $\mathbf J$, mentre non compaiono sorgenti magnetiche, poiché non è mai stata osservata una carica magnetica isolata.
+    Conviene comunque introdurre una densità di carica magnetica $\rho_m$ e una densità di corrente magnetica $\mathbf J_m$ \emph{fittizie}. Indicando con $\rho_e$ e $\mathbf J_e$ le sorgenti elettriche, si ha
+    \begin{align}
+        \nabla \cdot \mathbf D &= \rho_e \label{eq:sym-1} \\
+        \nabla \cdot \mathbf B &= \rho_m \label{eq:sym-2} \\
+        \nabla \times \mathbf E &= -\frac{\partial \mathbf B}{\partial t} - \mathbf J_m \label{eq:sym-3} \\
+        \nabla \times \mathbf H &= \frac{\partial \mathbf D}{\partial t} + \mathbf J_e \label{eq:sym-4}
+    \end{align}
+    Le equazioni fisiche si riottengono ponendo $\rho_m = 0$ e $\mathbf J_m = \mathbf 0$. L'aggiunta è giustificata principalmente da un motivo:
+    \begin{enumerate}
+        \item \textbf{Dualità:} le equazioni \eqref{eq:sym-1}--\eqref{eq:sym-4} restano invariate, a meno dell'ordine, con le sostituzioni
+        \[
+            \begin{aligned}
+                \mathbf E &\to \mathbf H, & \mathbf D &\to \mathbf B, & \rho_e &\to \rho_m, & \mathbf J_e &\to \mathbf J_m, \\
+                \mathbf H &\to -\mathbf E, & \mathbf B &\to -\mathbf D, & \rho_m &\to -\rho_e, & \mathbf J_m &\to -\mathbf J_e
+            \end{aligned}
+        \]
+        e, per le \eqref{eq:constitutive}, $\varepsilon \leftrightarrow \mu$. Risolto un problema con sorgenti elettriche, si ottiene quindi senza ulteriori calcoli la soluzione del problema duale con sorgenti magnetiche.
+    \end{enumerate}
+
+    Le sorgenti non sono indipendenti tra loro. Applicando la divergenza alle \eqref{eq:sym-4} e \eqref{eq:sym-3}, supponendo i campi sufficientemente regolari e ricordando che $\nabla \cdot (\nabla \times \mathbf A) = 0$, dalle \eqref{eq:sym-1} e \eqref{eq:sym-2} si ottengono le \emph{condizioni di conservazione della carica}
+    \begin{align}
+        \nabla \cdot \mathbf J_e + \frac{\partial \rho_e}{\partial t} &= 0 \label{eq:continuity-electric} \\
+        \nabla \cdot \mathbf J_m + \frac{\partial \rho_m}{\partial t} &= 0 \label{eq:continuity-magnetic}
+    \end{align}
+    Per questo, introducendo $\mathbf J_m$, è necessario introdurre anche $\rho_m$.
+
+\subsection{Dominio della frequenza}\label{section:maxwell-fourier}
+    Sia $\mathbf E(\mathbf r,t)$ il campo elettrico (reale) nel dominio del tempo, e
+    supponiamo che per ogni $\mathbf r$ la funzione $t\mapsto\mathbf E(\mathbf r,t)$
+    sia una distribuzione temperata. Definiamo la trasformata di Fourier rispetto
+    al solo tempo
+    \[
+        \hat{\mathbf E}(\mathbf r,\omega) := \mathcal F_t\{\mathbf E(\mathbf r, t)\}(\omega),
+        \qquad
+        \hat{\mathbf H}(\mathbf r,\omega) := \mathcal F_t\{\mathbf H(\mathbf r, t)\}(\omega),
+    \]
+    intesa nel senso di $\mathcal S'$; quando
+    $\mathbf E(\mathbf r,\cdot)\in L^1(\mathbb R)$ essa coincide con
+    \[
+        \hat{\mathbf E}(\mathbf r,\omega) = \int_{-\infty}^{+\infty}\mathbf E(\mathbf r,t)\,e^{-j\omega t}\,dt .
+    \]
+
+    Attraverso le proprietà, valide in $\mathcal S'$, si ha
+    \[
+        \mathcal F_t\{\partial_t\mathbf E\} = j\omega\,\hat{\mathbf E},
+        \qquad
+        \mathcal F_t\{\nabla\times\mathbf E\} = \nabla\times\hat{\mathbf E}.
+    \]
+
+    Il che permette di riscrivere le equazioni di Maxwell in forma differenziale (assumendo anche un mezzo lineare, isotropo e omogeneo), nella seguente maniera
+    \begin{align}
+        \nabla \cdot \hat{\mathbf E} &= \frac{\hat\rho_e}{\varepsilon} \label{eq:freq-1} \\
+        \nabla \cdot \hat{\mathbf H} &= \frac{\hat\rho_m}{\mu} \label{eq:freq-2} \\
+        \nabla \times \hat{\mathbf E} &= -j\omega\mu\,\hat{\mathbf H} - \hat{\mathbf J}_m \label{eq:freq-3} \\
+        \nabla \times \hat{\mathbf H} &= j\omega\varepsilon\,\hat{\mathbf E} + \hat{\mathbf J}_e \label{eq:freq-4}
+    \end{align}
+    dove $\hat\rho_e$, $\hat\rho_m$, $\hat{\mathbf J}_e$ e $\hat{\mathbf J}_m$ sono le trasformate delle sorgenti. Le derivate temporali sono diventate moltiplicazioni per $j\omega$: per ogni $\omega$ fissata resta quindi un sistema di equazioni differenziali nelle sole variabili spaziali.
+
+
+\section{Onde piane}
+    Per onda piana si presume un'onda elettromagnetica in cui i fronti a fase costante siano dei piani.
+    Le onde piane si ottengono come soluzione delle equazioni di maxwell in assenza di sorgenti, infatti si consideri le due equazioni al rotore nel dominio della frequenza
+    \[
+        \begin{aligned}
+            \nabla \times \hat{\mathbf E} &= -j\omega\mu\,\hat{\mathbf H}  \\
+            \nabla \times \hat{\mathbf H} &= j\omega\varepsilon\,\hat{\mathbf E} 
+        \end{aligned}
+    \]
+
+    Applicando l'operatore $\nabla \times$ ad entrambi i membri di entrambe le equazioni, si ottiene (tenendo a mente l'identità vettoriale $\nabla \times \nabla \times \mathbf A = \nabla(\nabla \cdot \mathbf A) - \nabla^2 \mathbf A$)
+    \[
+        \begin{aligned}
+            \nabla(\nabla \cdot \hat{\mathbf E}) - \nabla^2 \hat{\mathbf E} &= -j\omega\mu\,\nabla \times \hat{\mathbf H} = \omega^2\mu\varepsilon\,\hat{\mathbf E} \\
+            \nabla(\nabla \cdot \hat{\mathbf H}) - \nabla^2 \hat{\mathbf H} &= j\omega\varepsilon\,\nabla \times \hat{\mathbf E} = \omega^2\mu\varepsilon\,\hat{\mathbf H}
+        \end{aligned}
+    \]
+    In assenza di sorgenti, dalle \eqref{eq:freq-1} e \eqref{eq:freq-2} si ha $\nabla \cdot \hat{\mathbf E} = \nabla \cdot \hat{\mathbf H} = 0$. Ponendo $k := \omega\sqrt{\mu\varepsilon}$, detto \emph{numero d'onda}, si ottengono le \emph{equazioni di Helmholtz}
+    \begin{align}
+        \nabla^2 \hat{\mathbf E} + k^2 \hat{\mathbf E} &= \mathbf 0 \label{eq:helmholtz-E} \\
+        \nabla^2 \hat{\mathbf H} + k^2 \hat{\mathbf H} &= \mathbf 0 \label{eq:helmholtz-H}
+    \end{align}
+
+    In coordinate cartesiane ogni componente $u$ di $\hat{\mathbf E}$ (e di $\hat{\mathbf H}$) soddisfa l'equazione scalare $\nabla^2 u + k^2 u = 0$, che si risolve per separazione di variabili. Ponendo $u(\mathbf r) = X(x)\,Y(y)\,Z(z)$ e dividendo per $u$ si ha
+    \[
+        \frac{X''}{X} + \frac{Y''}{Y} + \frac{Z''}{Z} = -k^2
+    \]
+    Ogni addendo dipende da una sola variabile e la loro somma è costante, dunque ciascuno di essi è costante. Chiamando queste costanti $-k_x^2$, $-k_y^2$ e $-k_z^2$, si ottiene
+    \[
+        X'' + k_x^2 X = 0, \qquad Y'' + k_y^2 Y = 0, \qquad Z'' + k_z^2 Z = 0, \qquad k_x^2 + k_y^2 + k_z^2 = k^2
+    \]
+    Le soluzioni della prima sono combinazioni di $e^{-jk_x x}$ ed $e^{jk_x x}$, e analogamente per le altre. Dato che i due esponenziali differiscono solo per il segno di $k_x$, è sufficiente considerare il primo con $k_x$ di segno qualsiasi. Definendo il \emph{vettore d'onda} $\mathbf k := k_x \mathbf u_x + k_y \mathbf u_y + k_z \mathbf u_z$, il prodotto delle tre soluzioni è
+    \[
+        u(\mathbf r) = u_0\, e^{-jk_x x} e^{-jk_y y} e^{-jk_z z} = u_0\, e^{-j \mathbf k \cdot \mathbf r}, \qquad \mathbf k \cdot \mathbf k = k^2 = \omega^2\mu\varepsilon
+    \]
+    Scegliendo lo stesso $\mathbf k$ per tutte le componenti, si ottiene la soluzione vettoriale
+    \begin{equation} \label{eq:plane-wave-E}
+        \hat{\mathbf E}(\mathbf r, \omega) = \mathbf E_0(\omega)\, e^{-j \mathbf k(\omega) \cdot \mathbf r}
+    \end{equation}
+    con $\mathbf E_0(\omega)$ vettore complesso costante in $\mathbf r$, ma non in $\omega$: le equazioni di Helmholtz contengono solo derivate spaziali e si risolvono separatamente per ogni $\omega$, quindi l'ampiezza può variare con la frequenza. Nel seguito la dipendenza di $\mathbf E_0$ e $\mathbf k$ da $\omega$ è sottintesa dove non necessaria. In un mezzo senza perdite e con $\mathbf k$ reale, i fronti a fase costante sono gli insiemi $\mathbf k \cdot \mathbf r = \textnormal{cost.}$, ovvero piani ortogonali a $\mathbf k$: la soluzione è quindi un'onda piana che si propaga nella direzione $\mathbf u_k := \mathbf k / k$.
+
+    Le equazioni di Helmholtz sono però condizioni necessarie, ma non sufficienti: bisogna imporre anche le equazioni di Maxwell. Su campi della forma \eqref{eq:plane-wave-E} l'operatore $\nabla$ agisce come una moltiplicazione per $-j\mathbf k$, quindi dalla divergenza nulla e dalla \eqref{eq:freq-3} si ha
+    \[
+        \begin{aligned}
+            \nabla \cdot \hat{\mathbf E} = -j \mathbf k \cdot \hat{\mathbf E} = 0 &\implies \mathbf k \cdot \mathbf E_0 = 0 \\
+            \nabla \times \hat{\mathbf E} = -j \mathbf k \times \hat{\mathbf E} = -j\omega\mu\,\hat{\mathbf H} &\implies \hat{\mathbf H} = \frac{\mathbf k \times \hat{\mathbf E}}{\omega\mu}
+        \end{aligned}
+    \]
+    Dato che $\frac{k}{\omega\mu} = \sqrt{\frac{\varepsilon}{\mu}}$, definendo l'\emph{impedenza d'onda} del mezzo $\eta := \sqrt{\frac{\mu}{\varepsilon}}$ si ottiene
+    \begin{equation} \label{eq:plane-wave-H}
+        \hat{\mathbf H}(\mathbf r, \omega) = \frac{1}{\eta}\, \mathbf u_k \times \hat{\mathbf E}(\mathbf r, \omega)
+    \end{equation}
+    Anche la \eqref{eq:freq-4} è soddisfatta: da $\mathbf k \cdot \mathbf E_0 = 0$ segue $\mathbf k \times (\mathbf k \times \hat{\mathbf E}) = -k^2 \hat{\mathbf E}$, per cui
+    \[
+        \nabla \times \hat{\mathbf H} = -j \mathbf k \times \hat{\mathbf H} = \frac{j k^2}{\omega\mu}\, \hat{\mathbf E} = j\omega\varepsilon\, \hat{\mathbf E}
+    \]
+    I vettori $\hat{\mathbf E}$, $\hat{\mathbf H}$ e $\mathbf k$ sono quindi mutuamente ortogonali: l'onda piana è \emph{trasversa elettromagnetica} (TEM).
+
+    Per tornare nel dominio del tempo, si fissi la direzione di propagazione $\mathbf u_k$ e si supponga il mezzo non dispersivo. Detta $v_f := \frac{1}{\sqrt{\mu\varepsilon}}$ la \emph{velocità di fase}, si ha $\mathbf k(\omega) = \frac{\omega}{v_f} \mathbf u_k$, quindi
+    \[
+        \hat{\mathbf E}(\mathbf r, \omega) = \mathbf E_0(\omega)\, e^{-j\omega \frac{\mathbf u_k \cdot \mathbf r}{v_f}}
+    \]
+    A $\mathbf r$ fissato l'esponenziale è una fase lineare in $\omega$, ovvero un ritardo nel tempo. Detta $\mathbf e_0(t) := \mathcal F_t^{-1}\{\mathbf E_0(\omega)\}(t)$, si ottiene
+    \begin{equation} \label{eq:plane-wave-time}
+        \mathbf E(\mathbf r, t) = \mathbf e_0\!\left(t - \frac{\mathbf u_k \cdot \mathbf r}{v_f}\right)
+    \end{equation}
+    Un'onda piana può quindi avere una forma d'onda qualsiasi, determinata dalla sorgente, che si propaga rigidamente lungo $\mathbf u_k$ con velocità $v_f$.
+
+    Un caso particolare è quello dell'onda \emph{monocromatica} di pulsazione $\omega_0$, il cui spettro è concentrato in $\pm\omega_0$
+    \[
+        \mathbf E_0(\omega) = \pi \left[\mathbf A\, \delta(\omega - \omega_0) + \mathbf A^*\, \delta(\omega + \omega_0)\right]
+    \]
+    dove $\mathbf A$ è un vettore complesso costante, detto \emph{fasore}. Antitrasformando e ricordando che $\mathbf k(-\omega_0) = -\mathbf k(\omega_0)$, con $\mathbf k_0 := \mathbf k(\omega_0)$ si ha
+    \[
+        \mathbf E(\mathbf r, t)
+        = \frac{1}{2} \mathbf A\, e^{j(\omega_0 t - \mathbf k_0 \cdot \mathbf r)} + \frac{1}{2} \mathbf A^* e^{-j(\omega_0 t - \mathbf k_0 \cdot \mathbf r)}
+        = \Re\left\{\mathbf A\, e^{j(\omega_0 t - \mathbf k_0 \cdot \mathbf r)}\right\}
+    \]
+
+
+\section{Teorema e vettore di Poynting}
+    \begin{theorem}[Teorema di Poynting] \label{thm:poynting}
+        Sia $V$ un volume fisso nel tempo, con frontiera $\partial V$ di normale uscente $\mathbf n$, contenuto in un mezzo lineare, isotropo, non dispersivo e con proprietà costanti nel tempo. Si supponga che in $V$ l'unica corrente sia quella di conduzione $\mathbf J = \sigma \mathbf E$, con $\sigma$ \emph{conducibilità} del mezzo.
+        Sia $\mathbf S := \mathbf E \times \mathbf H$, detto \emph{vettore di Poynting}.
+        È valida la seguente relazione
+        \[
+            \oint_{\partial V} \mathbf S \cdot \mathbf n \: dA = -\frac{d}{dt} \int_{V} \left(\frac{\varepsilon}{2} \|\mathbf E\|^2 + \frac{\mu}{2} \|\mathbf H\|^2\right) dV - \int_{V} \sigma \|\mathbf E\|^2 \: dV
+        \]
+    \end{theorem}
+
+    Il vettore $\mathbf S$ rappresenta la \emph{densità di potenza} $[\mathrm{W/m^2}]$ trasportata dal campo elettromagnetico: la sua direzione è quella in cui fluisce l'energia, e la potenza che attraversa una superficie $\Sigma$ è
+    \[
+        P_{\Sigma} = \int_{\Sigma} \mathbf S \cdot \mathbf n \: dA
+    \]
+    Il teorema è quindi un bilancio di potenza: la potenza netta uscente da $V$ (membro di sinistra) è pari alla diminuzione nel tempo dell'energia elettromagnetica contenuta in $V$, meno la potenza dissipata per effetto Joule.
+
+\section{Polarizzazione}
+
+    \begin{definition}
+        La \emph{polarizzazione} di un'onda elettromagnetica si intende la curva che il vettore $\mathbf E$ traccia nello spazio ad un determinato punto $\mathbf r_0$ nel tempo.
+    \end{definition}
+
+    Si assuma un campo monocromatico $\mathbf E = \Re \qty{\mathbf A e^{j(\omega_0 t - \mathbf k \cdot \mathbf r)}}$ valutato nel punto $\mathbf r_0$. Il termine $e^{-j\mathbf k \cdot \mathbf r_0}$ è una costante, che si può includere nel fasore ponendo $\mathbf A_0 := \mathbf A e^{-j\mathbf k \cdot \mathbf r_0}$. Scrivendo ogni componente in forma polare, $A_{0,i} = |A_{0,i}| e^{j\phi_i}$, si ha
+    \[
+        \mathbf E(\mathbf r_0, t) = \Re\left\{\mathbf A_0 e^{j\omega_0 t}\right\} = \sum_{i \in \{x, y, z\}} |A_{0,i}| \cos(\omega_0 t + \phi_i)\, \mathbf u_i
+    \]
+    Le componenti oscillano quindi alla stessa pulsazione, ma con ampiezze e fasi diverse.
+
+    \begin{proposition} \label{prop:polarization-ellipse}
+        La curva tracciata da $\mathbf E(\mathbf r_0, t)$ è un'ellisse centrata nell'origine, eventualmente degenere in un segmento.
+    \end{proposition}
+    \begin{proof}
+        Si scomponga il fasore in parte reale e immaginaria, $\mathbf A_0 = \mathbf A' + j \mathbf A''$ con $\mathbf A', \mathbf A'' \in \mathbb R^3$. Allora
+        \begin{equation} \label{eq:polarization-ellipse}
+            \mathbf E(\mathbf r_0, t) = \Re\left\{(\mathbf A' + j \mathbf A'')\, e^{j\omega_0 t}\right\} = \mathbf A' \cos(\omega_0 t) - \mathbf A'' \sin(\omega_0 t)
+        \end{equation}
+        Se $\mathbf A'$ e $\mathbf A''$ sono linearmente indipendenti, questa è l'immagine della circonferenza unitaria tramite un'applicazione lineare invertibile sul piano da essi generato, ovvero un'ellisse. Se sono paralleli, la curva si riduce a un segmento.
+    \end{proof}
+
+    In base alla forma dell'ellisse, per $\mathbf A \neq \mathbf 0$ la polarizzazione è detta
+    \begin{itemize}
+        \item \textbf{Lineare} se l'ellisse degenera in un segmento, ovvero se e solo se $\mathbf A' \parallel \mathbf A''$ (o uno dei due è nullo).
+        \item \textbf{Circolare} se l'ellisse è una circonferenza, ovvero se e solo se la norma del campo è costante nel tempo. Dalla \eqref{eq:polarization-ellipse}
+        \[
+            \|\mathbf E\|^2 = \frac{\|\mathbf A'\|^2 + \|\mathbf A''\|^2}{2} + \frac{\|\mathbf A'\|^2 - \|\mathbf A''\|^2}{2} \cos(2\omega_0 t) - \mathbf A' \cdot \mathbf A'' \sin(2\omega_0 t)
+        \]
+        che è costante se e solo se $\|\mathbf A'\| = \|\mathbf A''\|$ e $\mathbf A' \perp \mathbf A''$.
+        \item \textbf{Ellittica} in tutti gli altri casi.
+    \end{itemize}
+
+    Per determinare il verso di rotazione, detto $\mathbf n$ il versore normale al piano dell'ellisse che punta verso l'osservatore, si può usare
+    \begin{itemize}
+        \item \textbf{Oraria} se $(\mathbf A' \times \mathbf A'') \cdot \mathbf n > 0$
+        \item \textbf{Antioraria} se $(\mathbf A' \times \mathbf A'') \cdot \mathbf n < 0$
+    \end{itemize}
+    mentre se il prodotto è nullo la polarizzazione è lineare e non vi è rotazione. Per convenzione si sceglie $\mathbf n$ nel verso di propagazione, ovvero si osserva l'onda in avvicinamento.
+
+    Ogni polarizzazione si può infine scomporre nella somma di due polarizzazioni circolari controrotanti, una oraria e una antioraria. Dati due versori ortogonali $\mathbf e_1, \mathbf e_2$ tali che $\mathbf e_1 \times \mathbf e_2 = \mathbf n$, si ha
+    \[
+        \mathbf A_0 = A_o \mathbf e_o + A_a \mathbf e_a,
+        \qquad
+        \mathbf e_{o} = \frac{\mathbf e_1 + j \mathbf e_2}{\sqrt 2},
+        \quad
+        \mathbf e_{a} = \frac{\mathbf e_1 - j \mathbf e_2}{\sqrt 2},
+        \qquad
+        A_{o} = \mathbf A_0 \cdot \mathbf e_{o}^*,
+        \quad
+        A_{a} = \mathbf A_0 \cdot \mathbf e_{a}^*
+    \]
+
+
+\section{Dielettrici con perdite}
+    Si assuma di dover analizzare un campo elettromagnetico immerso in un materiale dielettrico isotropo e lineare con perdite, ovvero $\mathbf J_e = \sigma \mathbf E$.
+    Nel dominio della frequenza e dall'equazione al rotore, si ottiene
+    \[
+        \nabla \times \hat{\mathbf H} = j \omega \varepsilon \hat{\mathbf E} + \sigma \hat{\mathbf E} = j \omega \underbrace{\varepsilon_0 \qty(\varepsilon_r -j \frac{\sigma}{\omega \varepsilon_0})}_{\tilde{\varepsilon}} \hat{\mathbf E}
+    \]
+    con $\tilde \varepsilon = \varepsilon_0 \varepsilon_r - j \frac{\sigma}{\omega}$ detta \emph{permittività complessa}.
+    Si definisce la misura
+    \begin{equation} \label{eq:loss-tangent}
+        \tan\delta := \frac{\sigma}{\omega \varepsilon_0 \varepsilon_r} = \frac{\|\sigma \hat{\mathbf E}\|}{\|j\omega \varepsilon_0 \varepsilon_r \hat{\mathbf E}\|}
+    \end{equation}
+    detta \emph{tangente di perdita}, ovvero il rapporto tra la corrente di conduzione, che dissipa energia, e quella di spostamento, che la immagazzina. In questo modo $\tilde\varepsilon = \varepsilon_0 \varepsilon_r (1 - j\tan\delta)$.
+
+    Le equazioni hanno la stessa forma del caso senza perdite, con $\tilde\varepsilon$ al posto di $\varepsilon$. Le soluzioni sono quindi ancora onde piane, ma con numero d'onda complesso
+    \[
+        \tilde k = \omega \sqrt{\mu \tilde\varepsilon} = \omega \sqrt{\mu \varepsilon_0 \varepsilon_r} \sqrt{1 - j \tan\delta} =: \beta - j\alpha
+        \implies \hat{\mathbf E} = \mathbf E_0\, e^{-j \tilde k z} = \mathbf E_0\, \underbrace{e^{-\alpha z}}_{\textnormal{attenuazione}} \underbrace{e^{-j\beta z}}_{\textnormal{propagazione}}
+    \]
+    A seconda del valore di $\tan\delta$, si distinguono i seguenti casi:
+    \begin{itemize}
+        \item \textbf{Buon dielettrico} ($\tan\delta \ll 1$): da $\sqrt{1 + x} \simeq 1 + \frac{x}{2}$ con $x = -j\tan\delta$ si ha
+        \[
+            \beta \simeq \omega \sqrt{\mu \varepsilon_0 \varepsilon_r}, \qquad \alpha \simeq \frac{\beta}{2} \tan\delta = \frac{\sigma}{2} \sqrt{\frac{\mu}{\varepsilon_0 \varepsilon_r}}
+        \]
+        L'onda si propaga come in assenza di perdite, attenuandosi lentamente.
+        \item \textbf{Dielettrico con piccole perdite} ($\tan\delta < 1$): non si può approssimare, si usa l'espressione esatta di $\tilde k$.
+        \item \textbf{Buon conduttore} ($\tan\delta \gg 1$): resta solo il termine di conduzione, $\tilde\varepsilon \simeq -j\frac{\sigma}{\omega}$, e da $\sqrt{-j} = \frac{1 - j}{\sqrt 2}$ si ha
+        \[
+            \tilde k \simeq \frac{1 - j}{\delta_s}, \qquad \delta_s := \sqrt{\frac{2}{\omega\mu\sigma}}
+        \]
+        Dunque $\alpha = \beta = 1/\delta_s$: il campo si riduce di un fattore $e$ ogni $\delta_s$, detta \emph{profondità di penetrazione} (o \emph{skin depth}), e resta quindi confinato vicino alla superficie (\emph{effetto pelle}). L'impedenza d'onda diventa
+        \[
+            \tilde\eta = \frac{\omega\mu}{\tilde k} \simeq R_s (1 + j), \qquad R_s := \frac{1}{\sigma \delta_s}
+        \]
+        con $R_s$ detta \emph{resistenza superficiale}: è la resistenza di uno strato di materiale di spessore $\delta_s$, per unità di lunghezza e di larghezza.
+    \end{itemize}

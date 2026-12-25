@@ -97,27 +97,7 @@
         \]
     \end{definition}
 
-    Sia $\mathbf E(\mathbf r,t)$ il campo elettrico (reale) nel dominio del tempo, e
-    supponiamo che per ogni $\mathbf r$ la funzione $t\mapsto\mathbf E(\mathbf r,t)$
-    sia una distribuzione temperata. Definiamo la trasformata di Fourier rispetto
-    al solo tempo
-    \[
-        \hat{\mathbf E}(\mathbf r,\omega) := \mathcal F_t\{\mathbf E(\mathbf r, t)\}(\omega),
-        \qquad
-        \hat{\mathbf H}(\mathbf r,\omega) := \mathcal F_t\{\mathbf H(\mathbf r, t)\}(\omega),
-    \]
-    intesa nel senso di $\mathcal S'$; quando
-    $\mathbf E(\mathbf r,\cdot)\in L^1(\mathbb R)$ essa coincide con
-    \[
-        \hat{\mathbf E}(\mathbf r,\omega) = \int_{-\infty}^{+\infty}\mathbf E(\mathbf r,t)\,e^{-j\omega t}\,dt .
-    \]
-
-    Useremo le proprietà, valide in $\mathcal S'$,
-    \[
-        \mathcal F_t\{\partial_t\mathbf E\} = j\omega\,\hat{\mathbf E},
-        \qquad
-        \mathcal F_t\{\nabla\times\mathbf E\} = \nabla\times\hat{\mathbf E}.
-    \]
+    Applicando la trasformata di Fourier ai campi $\mathbf E$ e $\mathbf H$ è possibile ricondurre le equazioni di Maxwell a quelle mostrate in \Cref{section:maxwell-fourier}.
 
     Scomponiamo i campi in parte trasversa e longitudinale:
     \[
