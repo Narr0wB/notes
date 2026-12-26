@@ -1,0 +1,149 @@
+
+\section{Definizione e caratteristiche di un'antenna}
+    \begin{definition}[Antenna]
+        Un'\emph{antenna} è un dispositivo in grado di convertire un segnale elettrico in un'onda elettromagnetica che si propaga nello spazio e viceversa.
+    \end{definition}
+
+    Le principali caratteristiche di un'antenna si dividono in tre categorie:
+    \begin{enumerate}
+        \item \textbf{Caratteristiche circuitali}: Un'antenna è modellabile, per quanto riguarda la parte di segnale elettrico, come un elemento circuitale.
+        Un carico per il circuito di trasmissione ed un generatore per il circuito di ricezione. Di conseguenza diventano degni di nota elementi come \emph{impedenza d'antenna}
+        \item \textbf{Caratteristiche fisiche}: Dimensioni, peso, distribuzione di corrente.
+        \item \textbf{Caratteristiche radiate}: Direttività, guadagno, area equivalente, polarizzazione, ampiezza dei lobi.
+    \end{enumerate}
+
+    \subsection{Regioni di campo vicino, campo radiato e campo lontano}
+        Il campo di un'antenna si semplifica allontanandosi da essa. Detti $D$ il diametro della sfera circoscritta all'elemento radiante, $\lambda$ la lunghezza d'onda e $r$ la distanza, si distinguono tre regioni a seconda delle approssimazioni lecite:
+        \begin{itemize}
+            \item \textbf{Campo vicino reattivo} ($r < R_1$): prevale l'energia immagazzinata, scambiata con l'antenna come in un elemento reattivo. Un oggetto in questa regione si accoppia all'antenna e ne altera l'impedenza.
+            \item \textbf{Campo radiato}, o di Fresnel ($R_1 < r < R_2$): prevale la radiazione, ma la distribuzione angolare del campo dipende ancora da $r$.
+            \item \textbf{Campo lontano}, o di Fraunhofer ($r > R_2$): il campo è un'onda sferica, la cui ampiezza e polarizzazione dipendono dalla direzione tramite il solo diagramma di radiazione $\mathbf F$, indipendente da $r$:
+            \[
+                \hat{\mathbf E}(r, \theta, \varphi) \simeq \frac{e^{-jkr}}{r}\, \mathbf F(\theta, \varphi)
+            \]
+            Solo qui l'antenna è quindi descrivibile da un unico diagramma di radiazione. Inoltre, su una regione piccola rispetto a $r$, $\mathbf F$ e $\frac{1}{r}$ sono circa costanti e l'onda è approssimabile come piana, con direzione di propagazione $\mathbf u_r$ e $\hat{\mathbf H} = \frac{1}{\eta}\, \mathbf u_r \times \hat{\mathbf E}$.
+        \end{itemize}
+        I limiti convenzionali tra le regioni sono
+        \[
+            R_1 = 0.62 \sqrt{\frac{D^3}{\lambda}}, \qquad R_2 = \frac{2D^2}{\lambda}
+        \]
+        Queste espressioni valgono per antenne non piccole rispetto a $\lambda$: se $D \ll \lambda$, il campo reattivo si estende fino a circa $\frac{\lambda}{2\pi}$ e il campo lontano richiede $r \gg \lambda$.
+
+
+\section{Diagramma di radiazione}
+    Il diagramma di radiazione $\mathbf F(\theta, \varphi)$ è una mappa $\mathbf F: [0, \pi] \times [0, 2\pi) \rightarrow \mathbb{C}^3$ che permette di studiare la distribuzione sferica del campo in condizioni di campo lontano. Poiché localmente l'onda è piana e si propaga lungo $\mathbf u_r$, $\mathbf F$ non ha componente radiale:
+    \[
+        \mathbf F(\theta, \varphi) = F_\theta(\theta, \varphi)\, \mathbf u_\theta + F_\varphi(\theta, \varphi)\, \mathbf u_\varphi
+    \]
+    Per ogni direzione di osservazione $(\theta, \varphi)$ contiene quindi due informazioni:
+    \begin{itemize}
+        \item \textbf{Modulo} $\abs{\mathbf F}$: l'intensità del campo. Si rappresenta di solito, normalizzato al suo massimo, come una superficie la cui distanza dall'origine in ogni direzione è $\abs{\mathbf F}$ (\Cref{fig:directive-pattern}). Vi si distinguono il \emph{lobo principale}, i \emph{lobi secondari} e \emph{posteriori}, separati da \emph{nulli}.
+        \item \textbf{Direzione}: la polarizzazione dell'onda, che il grafico dei lobi non mostra.
+    \end{itemize}
+
+    Ad esempio, per un dipolo corto lungo $z$ si ha $\mathbf F \propto \sin\theta\, \mathbf u_\theta$: il campo è massimo sul piano ortogonale al filo, nullo lungo di esso e polarizzato linearmente. Un secondo dipolo corto usato come ricevitore, ortogonale a $\mathbf u_r$ e inclinato di $\alpha$ rispetto a $\mathbf F$, riceve un segnale proporzionale a $\sin\theta \cos\alpha$: per $\alpha = \frac{\pi}{2}$ non riceve nulla, neppure nella direzione di massimo.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics{figures/directive-pattern.pdf}
+        \caption{Modulo del diagramma di radiazione di un'antenna direttiva con massimo lungo $z$, normalizzato al massimo. Lo spicchio frontale è rimosso per mostrarne l'interno.}
+        \label{fig:directive-pattern}
+    \end{figure}
+
+    Spesso si semplifica il diagramma di $\abs{\mathbf F}$ nella sola coordinata $\theta$, in quanto molti pattern di radiazione sono invarianti lungo $\varphi$. Si ottiene così il \emph{diagramma dei lobi} (\Cref{fig:lobes}), in cui per convenzione $\theta \in [-\pi, \pi]$ e i valori negativi indicano il semipiano opposto ($\varphi + \pi$). L'ampiezza del lobo principale si misura con l'angolo $\theta_{3\textnormal{dB}}$ tra le due direzioni a metà potenza, dove $\abs{\mathbf F} = \frac{1}{\sqrt 2}$ del massimo, ovvero $-3\,\textnormal{dB}$.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics{figures/lobes.pdf}
+        \caption{Diagramma dei lobi dell'antenna in \Cref{fig:directive-pattern}: in coordinate cartesiane (a sinistra) e polari (a destra), dove $\abs{\mathbf F}$ è la distanza dall'origine.}
+        \label{fig:lobes}
+    \end{figure}
+
+
+\section{Direttività e guadagno}
+    In condizioni di campo lontano $\qty(r > \frac{2 D^2}{\lambda})$, è possibile definire le seguenti quantità. Le coordinate $(\theta, \varphi)$ sono sempre riferite a un sistema solidale all'antenna considerata: se l'antenna ruota, ruotano con essa.
+
+    \begin{definition}[Direttività]
+        La \emph{direttività} è una misura dell'intensità di radiazione per unità di angolo solido (o per unità di superficie) di un diagramma di radiazione $\mathbf F$ normalizzata secondo l'intensità di radiazione di una sorgente sferica isotropica avente stessa potenza di irradiazione.
+        \begin{align*}
+            d(\theta, \varphi) &= \frac{U^{\Omega}_{\mathbf F}(\theta, \varphi)}{\frac{P_{irr}}{4\pi}} = \frac{4\pi \, U^{\Omega}_{\mathbf F}(\theta, \varphi)}{P_{irr}} \\
+            d(\theta, \varphi) &= \frac{U^{\Sigma}_{\mathbf F}(r, \theta, \varphi)}{\frac{P_{irr}}{4\pi r^2}} = \frac{4\pi r^2}{P_{irr}} \, \underbrace{\frac{1}{r^2} \frac{\abs{\mathbf F(\theta, \varphi)}^2}{2\eta}}_{U^{\Sigma}_{\mathbf F}} = \frac{4\pi}{P_{irr}} \, \underbrace{\frac{\abs{\mathbf F(\theta, \varphi)}^2}{2\eta}}_{U^{\Omega}_{\mathbf F}} \\
+            D &= \max_{\theta, \varphi}\{d(\theta, \varphi)\}
+        \end{align*}
+        dove $P_{irr}$ è la potenza irradiata dall'antenna.
+    \end{definition}
+
+    \begin{definition}[Guadagno]
+        Il \emph{guadagno} è una misura dell'intensità di radiazione per unità di angolo solido (o per unità di superficie) di un diagramma di radiazione $\mathbf F$ normalizzata secondo l'intensità di radiazione di una sorgente sferica isotropica avente potenza di irradiazione pari alla potenza di alimentazione $P_{al}$.
+        \begin{align*}
+            g(\theta, \varphi) &= \frac{U^{\Omega}_{\mathbf F}(\theta, \varphi)}{\frac{P_{al}}{4\pi}} = \frac{4\pi \, U^{\Omega}_{\mathbf F}(\theta, \varphi)}{P_{al}} \\
+            g(\theta, \varphi) &= \frac{U^{\Sigma}_{\mathbf F}(r, \theta, \varphi)}{\frac{P_{al}}{4\pi r^2}} = \frac{4\pi r^2}{P_{al}} \, \underbrace{\frac{1}{r^2} \frac{\abs{\mathbf F(\theta, \varphi)}^2}{2\eta}}_{U^{\Sigma}_{\mathbf F}} = \frac{4\pi}{P_{al}} \, \underbrace{\frac{\abs{\mathbf F(\theta, \varphi)}^2}{2\eta}}_{U^{\Omega}_{\mathbf F}} \\
+            G &= \max_{\theta, \varphi}\{g(\theta, \varphi)\}
+        \end{align*}
+        Vale quindi $g = \eta_r \, d$, con $\eta_r := \frac{P_{irr}}{P_{al}} \leq 1$ \emph{efficienza di radiazione}.
+    \end{definition}
+
+    \begin{definition}[EIRP]
+        L'\emph{EIRP} (Equivalent Isotropic Radiated Power) di un'antenna con guadagno $G$ e potenza di alimentazione $P_{al}$ è definito come
+        \[
+            EIRP = G P_{al}
+        \]
+    \end{definition}
+
+\section{Area equivalente}
+    \begin{definition}[Area equivalente o \emph{effective aperture area}]
+        Si consideri un'antenna ricevente investita da un'onda con densità di potenza $U_{\Sigma}^{inc}$, proveniente dalla direzione $(\theta_R, \varphi_R)$ nel sistema di riferimento della ricevente. La sua \emph{area equivalente} è
+        \begin{align*}
+            a_{eff}(\theta_R, \varphi_R) &= \frac{P_{disp}(\theta_R, \varphi_R)}{U_{\Sigma}^{inc}} \quad [\mathrm{m^2}] \\
+            A_{eff} &= \max_{\theta_R, \varphi_R}\{a_{eff}(\theta_R, \varphi_R)\}
+        \end{align*}
+        dove $P_{disp}$ è la potenza disponibile al ricevitore, con carico adattato e polarizzazione allineata a quella dell'onda.
+    \end{definition}
+    Ruotando la ricevente sul posto cambia $(\theta_R, \varphi_R)$, e con essa $P_{disp}$, mentre $U_{\Sigma}^{inc}$ resta costante: dipende solo dalla trasmittente e dalla distanza. Per reciprocità, un'antenna riceve meglio nelle direzioni in cui trasmette meglio:
+    \[
+        a_{eff}(\theta_R, \varphi_R) = \frac{\lambda^2}{4\pi} \, g_R(\theta_R, \varphi_R), \qquad A_{eff} = \frac{\lambda^2}{4\pi} \, G_R
+    \]
+    dove $g_R$ è il guadagno che la ricevente avrebbe se usata in trasmissione.
+
+    Non si tratta di un'area fisica: anche un dipolo corto di spessore trascurabile ha $A_{eff} = \frac{\lambda^2}{4\pi} \frac{3}{2} \approx 0.12 \lambda^2$ (senza perdite). Solo per antenne ad apertura grandi rispetto a $\lambda$ è paragonabile all'area geometrica $A_g$, con $A_{eff} = \nu A_g$ e $\nu$ \emph{efficienza di apertura}.
+
+\section{Collegamento tra due antenne}
+    \subsection{Formula di Friis}
+        Sia $U_{\Sigma}^{inc}$ la densità di potenza prodotta da un'antenna trasmittente a distanza $r$, alimentata con potenza $P_{al, T}$, che vede la ricevente nella direzione $(\theta_T, \varphi_T)$ del proprio sistema di riferimento. Si ottiene la \emph{formula di Friis}:
+        \[
+            P_{disp} = \underbrace{\frac{P_{al, T} \, g_T(\theta_T, \varphi_T)}{4\pi r^2}}_{U_{\Sigma}^{inc}\textnormal{: solo trasmittente}} \, \underbrace{\frac{\lambda^2}{4\pi} \, g_R(\theta_R, \varphi_R)}_{a_{eff}\textnormal{: solo ricevente}} = P_{al, T} \, g_T(\theta_T, \varphi_T) \, g_R(\theta_R, \varphi_R) \left(\frac{\lambda}{4\pi r}\right)^2
+        \]
+        Quest'ultima vale qualora le polarizzazioni $\hat{\mathbf p}_{R}$ e $\hat{\mathbf p}_{T}$ siano coincidenti ($|\hat{\mathbf p}_{R}^* \cdot \hat{\mathbf p}_{T}|^2 = 1$), nel caso più generale si ha
+        \[
+            P_{disp} = P_{al, T} \, g_T(\theta_T, \varphi_T) \, g_R(\theta_R, \varphi_R) \left(\frac{\lambda}{4\pi r}\right)^2 |\hat{\mathbf p}_{R}^* \cdot \hat{\mathbf p}_{T}|^2
+        \]
+
+    \subsection{Modello a due raggi}
+        In presenza del suolo, alla ricevente giungono un raggio diretto e uno riflesso. Dette $h_T$, $h_R$ le altezze delle antenne e $r$ la loro distanza orizzontale, i due cammini sono
+        \[
+            r_1 = \sqrt{r^2 + (h_T - h_R)^2}, \qquad r_2 = \sqrt{r^2 + (h_T + h_R)^2}
+        \]
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[>=latex]
+                \draw[thick] (-0.6, 0) -- (6.6, 0);
+                \draw[<->] (-0.25, 0) -- node[left] {$h_T$} (-0.25, 1.6);
+                \draw[<->] (6.25, 0) -- node[right] {$h_R$} (6.25, 0.9);
+                \draw[->, semithick, blue!70!black] (0, 1.6) -- node[above] {$r_1$} (6, 0.9);
+                \draw[->, semithick, red!75!black] (0, 1.6) -- (3.84, 0) node[above=2pt, black] {$\Gamma$} -- (6, 0.9);
+                \node[red!75!black] at (1.6, 0.6) {$r_2$};
+                \draw[<->] (0, -0.3) -- node[below] {$r$} (6, -0.3);
+                \draw[line width=2pt] (0, 0) -- (0, 1.6) (6, 0) -- (6, 0.9);
+            \end{tikzpicture}
+        \end{figure}
+        Per $r \gg h_T, h_R$ le ampiezze dei due raggi sono circa uguali, ma non le fasi, poiché $r_2 - r_1 \simeq \frac{2 h_T h_R}{r}$ può essere confrontabile con $\lambda$. Inoltre, per incidenza radente, il campo riflesso è invertito di segno ($\Gamma \simeq -1$), da cui
+        \[
+            \abs{\hat{\mathbf E}} \propto \frac{1}{r} \abs{e^{-jkr_1} - e^{-jkr_2}} = \frac{2}{r} \abs{\sin\left(k\, \frac{r_2 - r_1}{2}\right)}
+        \]
+        A parità di guadagno lungo i due raggi, la formula di Friis diventa quindi
+        \[
+            P_{disp} = P_{al, T} \, g_T \, g_R \left(\frac{\lambda}{4\pi r}\right)^2 4 \sin^2\left(\frac{2\pi h_T h_R}{\lambda r}\right)
+            \xrightarrow{\; r \gg \frac{4 h_T h_R}{\lambda} \;}
+            P_{al, T} \, g_T \, g_R \, \frac{h_T^2 h_R^2}{r^4}
+        \]
+        Fino a $r = \frac{4 h_T h_R}{\lambda}$, ultimo massimo, la potenza oscilla tra zero e quattro volte quella in spazio libero; molto oltre decade come $\frac{1}{r^4}$ anziché $\frac{1}{r^2}$, e aumenta con l'altezza delle antenne.

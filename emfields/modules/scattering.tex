@@ -5,76 +5,7 @@
     
     \begin{figure}[H]
         \centering
-        \begin{circuitikz}[>=latex, scale=0.88, every node/.style={transform shape}]
-            % Parametri geometrici
-            \pgfmathsetmacro{\boxW}{2.6}       % larghezza del blocco centrale
-            \pgfmathsetmacro{\boxH}{5.0}       % altezza del blocco centrale
-            \pgfmathsetmacro{\wireLen}{1.7}    % lunghezza dei fili delle porte
-            \pgfmathsetmacro{\portGap}{0.6}    % distanza verticale tra i due fili di una porta
-            \pgfmathsetmacro{\arrowOff}{0.3}   % distanza verticale delle frecce a_k, b_k dai fili
-            \pgfmathsetmacro{\arrowPad}{0.2}   % margine orizzontale delle frecce a_k, b_k
-            \pgfmathsetmacro{\portPad}{1.0}    % distanza dal bordo superiore/inferiore del blocco
-            \pgfmathsetmacro{\eqGap}{1.8}      % spazio tra i terminali destri e la freccia
-            \pgfmathsetmacro{\eqArrow}{1.1}    % lunghezza della freccia verso la matrice
-
-            % Coordinate derivate
-            \pgfmathsetmacro{\midY}{\boxH/2}
-            \pgfmathsetmacro{\topY}{\boxH - \portPad}
-            \pgfmathsetmacro{\botY}{\portPad}
-            \pgfmathsetmacro{\halfGap}{\portGap/2}
-            \pgfmathsetmacro{\waveOff}{\halfGap + \arrowOff}
-            \pgfmathsetmacro{\rightEnd}{\boxW + \wireLen}
-            \pgfmathsetmacro{\arrowStart}{\rightEnd + \eqGap}
-            \pgfmathsetmacro{\arrowEnd}{\arrowStart + \eqArrow}
-
-            % Corpo centrale del dispositivo a n porte
-            \draw[thick, rounded corners=6pt] (0, 0) rectangle (\boxW, \boxH);
-            \node at (\boxW/2, \midY) {$\mathbf{S}$};
-
-            % Porte a sinistra (1, 2)
-            \foreach \idx/\y in {1/\topY, 2/\botY} {
-                \draw (-\wireLen, \y + \halfGap) to[short, o-] (0, \y + \halfGap);
-                \draw (-\wireLen, \y - \halfGap) to[short, o-] (0, \y - \halfGap);
-                \draw[->] (-\wireLen + \arrowPad, \y + \waveOff) -- (-\arrowPad, \y + \waveOff)
-                    node[midway, above] {$a_{\idx}$};
-                \draw[<-] (-\wireLen + \arrowPad, \y - \waveOff) -- (-\arrowPad, \y - \waveOff)
-                    node[midway, below] {$b_{\idx}$};
-                \node[left=3pt] at (-\wireLen, \y) {Porta $\idx$};
-            }
-
-            % Porte a destra (3, n)
-            \foreach \idx/\y in {3/\topY, n/\botY} {
-                \draw (\boxW, \y + \halfGap) to[short, -o] (\rightEnd, \y + \halfGap);
-                \draw (\boxW, \y - \halfGap) to[short, -o] (\rightEnd, \y - \halfGap);
-                \draw[<-] (\boxW + \arrowPad, \y + \waveOff) -- (\rightEnd - \arrowPad, \y + \waveOff)
-                    node[midway, above] {$a_{\idx}$};
-                \draw[->] (\boxW + \arrowPad, \y - \waveOff) -- (\rightEnd - \arrowPad, \y - \waveOff)
-                    node[midway, below] {$b_{\idx}$};
-                \node[right=3pt] at (\rightEnd, \y) {Porta $\idx$};
-            }
-
-            % Ellissi tra la porta 3 e la porta n
-            \node at (\boxW + \wireLen/2, \midY + 0.05) {$\vdots$};
-
-            % Freccia e rappresentazione matriciale b = S a
-            \draw[thick, ->] (\arrowStart, \midY) -- (\arrowEnd, \midY);
-            \node[anchor=west] at (\arrowEnd + 0.2, \midY) {%
-                $\displaystyle
-                \begin{bmatrix}
-                    b_1 \\ b_2 \\ \vdots \\ b_n
-                \end{bmatrix}
-                =
-                \begin{bmatrix}
-                    S_{11} & S_{12} & \cdots & S_{1n} \\
-                    S_{21} & S_{22} & \cdots & S_{2n} \\
-                    \vdots & \vdots & \ddots & \vdots \\
-                    S_{n1} & S_{n2} & \cdots & S_{nn}
-                \end{bmatrix}
-                \begin{bmatrix}
-                    a_1 \\ a_2 \\ \vdots \\ a_n
-                \end{bmatrix}$%
-            };
-        \end{circuitikz}
+        \includegraphics{figures/n-port-device.pdf}
         \caption{Rappresentazione di un dispositivo a $n$ porte con onde incidenti $a_k$ e riflesse $b_k$.}
         \label{fig:dispositivo-n-porte}
     \end{figure}

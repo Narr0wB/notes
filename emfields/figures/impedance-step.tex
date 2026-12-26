@@ -1,0 +1,27 @@
+% Figura precompilata: dopo ogni modifica eseguire `make` in questa cartella
+\input{preamble}
+
+\begin{document}
+\begin{circuitikz}
+    \draw (0, 2) to[short, o-o] (4.5, 2);
+    \draw (0, 0) to[short, o-o] (4.5, 0);
+    \draw (4.55, 2) to[short, -o] (9, 2);
+    \draw (4.55, 0) to[short, -o] (9, 0);
+
+    \node at (2, 1) {$Z_{\infty, 1}$};
+    \node at (7, 1) {$Z_{\infty, 2}$};
+
+    \draw[dashed, gray] (4.1, -0.1) -- (4.1, 2.1) node[above, black] {$B^-$};
+    \draw[dashed, gray] (4.9, -0.1) -- (4.9, 2.1) node[above, black] {$B^+$};
+
+    \draw[-latex, thick] (4.0, 0.45) |- (4.6, 1.1);
+    \draw[-latex, thick] (4.8, 0.45) |- (5.4, 1.1);
+    \node[anchor=east] at (4.05, 0.6) {$\Gamma(B^-)$};
+    \node[anchor=west] at (4.95, 0.6) {$\Gamma(B^+)$};
+
+    \draw[-latex] (-0.5, -0.6) -- (10, -0.6) node[right] {$z$};
+    \draw (4.5, -0.5) -- (4.5, -0.7) node[below] {$B = l_1$};
+    \draw (0, -0.5) -- (0, -0.7) node[below] {$A = 0$};
+    \draw (9, -0.5) -- (9, -0.7) node[below] {$C = l_1 + l_2$};
+\end{circuitikz}
+\end{document}

@@ -1,0 +1,39 @@
+% Figura precompilata: dopo ogni modifica eseguire `make` in questa cartella
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+        scale=2.8,
+        rline/.style={blue!70!black!50, thin},
+        xline/.style={red!70!black!50, thin},
+        axis/.style={->, >=stealth, gray},
+        pt/.style={circle, fill=black, inner sep=1.3pt}
+    ]
+    \draw[axis] (-1.25,0) -- (1.3,0) node[right, below] {$\Re\{\Gamma\}$};
+    \draw[axis] (0,-1.25) -- (0,1.3) node[above] {$\Im\{\Gamma\}$};
+    \foreach \r in {0.5, 1, 2} {
+        \draw[rline] ({\r/(1+\r)},0) circle ({1/(1+\r)});
+    }
+    \begin{scope}
+        \clip (0,0) circle (1);
+        \foreach \x in {0.5, 1, 2} {
+            \draw[xline] (1,{1/\x}) circle ({1/\x});
+            \draw[xline] (1,{-1/\x}) circle ({1/\x});
+        }
+    \end{scope}
+    \draw[thick] (0,0) circle (1);
+
+    % Gamma(0) per zeta = 1 + j: Gamma = j/(2 + j) = 0.2 + 0.4j
+    \pgfmathsetmacro{\gmag}{sqrt(0.2*0.2 + 0.4*0.4)}
+    \pgfmathsetmacro{\gang}{atan2(0.4, 0.2)}
+    \draw[green!50!black, very thick, dashed] (0,0) circle (\gmag);
+    \draw[->, >=stealth] (0,0) -- (\gang:\gmag);
+    \draw (0.12,0) arc[start angle=0, end angle=\gang, radius=0.12];
+    \node[font=\small] at ({\gang/2}:0.2) {$\varphi$};
+    \node[pt] at (\gang:\gmag) {};
+    \node[anchor=south west, font=\small, inner sep=2pt]
+        at (\gang:\gmag) {$\Gamma(z_0)$};
+    \node[anchor=north east, font=\small, green!50!black, inner sep=1pt]
+        at (-135:\gmag) {$|\Gamma| = |\Gamma(z_0)|$};
+\end{tikzpicture}
+\end{document}

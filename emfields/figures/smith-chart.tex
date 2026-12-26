@@ -1,0 +1,80 @@
+% Figura precompilata: dopo ogni modifica eseguire `make` in questa cartella
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+        scale=7,
+        rmaj/.style={blue!70!black, semithick},
+        rmin/.style={blue!70!black!40, very thin},
+        xmaj/.style={red!70!black, semithick},
+        xmin/.style={red!70!black!40, very thin},
+        lbl/.style={font=\tiny, fill=white, inner sep=0.5pt}
+    ]
+    % Archi secondari a resistenza costante, limitati a |x| <= X: archi del
+    % cerchio di centro (r/(1+r), 0) e raggio 1/(1+r) tra gli estremi Gamma(r, +-jX)
+    \foreach \r/\X in {0.1/2, 0.3/2, 0.4/2, 0.6/2, 0.7/2, 0.8/2, 0.9/2,
+                       1.2/5, 1.4/5, 1.6/5, 1.8/5, 3/10, 4/10} {
+        \pgfmathsetmacro{\den}{(\r+1)*(\r+1) + \X*\X}
+        \pgfmathsetmacro{\phi}{atan2(2*\X/\den, (\r*\r + \X*\X - 1)/\den - \r/(1+\r))}
+        \draw[rmin] ({\r/(1+\r)},0) ++(\phi:{1/(1+\r)})
+            arc[start angle=\phi, end angle={360-\phi}, radius={1/(1+\r)}];
+    }
+    % Archi secondari a reattanza costante, limitati a 0 <= r <= R: archi del
+    % cerchio di centro (1, 1/x) e raggio 1/x tra Gamma(jx) e Gamma(R + jx)
+    \foreach \x/\R in {0.1/2, 0.3/2, 0.4/2, 0.6/2, 0.7/2, 0.8/2, 0.9/2,
+                       1.2/5, 1.4/5, 1.6/5, 1.8/5, 3/10, 4/10} {
+        \pgfmathsetmacro{\den}{(\R+1)*(\R+1) + \x*\x}
+        \pgfmathsetmacro{\aa}{mod(atan2(2*\x/(1+\x*\x) - 1/\x, (\x*\x - 1)/(1+\x*\x) - 1) + 360, 360)}
+        \pgfmathsetmacro{\ab}{mod(atan2(2*\x/\den - 1/\x, (\R*\R + \x*\x - 1)/\den - 1) + 360, 360)}
+        \foreach \s in {1, -1} {
+            \draw[xmin, yscale=\s] ({(\x*\x - 1)/(1+\x*\x)},{2*\x/(1+\x*\x)})
+                arc[start angle=\aa, end angle=\ab, radius={1/\x}];
+        }
+    }
+    % Cerchi e archi completi
+    \foreach \r in {10, 20} {
+        \draw[rmin] ({\r/(1+\r)},0) circle ({1/(1+\r)});
+    }
+    \foreach \r in {0.2, 0.5, 1, 2, 5} {
+        \draw[rmaj] ({\r/(1+\r)},0) circle ({1/(1+\r)});
+    }
+    \begin{scope}
+        \clip (0,0) circle (1);
+        \foreach \x in {10, 20} {
+            \draw[xmin] (1,{1/\x}) circle ({1/\x});
+            \draw[xmin] (1,{-1/\x}) circle ({1/\x});
+        }
+        \foreach \x in {0.2, 0.5, 1, 2, 5} {
+            \draw[xmaj] (1,{1/\x}) circle ({1/\x});
+            \draw[xmaj] (1,{-1/\x}) circle ({1/\x});
+        }
+    \end{scope}
+    \draw[semithick] (-1,0) -- (1,0);
+    \draw[thick] (0,0) circle (1);
+
+    % Etichette di resistenza lungo l'asse reale
+    \foreach \r in {0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1,
+                    1.2, 1.4, 1.6, 1.8, 2, 3, 4, 5, 10, 20} {
+        \node[lbl, text=blue!70!black, rotate=90, anchor=west]
+            at ({(\r-1)/(\r+1)},0.004) {$\r$};
+    }
+    % Etichette di reattanza lungo il bordo, nel punto Gamma(jx) = e^{j theta}
+    \foreach \x in {0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1,
+                    1.2, 1.4, 1.6, 1.8, 2, 3, 4, 5, 10, 20} {
+        \pgfmathsetmacro{\ang}{atan2(2*\x, \x*\x - 1)}
+        \node[lbl, text=red!70!black, rotate=\ang-90] at (\ang:0.955) {$\x$};
+        \node[lbl, text=red!70!black, rotate=90-\ang] at (-\ang:0.955) {$-\x$};
+    }
+
+    % Scala esterna della fase di Gamma, in gradi
+    \foreach \a in {0, 2, ..., 358} {
+        \draw[very thin] (\a:1) -- (\a:1.015);
+    }
+    \foreach \a in {0, 10, ..., 350} {
+        \pgfmathtruncatemacro{\lab}{\a > 180 ? \a - 360 : \a}
+        \pgfmathsetmacro{\rot}{\a > 180 ? \a + 90 : \a - 90}
+        \draw[thin] (\a:1) -- (\a:1.03);
+        \node[font=\tiny, rotate=\rot] at (\a:1.06) {$\lab^\circ$};
+    }
+\end{tikzpicture}
+\end{document}

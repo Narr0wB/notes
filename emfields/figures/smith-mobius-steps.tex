@@ -1,0 +1,114 @@
+% Figura precompilata: dopo ogni modifica eseguire `make` in questa cartella
+\input{preamble}
+
+\begin{document}
+\centering
+\tikzset{
+    rline/.style={blue!70!black, semithick},
+    xline/.style={red!70!black, semithick},
+    axis/.style={->, >=stealth, gray},
+    region/.style={fill=blue!6},
+    pt/.style={circle, fill=black, inner sep=1.1pt},
+    ipt/.style={circle, draw=black, fill=white, inner sep=1.1pt},
+    title/.style={font=\small, anchor=south}
+}
+% (a) Piano zeta
+\begin{tikzpicture}[scale=0.6, baseline=(current bounding box.center)]
+    \fill[region] (0,-2.5) rectangle (3.2,2.5);
+    \draw[axis] (-0.6,0) -- (3.4,0);
+    \draw[axis] (0,-2.7) -- (0,2.7);
+    \foreach \r in {0, 0.5, 1, 2} {
+        \draw[rline] (\r,-2.5) -- (\r,2.5);
+    }
+    \foreach \x in {0.5, 1, 2} {
+        \draw[xline] (0,\x) -- (3.2,\x);
+        \draw[xline] (0,-\x) -- (3.2,-\x);
+    }
+    \node[pt] at (0,0) {};
+    \node[pt] at (1,0) {};
+    \node[title] at (1.4,3.2) {(a) $\zeta$};
+\end{tikzpicture}
+$\xrightarrow{\;+1\;}$
+% (b) Traslazione
+\begin{tikzpicture}[scale=0.6, baseline=(current bounding box.center)]
+    \fill[region] (1,-2.5) rectangle (4.2,2.5);
+    \draw[axis] (-0.6,0) -- (4.4,0);
+    \draw[axis] (0,-2.7) -- (0,2.7);
+    \foreach \r in {0, 0.5, 1, 2} {
+        \draw[rline] ({1+\r},-2.5) -- ({1+\r},2.5);
+    }
+    \foreach \x in {0.5, 1, 2} {
+        \draw[xline] (1,\x) -- (4.2,\x);
+        \draw[xline] (1,-\x) -- (4.2,-\x);
+    }
+    \node[pt] at (1,0) {};
+    \node[pt] at (2,0) {};
+    \node[title] at (1.9,3.2) {(b) $\zeta + 1$};
+\end{tikzpicture}
+$\xrightarrow{\;1/(\cdot)\;}$
+% (c) Inversione: rette -> cerchi passanti per l'origine
+\begin{tikzpicture}[scale=1.9, baseline=(current bounding box.center)]
+    \fill[region] (0.5,0) circle (0.5);
+    \draw[axis] (-0.3,0) -- (1.25,0);
+    \draw[axis] (0,-0.85) -- (0,0.85);
+    \foreach \r in {0, 0.5, 1, 2} {
+        \draw[rline] ({1/(2*(1+\r))},0) circle ({1/(2*(1+\r))});
+    }
+    \begin{scope}
+        \clip (0.5,0) circle (0.5);
+        \foreach \x in {0.5, 1, 2} {
+            \draw[xline] (0,{-1/(2*\x)}) circle ({1/(2*\x)});
+            \draw[xline] (0,{1/(2*\x)}) circle ({1/(2*\x)});
+        }
+    \end{scope}
+    \node[pt] at (1,0) {};
+    \node[pt] at (0.5,0) {};
+    \node[ipt] at (0,0) {};
+    \node[title] at (0.45,1.0) {(c) $\dfrac{1}{\zeta + 1}$};
+\end{tikzpicture}
+
+\vspace{1em}
+
+$\xrightarrow{\;\cdot \; (-2)\;}$
+% (d) Rotazione di pi e scalatura di 2
+\begin{tikzpicture}[scale=1.05, baseline=(current bounding box.center)]
+    \fill[region] (-1,0) circle (1);
+    \draw[axis] (-2.4,0) -- (0.5,0);
+    \draw[axis] (0,-1.4) -- (0,1.4);
+    \foreach \r in {0, 0.5, 1, 2} {
+        \draw[rline] ({-1/(1+\r)},0) circle ({1/(1+\r)});
+    }
+    \begin{scope}
+        \clip (-1,0) circle (1);
+        \foreach \x in {0.5, 1, 2} {
+            \draw[xline] (0,{1/\x}) circle ({1/\x});
+            \draw[xline] (0,{-1/\x}) circle ({1/\x});
+        }
+    \end{scope}
+    \node[pt] at (-2,0) {};
+    \node[pt] at (-1,0) {};
+    \node[ipt] at (0,0) {};
+    \node[title] at (-1,1.7) {(d) $-\dfrac{2}{\zeta + 1}$};
+\end{tikzpicture}
+$\xrightarrow{\;+1\;}$
+% (e) Traslazione: piano Gamma
+\begin{tikzpicture}[scale=1.05, baseline=(current bounding box.center)]
+    \fill[region] (0,0) circle (1);
+    \draw[axis] (-1.4,0) -- (1.5,0);
+    \draw[axis] (0,-1.4) -- (0,1.4);
+    \foreach \r in {0, 0.5, 1, 2} {
+        \draw[rline] ({\r/(1+\r)},0) circle ({1/(1+\r)});
+    }
+    \begin{scope}
+        \clip (0,0) circle (1);
+        \foreach \x in {0.5, 1, 2} {
+            \draw[xline] (1,{1/\x}) circle ({1/\x});
+            \draw[xline] (1,{-1/\x}) circle ({1/\x});
+        }
+    \end{scope}
+    \node[pt] at (-1,0) {};
+    \node[pt] at (0,0) {};
+    \node[ipt] at (1,0) {};
+    \node[title] at (0,1.7) {(e) $\Gamma = 1 - \dfrac{2}{\zeta + 1} = \dfrac{\zeta - 1}{\zeta + 1}$};
+\end{tikzpicture}
+\end{document}

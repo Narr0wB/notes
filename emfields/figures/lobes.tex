@@ -1,0 +1,45 @@
+% Figura precompilata: dopo ogni modifica eseguire, in questa cartella,
+%   make
+\documentclass{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\providecommand{\abs}[1]{\left|#1\right|}
+
+\begin{document}
+\begin{tikzpicture}[
+    >=latex,
+    % schiera di 7 sorgenti isotrope lungo z, passo lambda/4, massimo in theta = 0
+    declare function={lobi(\t) = abs(1 + 2*cos(90*(cos(\t) - 1)) + 2*cos(180*(cos(\t) - 1)) + 2*cos(270*(cos(\t) - 1)))/7;}
+]
+    \begin{axis}[
+        name=cart, width=10.5cm, height=6cm, axis lines=left, clip=false,
+        xmin=-180, xmax=190, ymin=0, ymax=1.15,
+        xtick={-180, -90, 0, 90, 180}, xticklabels={$-\pi$, $-\frac{\pi}{2}$, $0$, $\frac{\pi}{2}$, $\pi$},
+        ytick={0, 0.707, 1}, yticklabels={$0$, $\frac{1}{\sqrt 2}$, $1$},
+        xlabel={$\theta$}, ylabel={$\abs{\mathbf F}$}
+    ]
+        \addplot[semithick, red!75!black, domain=-180:180, samples=301] {lobi(x)};
+        \draw[dashed, gray] (axis cs:-180, 0.707) -- (axis cs:-42, 0.707);
+        \draw[<->] (axis cs:-42, 0.707) -- node[below] {$\theta_{3\textnormal{dB}}$} (axis cs:42, 0.707);
+        \node[right, font=\small] at (axis cs:28, 0.95) {lobo principale};
+        \node[font=\small] at (axis cs:106, 0.42) (sec) {lobi secondari};
+        \draw[->, thin] (sec) -- (axis cs:79, 0.25);
+        \draw[->, thin] (sec) -- (axis cs:115, 0.18);
+        \node[font=\small, align=center] at (axis cs:165, 0.68) (back) {lobo\\posteriore};
+        \draw[->, thin] (back) -- (axis cs:178, 0.17);
+        \node[font=\small] at (axis cs:-98, 0.42) (nul) {nullo};
+        \draw[->, thin] (nul) -- (axis cs:-98, 0.03);
+    \end{axis}
+    \begin{axis}[
+        at={(cart.east)}, anchor=west, xshift=0.8cm, width=6.5cm, axis equal image, hide axis, clip=false,
+        xmin=-0.7, xmax=0.7, ymin=-0.3, ymax=1.2
+    ]
+        \draw[->, thin, gray] (axis cs:0, -0.3) -- (axis cs:0, 1.2) node[right, black] {$z$};
+        \addplot[semithick, red!75!black, domain=-180:180, samples=301] ({lobi(x)*sin(x)}, {lobi(x)*cos(x)});
+        \draw[->] (axis cs:0, 0) -- (axis cs:{lobi(30)*sin(30)}, {lobi(30)*cos(30)}) node[right] {$\abs{\mathbf F(\theta)}$};
+        \draw (axis cs:0, 0.3) to[bend left=15] node[above, xshift=1pt] {$\theta$} (axis cs:0.15, 0.26);
+    \end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,88 @@
+
+\section{Riflessione di onde piane}
+    Si considerino le soluzioni alle equazioni di Maxwell in una guida d'onda rettangolare, come derivate in \Cref{section:modes}
+    \[
+        \begin{aligned}
+            \hat{\mathbf E}_t &= \sum_{\substack{i, j \in \mathbb{N} \\ (i,j) \neq (0,0)}} V^{TE}_{ij}(z)\, \mathbf e^{TE}_{ij} + \sum_{i, j \in \mathbb{N}_{\geq 1}} V^{TM}_{ij}(z)\, \mathbf e^{TM}_{ij} \\
+            \hat{\mathbf H}_t &= \sum_{\substack{i, j \in \mathbb{N} \\ (i,j) \neq (0,0)}} I^{TE}_{ij}(z)\, \mathbf h^{TE}_{ij} + \sum_{i, j \in \mathbb{N}_{\geq 1}} I^{TM}_{ij}(z)\, \mathbf h^{TM}_{ij}
+        \end{aligned}
+    \]
+    dove le forme sono legate ai rispettivi potenziali da
+    \[
+        \begin{aligned}
+            \textnormal{TE:} \quad & \mathbf h = -\nabla_t \psi, & \mathbf e &= \mathbf u_z \times \nabla_t \psi, & \nabla_t^2 \psi + k_t^2 \psi &= 0 \\
+            \textnormal{TM:} \quad & \mathbf e = -\nabla_t \phi, & \mathbf h &= -\mathbf u_z \times \nabla_t \phi, & \nabla_t^2 \phi + k_t^2 \phi &= 0
+        \end{aligned}
+    \]
+    Si ricordi che $k_t$ nasce come costante di separazione tra la dipendenza da $z$ e quella da $(x, y)$: è l'autovalore dell'equazione di Helmholtz del potenziale, da cui dipendono $\mathbf e$ ed $\mathbf h$. Separando ulteriormente il potenziale in $X(x)\,Y(y)$ si ottengono $k_x$ e $k_y$, ovvero le pulsazioni spaziali di seni e coseni, con $k_t^2 = k_x^2 + k_y^2$.
+
+    Il numero d'onda $k = \omega\sqrt{\mu\varepsilon}$ proviene invece dalle equazioni di Maxwell: combinando i due rotori si ottiene l'equazione di Helmholtz \eqref{eq:helmholtz-E}, in cui $k$ dipende solo dalla frequenza e dal mezzo, non dalla guida. Sostituendovi un singolo modo $V(z)\,\mathbf e(x, y)$ e separando $\nabla^2 = \nabla_t^2 + \partial_z^2$, dato che $\nabla_t^2 \mathbf e = -k_t^2 \mathbf e$, si ha
+    \[
+        V''(z) + \underbrace{(k^2 - k_t^2)}_{=:\, k_z^2} V(z) = 0
+        \implies V(z) = V^+ e^{-jk_z z} + V^- e^{jk_z z}
+    \]
+    e analogamente per $I(z)$. Dunque $k_z$ è ciò che resta di $k$ per la propagazione lungo $z$, una volta fissata la variazione trasversale $k_t$: se $k_t < k$ il modo si propaga, se $k_t > k$ allora $k_z$ è immaginario e il modo si attenua.
+
+    Nello spazio libero non ci sono pareti a selezionare valori discreti di $k_x$ e $k_y$: intuitivamente, allontanandole all'infinito i valori ammessi si infittiscono e la somma sui modi diventa un integrale. Per ricavarlo in modo rigoroso conviene ripartire dal campo, trasformandolo secondo Fourier in $x$ e $y$.
+
+    Si consideri quindi una regione omogenea e priva di sorgenti, illimitata in $x$ e $y$, e si ponga $\mathbf r_t := x\,\mathbf u_x + y\,\mathbf u_y$.
+
+    \textbf{1. Trasformata in $x, y$.} Su ogni piano a $z$ costante il campo è una funzione di $\mathbf r_t$. Se è a quadrato integrabile, per il teorema di inversione
+    \[
+        \hat{\mathbf E}(\mathbf r_t, z) = \frac{1}{4\pi^2} \iint_{\mathbb R^2} \tilde{\mathbf E}(\mathbf k_t, z)\, e^{-j\mathbf k_t \cdot \mathbf r_t} \: d\mathbf k_t,
+        \qquad
+        \tilde{\mathbf E}(\mathbf k_t, z) = \iint_{\mathbb R^2} \hat{\mathbf E}(\mathbf r_t, z)\, e^{j\mathbf k_t \cdot \mathbf r_t} \: d\mathbf r_t
+    \]
+    dove $\mathbf k_t = k_x \mathbf u_x + k_y \mathbf u_y$ è per ora la sola variabile di Fourier.
+
+    \textbf{2. Equazione di Helmholtz.} Nella trasformata $\partial_x \to -jk_x$ e $\partial_y \to -jk_y$, mentre $\partial_z$ resta invariata. Dato che una funzione è nulla se e solo se lo è la sua trasformata, \eqref{eq:helmholtz-E} equivale a un'equazione ordinaria in $z$ per ogni $\mathbf k_t$, la stessa trovata per i modi:
+    \[
+        \partial_z^2 \tilde{\mathbf E} + k_z^2\, \tilde{\mathbf E} = \mathbf 0
+        \implies
+        \tilde{\mathbf E}(\mathbf k_t, z) = \mathbf E^+(\mathbf k_t)\, e^{-jk_z z} + \mathbf E^-(\mathbf k_t)\, e^{jk_z z},
+        \qquad k_z = \sqrt{k^2 - k_t^2}
+    \]
+    con $k_z = -j\sqrt{k_t^2 - k^2}$ se $k_t > k$.\footnote{Per $k_z = 0$ la soluzione ha un'altra forma, ma ciò accade solo sulla circonferenza $k_t = k$, che ha area nulla e non contribuisce all'integrale.}
+
+    \textbf{3. Onde piane.} Sostituendo nell'integrale del punto 1
+    \[
+        \hat{\mathbf E}(\mathbf r) = \frac{1}{4\pi^2} \iint_{\mathbb R^2} \left[\mathbf E^+ e^{-j\mathbf k^+ \cdot \mathbf r} + \mathbf E^- e^{-j\mathbf k^- \cdot \mathbf r}\right] d\mathbf k_t,
+        \qquad \mathbf k^\pm := \mathbf k_t \pm k_z \mathbf u_z
+    \]
+    Il campo è quindi una somma di onde piane, progressive e regressive lungo $z$, e vale $\mathbf k^\pm \cdot \mathbf k^\pm = k_t^2 + k_z^2 = k^2$.
+
+    \textbf{4. Divergenza nulla.} In assenza di sorgenti $\nabla \cdot \hat{\mathbf E} = 0$, da cui, per ogni $\mathbf k_t$,
+    \[
+        \mathbf k^\pm \cdot \mathbf E^\pm = 0 \implies E_z^\pm = \mp \frac{\mathbf k_t \cdot \mathbf E_t^\pm}{k_z}
+    \]
+    Basta quindi conoscere $\mathbf E_t^\pm$, ovvero due componenti per ogni onda.
+
+    \textbf{5. Scomposizione in TE e TM.} Si scelgano come basi per $\mathbf E_t^\pm$ le direzioni parallela e ortogonale a $\mathbf k_t$:\footnote{Per $\mathbf k_t = \mathbf 0$, ovvero per propagazione lungo $z$, la direzione di $\mathbf k_t$ non è definita e se ne può scegliere una qualsiasi: le due impedenze che seguono coincidono con $\eta$.}
+    \[
+        \mathbf e^{TM} := \frac{\mathbf k_t}{k_t}, \qquad
+        \mathbf e^{TE} := \mathbf u_z \times \frac{\mathbf k_t}{k_t}, \qquad
+        \mathbf E_t^\pm = V^{TE}_\pm\, \mathbf e^{TE} + V^{TM}_\pm\, \mathbf e^{TM}
+    \]
+    Sono le stesse direzioni che si ottengono dalle forme dei modi con potenziale $e^{-j\mathbf k_t \cdot \mathbf r_t}$, il cui gradiente è parallelo a $\mathbf k_t$. I nomi sono giustificati: per il punto 4 la parte lungo $\mathbf e^{TE}$ ha $E_z = 0$, mentre quella lungo $\mathbf e^{TM}$ ha $H_z = 0$, poiché $\omega\mu H_z^\pm = (\mathbf k_t \times \mathbf E_t^\pm) \cdot \mathbf u_z$.
+
+    \textbf{6. Campo magnetico.} Da \eqref{eq:freq-3} si ha $\mathbf H^\pm = \frac{1}{\omega\mu}\, \mathbf k^\pm \times \mathbf E^\pm$. Prendendone la parte trasversale, per ciascuna delle due polarizzazioni
+    \[
+        \mathbf H_t^\pm = \pm \frac{V_\pm}{Z_\infty}\, \mathbf h, \qquad
+        \mathbf h := \mathbf u_z \times \mathbf e, \qquad
+        Z_\infty^{TE} = \frac{\omega\mu}{k_z}, \qquad
+        Z_\infty^{TM} = \frac{k_z}{\omega\varepsilon}
+    \]
+
+    Ponendo infine, per ogni $\mathbf k_t$ e per ciascuna polarizzazione,
+    \[
+        V(\mathbf k_t, z) = V_+ e^{-jk_z z} + V_- e^{jk_z z}, \qquad
+        I(\mathbf k_t, z) = \frac{1}{Z_\infty} \left(V_+ e^{-jk_z z} - V_- e^{jk_z z}\right)
+    \]
+    si ottiene
+    \begin{equation} \label{eq:plane-wave-spectrum}
+        \begin{aligned}
+            \hat{\mathbf E}_t &= \frac{1}{4\pi^2} \iint_{\mathbb R^2} \left[V^{TE}(\mathbf k_t, z)\, \mathbf e^{TE} + V^{TM}(\mathbf k_t, z)\, \mathbf e^{TM}\right] e^{-j\mathbf k_t \cdot \mathbf r_t} \: d\mathbf k_t \\
+            \hat{\mathbf H}_t &= \frac{1}{4\pi^2} \iint_{\mathbb R^2} \left[I^{TE}(\mathbf k_t, z)\, \mathbf h^{TE} + I^{TM}(\mathbf k_t, z)\, \mathbf h^{TM}\right] e^{-j\mathbf k_t \cdot \mathbf r_t} \: d\mathbf k_t
+        \end{aligned}
+    \end{equation}
+    Un campo nello spazio libero è dunque una somma di onde piane, ciascuna con polarizzazione TE o TM e con la propria linea equivalente di tensione $V$ e corrente $I$. Una singola onda piana non è a quadrato integrabile, ma rientra nella formula intendendo la trasformata nel senso delle distribuzioni: il suo spettro è una delta centrata nel suo $\mathbf k_t$.

@@ -1,0 +1,20 @@
+% Figura precompilata: dopo ogni modifica eseguire `make` in questa cartella
+\input{preamble}
+
+\begin{document}
+\begin{circuitikz}
+    \draw (0,2.5) to[short, o-, i={$i(z,t)$}] (1,2.5)
+        to[R, l=$R\,\mathrm{d}z$] (3,2.5)
+        to[L, l=$L\,\mathrm{d}z$] (5,2.5)
+        to[short, -*] (6,2.5)
+        to[short, -*] (7.5,2.5)
+        to[short, -o, i={$i(z+\mathrm{d}z,t)$}] (9.5,2.5);
+    \draw (6,2.5) to[R, l_=$G\,\mathrm{d}z$, -*] (6,0);
+    \draw (7.5,2.5) to[C, l=$C\,\mathrm{d}z$, -*] (7.5,0);
+    \draw (0,0) to[short, o-o] (9.5,0);
+    \draw (0,0) to[open, v^={$v(z,t)$}] (0,2.5);
+    \draw (9.5,0) to[open, v_={$v(z+\mathrm{d}z,t)$}] (9.5,2.5);
+    \draw[decorate, decoration={brace, mirror, amplitude=6pt}]
+        (0,-0.4) -- (9.5,-0.4) node[midway, below=8pt] {$\mathrm{d}z$};
+\end{circuitikz}
+\end{document}

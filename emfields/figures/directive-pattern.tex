@@ -1,0 +1,35 @@
+% Figura precompilata: dopo ogni modifica eseguire, in questa cartella,
+%   make
+\documentclass{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\providecommand{\abs}[1]{\left|#1\right|}
+
+\begin{document}
+\begin{tikzpicture}[
+    >=latex,
+    % stessa antenna di lobes.tex: 7 sorgenti isotrope lungo z, passo lambda/4, massimo in theta = 0
+    declare function={lobi(\t) = abs(1 + 2*cos(90*(cos(\t) - 1)) + 2*cos(180*(cos(\t) - 1)) + 2*cos(270*(cos(\t) - 1)))/7;}
+]
+    \begin{axis}[
+        view={0}{15}, axis equal image, hide axis, width=11cm, clip=false,
+        xmin=-0.7, xmax=0.7, ymin=-0.7, ymax=0.7, zmin=-0.25, zmax=1.2,
+        colormap={modulo}{color=(green!30) color=(yellow!45) color=(red!75!black)},
+        point meta min=0, point meta max=1,
+        colorbar, colorbar style={title={$\abs{\mathbf F}$}, ytick={0, 0.5, 1}, height=3cm, width=0.25cm, at={(1.05, 0.5)}, anchor=west}
+    ]
+        % spicchio frontale rimosso per mostrare l'interno
+        \addplot3[
+            surf, shader=faceted, faceted color=mapped color!88!black, line width=0.1pt, z buffer=sort,
+            domain=0:180, y domain=-50:230, samples=61, samples y=29,
+            point meta={sqrt(x^2 + y^2 + z^2)}
+        ] ({lobi(x)*sin(x)*cos(y)}, {lobi(x)*sin(x)*sin(y)}, {lobi(x)*cos(x)});
+        \foreach \p in {-50, 230}
+            \addplot3[semithick, domain=0:180, samples=181, samples y=0]
+                ({lobi(x)*sin(x)*cos(\p)}, {lobi(x)*sin(x)*sin(\p)}, {lobi(x)*cos(x)});
+        \draw[->] (axis cs:0, 0, 0) -- (axis cs:0, 0, 1.2) node[right] {$z$};
+    \end{axis}
+\end{tikzpicture}
+\end{document}

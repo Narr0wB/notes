@@ -1,0 +1,24 @@
+% Figura precompilata: dopo ogni modifica eseguire `make` in questa cartella
+\input{preamble}
+
+\begin{document}
+\begin{circuitikz}
+    \draw (0, 2) to[short, o-o] (4.5, 2);
+    \draw (0, 0) to[short, o-o] (4.5, 0);
+    \draw (4.55, 2) to[short, -o] (9, 2);
+    \draw (4.55, 0) to[short, -o] (9, 0);
+
+    \draw (4.5, 0.05) to[R, l=$Z_p$] (4.5, 1.95);
+
+    \node at (2, 1) {$Z_{\infty}$};
+    \node at (7, 1) {$Z_{\infty}$};
+
+    \node[above] at (4.1, 2.1) {$B^-$};
+    \node[above] at (4.9, 2.1) {$B^+$};
+
+    \draw[-latex] (-0.5, -0.6) -- (10, -0.6) node[right] {$z$};
+    \draw (4.5, -0.5) -- (4.5, -0.7) node[below] {$B = l_1$};
+    \draw (0, -0.5) -- (0, -0.7) node[below] {$A = 0$};
+    \draw (9, -0.5) -- (9, -0.7) node[below] {$C = l_1 + l_2$};
+\end{circuitikz}
+\end{document}

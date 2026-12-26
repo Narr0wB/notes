@@ -1,0 +1,73 @@
+% Figura precompilata: dopo ogni modifica eseguire `make` in questa cartella
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+    >=latex,
+    wg/.style={draw=black, very thick},
+    iris/.style={draw=black, semithick, fill=gray!25},
+    efield/.style={->, semithick, red!70!black}
+]
+    % Parametri geometrici
+    \pgfmathsetmacro{\rectW}{3.6}    % larghezza guida rettangolare
+    \pgfmathsetmacro{\rectH}{2.0}    % altezza guida rettangolare
+    \pgfmathsetmacro{\finW}{0.95}    % larghezza alette induttive rettangolari
+    \pgfmathsetmacro{\finH}{0.55}    % altezza alette capacitive rettangolari
+    \pgfmathsetmacro{\circR}{1.15}   % raggio esterno guida circolare
+    \pgfmathsetmacro{\holeR}{0.68}   % raggio apertura circolare induttiva
+    \pgfmathsetmacro{\circFin}{0.45} % semialtezza apertura capacitiva circolare
+    \pgfmathsetmacro{\colGap}{6.4}   % distanza orizzontale tra le colonne
+    \pgfmathsetmacro{\rowGap}{-4.0}  % distanza verticale tra le righe
+
+    % 1. Rettangolare induttiva (TE10)
+    \begin{scope}[shift={(0, 0)}]
+        \node[above, font=\small\bfseries] at (\rectW/2, \rectH + 0.15) {Rettangolare -- Induttiva};
+        \draw[iris] (0, 0) rectangle (\finW, \rectH);
+        \draw[iris] (\rectW - \finW, 0) rectangle (\rectW, \rectH);
+        \draw[wg] (0, 0) rectangle (\rectW, \rectH);
+        \foreach \dx in {-0.45, 0, 0.45} {
+            \draw[efield] (\rectW/2 + \dx, 0.2) -- (\rectW/2 + \dx, \rectH - 0.2);
+        }
+        \node[below, font=\footnotesize, align=center] at (\rectW/2, -0.15) {Modo $\mathrm{TE}_{10}$ ($B < 0$)\\bordi $\parallel \mathbf E$};
+    \end{scope}
+
+    % 2. Rettangolare capacitiva (TE10)
+    \begin{scope}[shift={(\colGap, 0)}]
+        \node[above, font=\small\bfseries] at (\rectW/2, \rectH + 0.15) {Rettangolare -- Capacitiva};
+        \draw[iris] (0, 0) rectangle (\rectW, \finH);
+        \draw[iris] (0, \rectH - \finH) rectangle (\rectW, \rectH);
+        \draw[wg] (0, 0) rectangle (\rectW, \rectH);
+        \foreach \dx in {-0.9, 0, 0.9} {
+            \draw[efield] (\rectW/2 + \dx, \finH + 0.12) -- (\rectW/2 + \dx, \rectH - \finH - 0.12);
+        }
+        \node[below, font=\footnotesize, align=center] at (\rectW/2, -0.15) {Modo $\mathrm{TE}_{10}$ ($B > 0$)\\bordi $\perp \mathbf E$};
+    \end{scope}
+
+    % 3. Circolare induttiva (TE11)
+    \begin{scope}[shift={(\rectW/2, \rowGap + \circR)}]
+        \node[above, font=\small\bfseries] at (0, \circR + 0.15) {Circolare -- Induttiva};
+        \fill[gray!25, even odd rule] (0, 0) circle (\circR) (0, 0) circle (\holeR);
+        \draw[wg] (0, 0) circle (\circR);
+        \draw[semithick] (0, 0) circle (\holeR);
+        \draw[efield] (-0.34, -0.50) to[bend left=14] (-0.34, 0.50);
+        \draw[efield] (0, -0.56) -- (0, 0.56);
+        \draw[efield] (0.34, -0.50) to[bend right=14] (0.34, 0.50);
+        \node[below, font=\footnotesize, align=center] at (0, -\circR - 0.15) {Modo $\mathrm{TE}_{11}$ ($B < 0$)\\apertura concentrica (o alette $\parallel \mathbf E$)};
+    \end{scope}
+
+    % 4. Circolare capacitiva (TE11)
+    \begin{scope}[shift={(\colGap + \rectW/2, \rowGap + \circR)}]
+        \node[above, font=\small\bfseries] at (0, \circR + 0.15) {Circolare -- Capacitiva};
+        \begin{scope}
+            \clip (0, 0) circle (\circR);
+            \draw[iris] (-\circR - 0.1, \circFin) rectangle (\circR + 0.1, \circR + 0.1);
+            \draw[iris] (-\circR - 0.1, -\circR - 0.1) rectangle (\circR + 0.1, -\circFin);
+        \end{scope}
+        \draw[wg] (0, 0) circle (\circR);
+        \draw[efield] (-0.52, -\circFin + 0.10) to[bend left=10] (-0.52, \circFin - 0.10);
+        \draw[efield] (0, -\circFin + 0.10) -- (0, \circFin - 0.10);
+        \draw[efield] (0.52, -\circFin + 0.10) to[bend right=10] (0.52, \circFin - 0.10);
+        \node[below, font=\footnotesize, align=center] at (0, -\circR - 0.15) {Modo $\mathrm{TE}_{11}$ ($B > 0$)\\alette $\perp \mathbf E$ (dipendente dalla polarizzazione)};
+    \end{scope}
+\end{tikzpicture}
+\end{document}

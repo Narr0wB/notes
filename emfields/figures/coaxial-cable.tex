@@ -1,0 +1,94 @@
+% Figura precompilata: dopo ogni modifica eseguire `make` in questa cartella
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+    >=latex,
+    wg/.style={draw=black, very thick},
+    metal/.style={draw=black, semithick, fill=gray!35},
+    diel/.style={draw=black, thin, fill=gray!8},
+    axis/.style={->, semithick},
+    pt/.style={circle, fill=black, inner sep=1.2pt}
+]
+    % Parametri geometrici (sezione trasversale)
+    \pgfmathsetmacro{\radA}{1.65}     % raggio esterno dielettrico (a)
+    \pgfmathsetmacro{\wallT}{0.16}    % spessore guaina conduttrice esterna
+    \pgfmathsetmacro{\radB}{0.56}     % raggio conduttore interno (b)
+    \pgfmathsetmacro{\polarExt}{0.55} % estensione asse polare
+    \pgfmathsetmacro{\pRho}{1.05}     % coordinata radiale rho di P
+    \pgfmathsetmacro{\pPhi}{52}       % coordinata angolare varphi di P (gradi)
+    \pgfmathsetmacro{\arcR}{0.80}     % raggio arco angolo varphi
+    \pgfmathsetmacro{\angA}{-145}     % angolo freccia raggio a
+    \pgfmathsetmacro{\angB}{-60}      % angolo freccia raggio b
+    \pgfmathsetmacro{\zSymR}{0.12}    % raggio simbolo asse z entrante
+    \pgfmathsetmacro{\zCross}{\zSymR*0.7071}
+
+    % Parametri geometrici (vista longitudinale)
+    \pgfmathsetmacro{\shiftX}{4.3}    % spostamento orizzontale pannello destro
+    \pgfmathsetmacro{\lOut}{2.1}      % lunghezza conduttore esterno
+    \pgfmathsetmacro{\lDiel}{3.1}     % lunghezza dielettrico
+    \pgfmathsetmacro{\lIn}{4.0}       % lunghezza conduttore interno
+    \pgfmathsetmacro{\rOut}{1.05}     % raggio esterno vista 3D
+    \pgfmathsetmacro{\rDiel}{0.90}    % raggio dielettrico vista 3D
+    \pgfmathsetmacro{\rIn}{0.30}      % raggio conduttore interno vista 3D
+
+    % --- Pannello sinistro: sezione trasversale ---
+    \begin{scope}[shift={(0, 0)}]
+        % Conduttore esterno (anello metallico)
+        \fill[gray!35, even odd rule]
+            (0, 0) circle (\radA + \wallT) (0, 0) circle (\radA);
+        \draw[semithick] (0, 0) circle (\radA + \wallT);
+        % Dielettrico (corona circolare b < rho < a)
+        \fill[gray!6, even odd rule]
+            (0, 0) circle (\radA) (0, 0) circle (\radB);
+        % Conduttore interno
+        \fill[gray!35] (0, 0) circle (\radB);
+        \draw[wg] (0, 0) circle (\radA);
+        \draw[wg] (0, 0) circle (\radB);
+
+        % Asse polare e punto P(rho, varphi)
+        \draw[axis] (0, 0) -- (\radA + \wallT + \polarExt, 0) node[right, font=\small] {$\varphi = 0$};
+        \draw[axis] (0, 0) -- (\pPhi:\pRho)
+            node[pos=0.72, left=1pt, font=\small] {$\rho$};
+        \draw[->, thin] (\arcR, 0) arc (0:\pPhi:\arcR);
+        \node[font=\small] at ({\pPhi/2}:{\arcR + 0.22}) {$\varphi$};
+        \node[pt] at (\pPhi:\pRho) {};
+        \node[above=2pt, font=\footnotesize] at (\pPhi:\pRho) {$P(\rho, \varphi)$};
+
+        % Raggi a e b
+        \draw[->, semithick] (0, 0) -- (\angA:\radA)
+            node[pos=0.68, above left, font=\small] {$a$};
+        \draw[->, semithick] (0, 0) -- (\angB:\radB);
+        \node[font=\small] at (\angB - 18:\radB*0.58) {$b$};
+
+        % Asse z entrante nel foglio
+        \draw[semithick, fill=white] (0, 0) circle (\zSymR);
+        \draw[semithick] (-\zCross, -\zCross) -- (\zCross, \zCross);
+        \draw[semithick] (-\zCross, \zCross) -- (\zCross, -\zCross);
+        \node[above left, font=\footnotesize] at (-\zCross, \zCross) {$z$};
+    \end{scope}
+
+    % --- Pannello destro: struttura fisica (spaccato) ---
+    \begin{scope}[shift={(\shiftX, 0)}]
+        % 1. Guaina conduttrice esterna
+        \draw[semithick, fill=gray!35] (0, -\rOut) rectangle (\lOut, \rOut);
+
+        % 2. Strato dielettrico
+        \draw[semithick, fill=gray!8] (\lOut, -\rDiel) rectangle (\lDiel, \rDiel);
+
+        % 3. Conduttore interno
+        \draw[semithick, fill=gray!35] (\lDiel, -\rIn) rectangle (\lIn, \rIn);
+
+        % Asse di propagazione z
+        \draw[axis, dashed] (\lIn + 0.12, 0) -- (\lIn + 0.95, 0) node[right, font=\small] {$z$};
+
+        % Etichette componenti
+        \draw[thin] (\lOut/2, \rOut) -- (\lOut/2, \rOut + 0.45)
+            node[above, font=\footnotesize, align=center] {Conduttore\\esterno};
+        \draw[thin] ({(\lOut + \lDiel)/2}, -\rDiel) -- ({(\lOut + \lDiel)/2}, -\rOut - 0.45)
+            node[below, font=\footnotesize] {Dielettrico ($\varepsilon, \mu$)};
+        \draw[thin] ({(\lDiel + \lIn)/2}, \rIn) -- ({(\lDiel + \lIn)/2}, \rOut + 0.45)
+            node[above, font=\footnotesize, align=center] {Conduttore\\interno};
+    \end{scope}
+\end{tikzpicture}
+\end{document}
