@@ -14,7 +14,7 @@
     declare function={lobi(\t) = abs(1 + 2*cos(90*(cos(\t) - 1)) + 2*cos(180*(cos(\t) - 1)) + 2*cos(270*(cos(\t) - 1)))/7;}
 ]
     \begin{axis}[
-        view={0}{15}, axis equal image, hide axis, width=11cm, clip=false,
+        view={120}{22}, axis equal image, hide axis, width=11cm, clip=false,
         xmin=-0.7, xmax=0.7, ymin=-0.7, ymax=0.7, zmin=-0.25, zmax=1.2,
         colormap={modulo}{color=(green!30) color=(yellow!45) color=(red!75!black)},
         point meta min=0, point meta max=1,
@@ -23,13 +23,22 @@
         % spicchio frontale rimosso per mostrare l'interno
         \addplot3[
             surf, shader=faceted, faceted color=mapped color!88!black, line width=0.1pt, z buffer=sort,
-            domain=0:180, y domain=-50:230, samples=61, samples y=29,
+            domain=0:180, y domain=70:350, samples=61, samples y=29,
             point meta={sqrt(x^2 + y^2 + z^2)}
         ] ({lobi(x)*sin(x)*cos(y)}, {lobi(x)*sin(x)*sin(y)}, {lobi(x)*cos(x)});
-        \foreach \p in {-50, 230}
+        \foreach \p in {70, 350}
             \addplot3[semithick, domain=0:180, samples=181, samples y=0]
                 ({lobi(x)*sin(x)*cos(\p)}, {lobi(x)*sin(x)*sin(\p)}, {lobi(x)*cos(x)});
         \draw[->] (axis cs:0, 0, 0) -- (axis cs:0, 0, 1.2) node[right] {$z$};
+        \draw[->] (axis cs:0, 0, 0) -- (axis cs:1, 0, 0) node[left] {$x$};
+        \draw[->] (axis cs:0, 0, 0) -- (axis cs:0, 0.8, 0) node[right] {$y$};
+        % direzione di osservazione (theta, phi) = (50, 55), dentro lo spicchio rimosso
+        \draw[->, thick, blue!70!black] (axis cs:0, 0, 0) -- (axis cs:{sin(50)*cos(55)}, {sin(50)*sin(55)}, {cos(50)}) node[right] {$(\theta, \varphi)$};
+        \draw[dashed, blue!70!black] (axis cs:{sin(50)*cos(55)}, {sin(50)*sin(55)}, {cos(50)}) -- (axis cs:{sin(50)*cos(55)}, {sin(50)*sin(55)}, 0) -- (axis cs:0, 0, 0);
+        \addplot3[->, blue!70!black, domain=0:50, samples=31, samples y=0] ({0.5*sin(x)*cos(55)}, {0.5*sin(x)*sin(55)}, {0.5*cos(x)});
+        \addplot3[->, blue!70!black, domain=0:55, samples=31, samples y=0] ({0.45*cos(x)}, {0.45*sin(x)}, 0);
+        \node[blue!70!black] at (axis cs:{0.6*sin(27)*cos(55)}, {0.6*sin(27)*sin(55)}, {0.6*cos(27)}) {$\theta$};
+        \node[blue!70!black] at (axis cs:{0.64*cos(27)}, {0.64*sin(27)}, 0) {$\varphi$};
     \end{axis}
 \end{tikzpicture}
 \end{document}

@@ -136,9 +136,11 @@
     dove $\hat\rho_e$, $\hat\rho_m$, $\hat{\mathbf J}_e$ e $\hat{\mathbf J}_m$ sono le trasformate delle sorgenti. Le derivate temporali sono diventate moltiplicazioni per $j\omega$: per ogni $\omega$ fissata resta quindi un sistema di equazioni differenziali nelle sole variabili spaziali.
 
 
-\section{Onde piane}
-    Per onda piana si presume un'onda elettromagnetica in cui i fronti a fase costante siano dei piani.
-    Le onde piane si ottengono come soluzione delle equazioni di maxwell in assenza di sorgenti, infatti si consideri le due equazioni al rotore nel dominio della frequenza
+\section{Soluzione in spazio omogeneo}
+    % Per onda piana si presume un'onda elettromagnetica in cui i fronti a fase costante siano dei piani.
+    % Le onde piane si ottengono come soluzione delle equazioni di maxwell in assenza di sorgenti, infatti si consideri le due equazioni al rotore nel dominio della frequenza
+
+    Si considerino le equazioni al rotore di Maxwell nel dominio della frequenza.
     \[
         \begin{aligned}
             \nabla \times \hat{\mathbf E} &= -j\omega\mu\,\hat{\mathbf H}  \\
@@ -158,6 +160,9 @@
         \nabla^2 \hat{\mathbf E} + k^2 \hat{\mathbf E} &= \mathbf 0 \label{eq:helmholtz-E} \\
         \nabla^2 \hat{\mathbf H} + k^2 \hat{\mathbf H} &= \mathbf 0 \label{eq:helmholtz-H}
     \end{align}
+
+    Per semplificare il problema, si studi allora la soluzione per $\hat{\mathbf E}$.
+    Una volta trovata, trovare $\hat{\mathbf H}$ diventa trivale tramite \Cref{eq:freq-3}.
 
     In coordinate cartesiane ogni componente $u$ di $\hat{\mathbf E}$ (e di $\hat{\mathbf H}$) soddisfa l'equazione scalare $\nabla^2 u + k^2 u = 0$, che si risolve per separazione di variabili. Ponendo $u(\mathbf r) = X(x)\,Y(y)\,Z(z)$ e dividendo per $u$ si ha
     \[
@@ -323,3 +328,8 @@
         \]
         con $R_s$ detta \emph{resistenza superficiale}: è la resistenza di uno strato di materiale di spessore $\delta_s$, per unità di lunghezza e di larghezza.
     \end{itemize}
+
+
+\section{Irradiazione in spazio libero}
+    Si considerino ora i campi in presenza di sorgenti elettriche $\mathbf J_e, \rho_e$ e magnetiche $\mathbf J_m, \rho_m$.
+    La principale domanda diventa: come è possibile determinare i campi note le sorgenti?
