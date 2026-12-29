@@ -68,7 +68,6 @@
             && \textnormal{Densità di flusso magnetico o induzione magnetica } [\mathrm{Wb/m^2}] \label{eq:def-B}
     \end{align}
     Le cariche e le correnti indotte nel mezzo sono contenute in $\mathbf P$ e $\mathbf M$: per questo $\rho$ e $\mathbf J$ sono soltanto quelle libere e le equazioni di Maxwell mantengono la stessa forma in ogni mezzo.
-
     Ciò che cambia da un mezzo all'altro è il legame tra $\mathbf D, \mathbf B$ ed $\mathbf E, \mathbf H$, espresso dalle \emph{relazioni costitutive}. In un mezzo lineare, isotropo e non dispersivo esse sono
     \begin{equation} \label{eq:constitutive}
         \mathbf D = \varepsilon \mathbf E, \qquad \mathbf B = \mu \mathbf H
@@ -140,7 +139,7 @@
     % Per onda piana si presume un'onda elettromagnetica in cui i fronti a fase costante siano dei piani.
     % Le onde piane si ottengono come soluzione delle equazioni di maxwell in assenza di sorgenti, infatti si consideri le due equazioni al rotore nel dominio della frequenza
 
-    Si considerino le equazioni al rotore di Maxwell nel dominio della frequenza.
+    Si considerino le equazioni al rotore di Maxwell nel dominio della frequenza, supponendo di trovarsi in uno spazio omogeneo, isotropo e lineare ed in assenza di sorgenti
     \[
         \begin{aligned}
             \nabla \times \hat{\mathbf E} &= -j\omega\mu\,\hat{\mathbf H}  \\
@@ -148,7 +147,7 @@
         \end{aligned}
     \]
 
-    Applicando l'operatore $\nabla \times$ ad entrambi i membri di entrambe le equazioni, si ottiene (tenendo a mente l'identità vettoriale $\nabla \times \nabla \times \mathbf A = \nabla(\nabla \cdot \mathbf A) - \nabla^2 \mathbf A$)
+    Applicando l'operatore $\nabla \times$ ad entrambi i membri di entrambe le equazioni, si ottiene, tenendo a mente l'identità vettoriale $\nabla \times \nabla \times \mathbf A = \nabla(\nabla \cdot \mathbf A) - \nabla^2 \mathbf A$
     \[
         \begin{aligned}
             \nabla(\nabla \cdot \hat{\mathbf E}) - \nabla^2 \hat{\mathbf E} &= -j\omega\mu\,\nabla \times \hat{\mathbf H} = \omega^2\mu\varepsilon\,\hat{\mathbf E} \\
@@ -160,64 +159,93 @@
         \nabla^2 \hat{\mathbf E} + k^2 \hat{\mathbf E} &= \mathbf 0 \label{eq:helmholtz-E} \\
         \nabla^2 \hat{\mathbf H} + k^2 \hat{\mathbf H} &= \mathbf 0 \label{eq:helmholtz-H}
     \end{align}
-
     Per semplificare il problema, si studi allora la soluzione per $\hat{\mathbf E}$.
-    Una volta trovata, trovare $\hat{\mathbf H}$ diventa trivale tramite \Cref{eq:freq-3}.
+    Una volta trovata, determinare $\hat{\mathbf H}$ diventa trivale tramite \Cref{eq:freq-3}.
 
-    In coordinate cartesiane ogni componente $u$ di $\hat{\mathbf E}$ (e di $\hat{\mathbf H}$) soddisfa l'equazione scalare $\nabla^2 u + k^2 u = 0$, che si risolve per separazione di variabili. Ponendo $u(\mathbf r) = X(x)\,Y(y)\,Z(z)$ e dividendo per $u$ si ha
+    In coordinate cartesiane i versori $\mathbf u_x, \mathbf u_y, \mathbf u_z$ sono costanti, quindi il laplaciano vettoriale agisce componente per componente:
     \[
-        \frac{X''}{X} + \frac{Y''}{Y} + \frac{Z''}{Z} = -k^2
+        \left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2} + k^2\right) \hat{\mathbf E}(x,y,z) = \mathbf 0
     \]
-    Ogni addendo dipende da una sola variabile e la loro somma è costante, dunque ciascuno di essi è costante. Chiamando queste costanti $-k_x^2$, $-k_y^2$ e $-k_z^2$, si ottiene
-    \[
-        X'' + k_x^2 X = 0, \qquad Y'' + k_y^2 Y = 0, \qquad Z'' + k_z^2 Z = 0, \qquad k_x^2 + k_y^2 + k_z^2 = k^2
-    \]
-    Le soluzioni della prima sono combinazioni di $e^{-jk_x x}$ ed $e^{jk_x x}$, e analogamente per le altre. Dato che i due esponenziali differiscono solo per il segno di $k_x$, è sufficiente considerare il primo con $k_x$ di segno qualsiasi. Definendo il \emph{vettore d'onda} $\mathbf k := k_x \mathbf u_x + k_y \mathbf u_y + k_z \mathbf u_z$, il prodotto delle tre soluzioni è
-    \[
-        u(\mathbf r) = u_0\, e^{-jk_x x} e^{-jk_y y} e^{-jk_z z} = u_0\, e^{-j \mathbf k \cdot \mathbf r}, \qquad \mathbf k \cdot \mathbf k = k^2 = \omega^2\mu\varepsilon
-    \]
-    Scegliendo lo stesso $\mathbf k$ per tutte le componenti, si ottiene la soluzione vettoriale
-    \begin{equation} \label{eq:plane-wave-E}
-        \hat{\mathbf E}(\mathbf r, \omega) = \mathbf E_0(\omega)\, e^{-j \mathbf k(\omega) \cdot \mathbf r}
+    Per risolvere questa equazione in uno spazio illimitato lungo $x$ e $y$, si assuma che, per ogni $z$ fissata, la sezione trasversa $(x,y) \mapsto \hat{\mathbf E}(x,y,z)$ sia una distribuzione temperata in $\mathcal S'(\mathbb R^2)$ (in particolare, il campo non cresce esponenzialmente per $x, y \to \pm\infty$). Si definisce allora la trasformata di Fourier bidimensionale rispetto alle sole variabili trasverse $(x,y)$, lasciando $z$ come parametro:
+    \begin{equation} \label{eq:fourier-xy}
+        \tilde{\mathbf E}(k_x, k_y, z) := \mathcal F_{x,y}\{\hat{\mathbf E}\}(k_x, k_y, z) = \iint_{\mathbb R^2} \hat{\mathbf E}(x,y,z)\, e^{j(k_x x + k_y y)}\, dx\,dy
     \end{equation}
-    con $\mathbf E_0(\omega)$ vettore complesso costante in $\mathbf r$, ma non in $\omega$: le equazioni di Helmholtz contengono solo derivate spaziali e si risolvono separatamente per ogni $\omega$, quindi l'ampiezza può variare con la frequenza. Nel seguito la dipendenza di $\mathbf E_0$ e $\mathbf k$ da $\omega$ è sottintesa dove non necessaria. In un mezzo senza perdite e con $\mathbf k$ reale, i fronti a fase costante sono gli insiemi $\mathbf k \cdot \mathbf r = \textnormal{cost.}$, ovvero piani ortogonali a $\mathbf k$: la soluzione è quindi un'onda piana che si propaga nella direzione $\mathbf u_k := \mathbf k / k$.
+    con antitrasformata
+    \begin{equation} \label{eq:ifourier-xy}
+        \hat{\mathbf E}(x,y,z) = \frac{1}{(2\pi)^2} \iint_{\mathbb R^2} \tilde{\mathbf E}(k_x, k_y, z)\, e^{-j(k_x x + k_y y)}\, dk_x\,dk_y
+    \end{equation}
+    La scelta del segno $+j$ nella \eqref{eq:fourier-xy} e $-j$ nella \eqref{eq:ifourier-xy} è puramente convenzionale: serve a far coincidere direttamente le variabili spettrali $(k_x, k_y)$ con le componenti trasverse del vettore d'onda nella convenzione temporale $e^{j\omega t}$ adottata nella \Cref{section:maxwell-fourier} (con la convenzione opposta si otterrebbe la stessa famiglia di soluzioni a meno di $(k_x, k_y) \mapsto (-k_x, -k_y)$).
 
-    Le equazioni di Helmholtz sono però condizioni necessarie, ma non sufficienti: bisogna imporre anche le equazioni di Maxwell. Su campi della forma \eqref{eq:plane-wave-E} l'operatore $\nabla$ agisce come una moltiplicazione per $-j\mathbf k$, quindi dalla divergenza nulla e dalla \eqref{eq:freq-3} si ha
+    In $\mathcal S'(\mathbb R^2)$ la trasformata è invertibile, le derivate trasverse diventano moltiplicazioni algebriche
     \[
-        \begin{aligned}
-            \nabla \cdot \hat{\mathbf E} = -j \mathbf k \cdot \hat{\mathbf E} = 0 &\implies \mathbf k \cdot \mathbf E_0 = 0 \\
-            \nabla \times \hat{\mathbf E} = -j \mathbf k \times \hat{\mathbf E} = -j\omega\mu\,\hat{\mathbf H} &\implies \hat{\mathbf H} = \frac{\mathbf k \times \hat{\mathbf E}}{\omega\mu}
-        \end{aligned}
+        \mathcal F_{x,y}\!\left\{\frac{\partial \hat{\mathbf E}}{\partial x}\right\} = -jk_x\,\tilde{\mathbf E},
+        \qquad
+        \mathcal F_{x,y}\!\left\{\frac{\partial \hat{\mathbf E}}{\partial y}\right\} = -jk_y\,\tilde{\mathbf E}
     \]
-    Dato che $\frac{k}{\omega\mu} = \sqrt{\frac{\varepsilon}{\mu}}$, definendo l'\emph{impedenza d'onda} del mezzo $\eta := \sqrt{\frac{\mu}{\varepsilon}}$ si ottiene
-    \begin{equation} \label{eq:plane-wave-H}
+    (e analogamente $\partial_x^2 \leftrightarrow -k_x^2$, $\partial_y^2 \leftrightarrow -k_y^2$), mentre $\partial_z$ commuta con $\mathcal F_{x,y}$. Il passaggio semplifica l'equazione proprio grazie all'\emph{omogeneità} (invarianza per traslazioni) del mezzo nel piano $(x,y)$: poiché $k^2$ non dipende da $x$ né da $y$, il prodotto $k^2 \hat{\mathbf E}$ trasforma in $k^2 \tilde{\mathbf E}$ anziché in una convoluzione tra frequenze spaziali diverse. (Lo stesso approccio resta quindi valido anche in mezzi stratificati in cui $k = k(z)$.)
+
+    Applicando $\mathcal F_{x,y}$ alla \eqref{eq:helmholtz-E}, la PDE si disaccoppia in una famiglia di equazioni differenziali ordinarie nella sola variabile $z$, parametrizzate da $(k_x, k_y)$:
+    \[
+        \frac{\partial^2 \tilde{\mathbf E}}{\partial z^2}(k_x, k_y, z) + k_z^2\,\tilde{\mathbf E}(k_x, k_y, z) = \mathbf 0,
+        \qquad
+        k_z := \sqrt{k^2 - k_x^2 - k_y^2}
+    \]
+    Poiché il mezzo è omogeneo anche lungo $z$, il coefficiente $k_z$ è indipendente da $z$ e la soluzione generale (per $k_z \neq 0$) è combinazione lineare di due esponenziali complessi:
+    \begin{equation} \label{eq:helmholtz-z-sol}
+        \tilde{\mathbf E}(k_x, k_y, z) = \tilde{\mathbf E}^+(k_x, k_y)\, e^{-j k_z z} + \tilde{\mathbf E}^-(k_x, k_y)\, e^{j k_z z}
+    \end{equation}
+    dove $\tilde{\mathbf E}^+(k_x, k_y)$ e $\tilde{\mathbf E}^-(k_x, k_y)$ sono ampiezze vettoriali indipendenti da $z$ (ma in generale funzioni di $\omega$, la cui dipendenza è sottintesa dove non necessaria).
+
+    In un mezzo senza perdite ($k > 0$), il ramo della radice quadrata si sceglie in modo che $\Re(k_z) \ge 0$ e $\Im(k_z) \le 0$, affinché il termine $e^{-j k_z z}$ resti limitato per $z \to +\infty$. Si distinguono così due regimi spettrali:
+    \begin{itemize}
+        \item \textbf{Onde propaganti} ($k_x^2 + k_y^2 < k^2$): $k_z = \sqrt{k^2 - k_x^2 - k_y^2} \in \mathbb R^+$; il termine $e^{-j k_z z}$ descrive un'onda che si propaga nel verso $+z$ e $e^{j k_z z}$ nel verso $-z$.
+        \item \textbf{Onde evanescenti} ($k_x^2 + k_y^2 > k^2$): $k_z = -j\sqrt{k_x^2 + k_y^2 - k^2} =: -j\alpha_z$ con $\alpha_z > 0$; il termine $e^{-j k_z z} = e^{-\alpha_z z}$ si attenua esponenzialmente per $z > 0$, mentre $e^{j k_z z} = e^{\alpha_z z}$ si attenua per $z < 0$.
+    \end{itemize}
+    In particolare, in un semispazio $z > 0$ privo di sorgenti la condizione di limitatezza (e di radiazione) per $z \to +\infty$ impone $\tilde{\mathbf E}^- = \mathbf 0$.
+
+    Le equazioni di Helmholtz sono però condizioni necessarie, ma non sufficienti: bisogna imporre anche la divergenza nulla $\nabla \cdot \hat{\mathbf E} = 0$. Trasformando $\partial_x \hat E_x + \partial_y \hat E_y + \partial_z \hat E_z = 0$ tramite $\mathcal F_{x,y}$ si ottiene
+    \[
+        -j k_x \tilde E_x - j k_y \tilde E_y + \frac{\partial \tilde E_z}{\partial z} = 0
+    \]
+    Sostituendo la \eqref{eq:helmholtz-z-sol} e sfruttando l'indipendenza lineare di $e^{-j k_z z}$ ed $e^{j k_z z}$, la condizione deve valere separatamente per i termini progressivi e regressivi. Definendo i \emph{vettori d'onda} $\mathbf k^\pm := k_x \mathbf u_x + k_y \mathbf u_y \pm k_z \mathbf u_z$ (per i quali $\mathbf k^\pm \cdot \mathbf k^\pm = k^2$), si ha
+    \begin{equation} \label{eq:spectrum-transversality}
+        \mathbf k^+ \cdot \tilde{\mathbf E}^+(k_x, k_y) = 0,
+        \qquad
+        \mathbf k^- \cdot \tilde{\mathbf E}^-(k_x, k_y) = 0
+    \end{equation}
+    Solo due delle tre componenti spettrali sono dunque indipendenti: note le componenti trasverse $(\tilde E_x^\pm, \tilde E_y^\pm)$ (ad esempio dalla trasformata del campo su un piano $z = 0$), la componente longitudinale è univocamente fissata:
+    \[
+        \tilde E_z^\pm(k_x, k_y) = \mp \frac{k_x \tilde E_x^\pm + k_y \tilde E_y^\pm}{k_z}
+    \]
+
+    Sostituendo infine la \eqref{eq:helmholtz-z-sol} nell'antitrasformata \eqref{eq:ifourier-xy}, si ottiene la soluzione generale del campo elettrico come \emph{spettro di onde piane} (o \emph{spettro angolare}):
+    \begin{equation} \label{eq:plane-wave-spectrum-E}
+        \hat{\mathbf E}(\mathbf r, \omega) = \frac{1}{(2\pi)^2} \iint_{\mathbb R^2} \left[\tilde{\mathbf E}^+(k_x, k_y)\, e^{-j\mathbf k^+ \cdot \mathbf r} + \tilde{\mathbf E}^-(k_x, k_y)\, e^{-j\mathbf k^- \cdot \mathbf r}\right] dk_x\,dk_y
+    \end{equation}
+    Il fatto che il prodotto tra il nucleo trasverso $e^{-j(k_x x + k_y y)}$ e la soluzione longitudinale $e^{\mp j k_z z}$ si ricomponga nell'onda piana $e^{-j\mathbf k^\pm \cdot \mathbf r}$ non è fortuito: le funzioni $e^{-j(k_x x + k_y y)}$ sono autofunzioni degli operatori $\partial_x$ e $\partial_y$ (la trasformata $\mathcal F_{x,y}$ diagonalizza il laplaciano trasverso), e l'invarianza per traslazioni anche lungo $z$ fa sì che l'ODE risultante sia a coefficienti costanti ed abbia a sua volta autofunzioni esponenziali $e^{\mp j k_z z}$. Se il mezzo non fosse omogeneo lungo $z$, i modi $(k_x, k_y)$ resterebbero disaccoppiati ma le soluzioni in $z$ non sarebbero più esponenziali, e il campo non si ridurrebbe a una sovrapposizione di onde piane.
+
+    Il campo magnetico segue dalla \eqref{eq:freq-3}: portando l'operatore $\nabla \times$ sotto il segno di integrale, su ciascuna componente spettrale $\nabla$ agisce come moltiplicazione per $-j\mathbf k^\pm$, da cui
+    \begin{equation} \label{eq:plane-wave-spectrum-H}
+        \hat{\mathbf H}(\mathbf r, \omega) = \frac{1}{(2\pi)^2} \iint_{\mathbb R^2} \frac{1}{\omega\mu} \left[\mathbf k^+ \times \tilde{\mathbf E}^+(k_x, k_y)\, e^{-j\mathbf k^+ \cdot \mathbf r} + \mathbf k^- \times \tilde{\mathbf E}^-(k_x, k_y)\, e^{-j\mathbf k^- \cdot \mathbf r}\right] dk_x\,dk_y
+    \end{equation}
+    Anche la \eqref{eq:freq-4} risulta automaticamente soddisfatta: grazie alla \eqref{eq:spectrum-transversality} si ha $\mathbf k^\pm \times (\mathbf k^\pm \times \tilde{\mathbf E}^\pm) = -k^2 \tilde{\mathbf E}^\pm$, e dunque $-j\mathbf k^\pm \times \frac{\mathbf k^\pm \times \tilde{\mathbf E}^\pm}{\omega\mu} = \frac{jk^2}{\omega\mu}\tilde{\mathbf E}^\pm = j\omega\varepsilon\,\tilde{\mathbf E}^\pm$.
+
+    \subsection*{Onda piana elementare e dominio del tempo}
+    Ogni soluzione temperata in spazio omogeneo è quindi sovrapposizione di \emph{onde piane} elementari, che si isolano concentrando lo spettro in un singolo vettore d'onda $\mathbf k_0 = k_{x0}\mathbf u_x + k_{y0}\mathbf u_y + k_{z0}\mathbf u_z$, ovvero ponendo $\tilde{\mathbf E}^+(k_x, k_y) = (2\pi)^2 \mathbf E_0(\omega)\,\delta(k_x - k_{x0})\delta(k_y - k_{y0})$ e $\tilde{\mathbf E}^- = \mathbf 0$:
+    \begin{equation} \label{eq:plane-wave-E}
+        \hat{\mathbf E}(\mathbf r, \omega) = \mathbf E_0(\omega)\, e^{-j \mathbf k_0 \cdot \mathbf r},
+        \qquad
         \hat{\mathbf H}(\mathbf r, \omega) = \frac{1}{\eta}\, \mathbf u_k \times \hat{\mathbf E}(\mathbf r, \omega)
     \end{equation}
-    Anche la \eqref{eq:freq-4} è soddisfatta: da $\mathbf k \cdot \mathbf E_0 = 0$ segue $\mathbf k \times (\mathbf k \times \hat{\mathbf E}) = -k^2 \hat{\mathbf E}$, per cui
-    \[
-        \nabla \times \hat{\mathbf H} = -j \mathbf k \times \hat{\mathbf H} = \frac{j k^2}{\omega\mu}\, \hat{\mathbf E} = j\omega\varepsilon\, \hat{\mathbf E}
-    \]
-    I vettori $\hat{\mathbf E}$, $\hat{\mathbf H}$ e $\mathbf k$ sono quindi mutuamente ortogonali: l'onda piana è \emph{trasversa elettromagnetica} (TEM).
+    dove $\mathbf u_k := \mathbf k_0 / k$ è la direzione di propagazione e $\eta := \sqrt{\frac{\mu}{\varepsilon}}$ è l'\emph{impedenza d'onda} del mezzo (poiché $\frac{k}{\omega\mu} = \sqrt{\frac{\varepsilon}{\mu}} = \frac{1}{\eta}$). In un mezzo senza perdite con $\mathbf k_0$ reale, i fronti a fase costante sono i piani $\mathbf k_0 \cdot \mathbf r = \textnormal{cost.}$ ortogonali a $\mathbf k_0$; inoltre, per la \eqref{eq:spectrum-transversality} e la \eqref{eq:plane-wave-E}, i vettori $\hat{\mathbf E}$, $\hat{\mathbf H}$ e $\mathbf k_0$ sono mutuamente ortogonali: l'onda piana è \emph{trasversa elettromagnetica} (TEM).
 
-    Per tornare nel dominio del tempo, si fissi la direzione di propagazione $\mathbf u_k$ e si supponga il mezzo non dispersivo. Detta $v_f := \frac{1}{\sqrt{\mu\varepsilon}}$ la \emph{velocità di fase}, si ha $\mathbf k(\omega) = \frac{\omega}{v_f} \mathbf u_k$, quindi
-    \[
-        \hat{\mathbf E}(\mathbf r, \omega) = \mathbf E_0(\omega)\, e^{-j\omega \frac{\mathbf u_k \cdot \mathbf r}{v_f}}
-    \]
-    A $\mathbf r$ fissato l'esponenziale è una fase lineare in $\omega$, ovvero un ritardo nel tempo. Detta $\mathbf e_0(t) := \mathcal F_t^{-1}\{\mathbf E_0(\omega)\}(t)$, si ottiene
+    Per tornare nel dominio del tempo, si fissi la direzione $\mathbf u_k$ e si supponga il mezzo non dispersivo. Detta $v_f := \frac{1}{\sqrt{\mu\varepsilon}}$ la \emph{velocità di fase}, si ha $\mathbf k_0(\omega) = \frac{\omega}{v_f}\mathbf u_k$, e l'esponenziale $e^{-j\omega \frac{\mathbf u_k \cdot \mathbf r}{v_f}}$ è una fase lineare in $\omega$, ovvero un ritardo temporale. Posto $\mathbf e_0(t) := \mathcal F_t^{-1}\{\mathbf E_0(\omega)\}(t)$, si ottiene
     \begin{equation} \label{eq:plane-wave-time}
         \mathbf E(\mathbf r, t) = \mathbf e_0\!\left(t - \frac{\mathbf u_k \cdot \mathbf r}{v_f}\right)
     \end{equation}
-    Un'onda piana può quindi avere una forma d'onda qualsiasi, determinata dalla sorgente, che si propaga rigidamente lungo $\mathbf u_k$ con velocità $v_f$.
-
-    Un caso particolare è quello dell'onda \emph{monocromatica} di pulsazione $\omega_0$, il cui spettro è concentrato in $\pm\omega_0$
+    Nel caso particolare dell'onda \emph{monocromatica} di pulsazione $\omega_0$, lo spettro è concentrato in $\pm\omega_0$, $\mathbf E_0(\omega) = \pi\left[\mathbf A\,\delta(\omega - \omega_0) + \mathbf A^*\,\delta(\omega + \omega_0)\right]$, dove $\mathbf A$ è un vettore complesso costante detto \emph{fasore}; antitrasformando e ricordando che $\mathbf k_0(-\omega_0) = -\mathbf k_0(\omega_0)$, si ottiene
     \[
-        \mathbf E_0(\omega) = \pi \left[\mathbf A\, \delta(\omega - \omega_0) + \mathbf A^*\, \delta(\omega + \omega_0)\right]
-    \]
-    dove $\mathbf A$ è un vettore complesso costante, detto \emph{fasore}. Antitrasformando e ricordando che $\mathbf k(-\omega_0) = -\mathbf k(\omega_0)$, con $\mathbf k_0 := \mathbf k(\omega_0)$ si ha
-    \[
-        \mathbf E(\mathbf r, t)
-        = \frac{1}{2} \mathbf A\, e^{j(\omega_0 t - \mathbf k_0 \cdot \mathbf r)} + \frac{1}{2} \mathbf A^* e^{-j(\omega_0 t - \mathbf k_0 \cdot \mathbf r)}
-        = \Re\left\{\mathbf A\, e^{j(\omega_0 t - \mathbf k_0 \cdot \mathbf r)}\right\}
+        \mathbf E(\mathbf r, t) = \Re\left\{\mathbf A\, e^{j(\omega_0 t - \mathbf k_0 \cdot \mathbf r)}\right\}
     \]
 
 
