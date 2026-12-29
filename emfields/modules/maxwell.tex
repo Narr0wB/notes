@@ -136,9 +136,6 @@
 
 
 \section{Soluzione in spazio omogeneo}
-    % Per onda piana si presume un'onda elettromagnetica in cui i fronti a fase costante siano dei piani.
-    % Le onde piane si ottengono come soluzione delle equazioni di maxwell in assenza di sorgenti, infatti si consideri le due equazioni al rotore nel dominio della frequenza
-
     Si considerino le equazioni al rotore di Maxwell nel dominio della frequenza, supponendo di trovarsi in uno spazio omogeneo, isotropo e lineare ed in assenza di sorgenti
     \[
         \begin{aligned}
@@ -219,16 +216,21 @@
     \]
 
     Sostituendo infine la \eqref{eq:helmholtz-z-sol} nell'antitrasformata \eqref{eq:ifourier-xy}, si ottiene la soluzione generale del campo elettrico come \emph{spettro di onde piane} (o \emph{spettro angolare}):
+    \[
+        \hat{\mathbf E}(\mathbf r, \omega) 
+        = \frac{1}{(2\pi)^2} \iint_{\mathbb R^2} \left[\tilde{\mathbf E}^+(k_x, k_y)\, e^{-j k_z z} + \tilde{\mathbf E}^-(k_x, k_y)\, e^{j k_z z} \right] e^{-j (k_x x + k_y y)} \: dk_x dk_y 
+    \]
+
     \begin{equation} \label{eq:plane-wave-spectrum-E}
-        \hat{\mathbf E}(\mathbf r, \omega) = \frac{1}{(2\pi)^2} \iint_{\mathbb R^2} \left[\tilde{\mathbf E}^+(k_x, k_y)\, e^{-j\mathbf k^+ \cdot \mathbf r} + \tilde{\mathbf E}^-(k_x, k_y)\, e^{-j\mathbf k^- \cdot \mathbf r}\right] dk_x\,dk_y
+        = \frac{1}{(2\pi)^2} \iint_{\mathbb R^2} \left[\tilde{\mathbf E}^+(k_x, k_y)\, e^{-j\mathbf k^+ \cdot \mathbf r} + \tilde{\mathbf E}^-(k_x, k_y)\, e^{-j\mathbf k^- \cdot \mathbf r}\right] dk_x\,dk_y
     \end{equation}
-    Il fatto che il prodotto tra il nucleo trasverso $e^{-j(k_x x + k_y y)}$ e la soluzione longitudinale $e^{\mp j k_z z}$ si ricomponga nell'onda piana $e^{-j\mathbf k^\pm \cdot \mathbf r}$ non è fortuito: le funzioni $e^{-j(k_x x + k_y y)}$ sono autofunzioni degli operatori $\partial_x$ e $\partial_y$ (la trasformata $\mathcal F_{x,y}$ diagonalizza il laplaciano trasverso), e l'invarianza per traslazioni anche lungo $z$ fa sì che l'ODE risultante sia a coefficienti costanti ed abbia a sua volta autofunzioni esponenziali $e^{\mp j k_z z}$. Se il mezzo non fosse omogeneo lungo $z$, i modi $(k_x, k_y)$ resterebbero disaccoppiati ma le soluzioni in $z$ non sarebbero più esponenziali, e il campo non si ridurrebbe a una sovrapposizione di onde piane.
+    con $\mathbf k^{\pm} = k_x \hat{\mathbf u_x} + k_y \hat{\mathbf u_y} \pm k_z \hat{\mathbf u_z}$.
+    La soluzione è dunque una sovrapposizione infinita di infinitesime onde piane, con $\tilde{\mathbf E}^{\pm}$ densità spettrale (in $k_x, k_y$) di ampiezza.
 
     Il campo magnetico segue dalla \eqref{eq:freq-3}: portando l'operatore $\nabla \times$ sotto il segno di integrale, su ciascuna componente spettrale $\nabla$ agisce come moltiplicazione per $-j\mathbf k^\pm$, da cui
     \begin{equation} \label{eq:plane-wave-spectrum-H}
         \hat{\mathbf H}(\mathbf r, \omega) = \frac{1}{(2\pi)^2} \iint_{\mathbb R^2} \frac{1}{\omega\mu} \left[\mathbf k^+ \times \tilde{\mathbf E}^+(k_x, k_y)\, e^{-j\mathbf k^+ \cdot \mathbf r} + \mathbf k^- \times \tilde{\mathbf E}^-(k_x, k_y)\, e^{-j\mathbf k^- \cdot \mathbf r}\right] dk_x\,dk_y
     \end{equation}
-    Anche la \eqref{eq:freq-4} risulta automaticamente soddisfatta: grazie alla \eqref{eq:spectrum-transversality} si ha $\mathbf k^\pm \times (\mathbf k^\pm \times \tilde{\mathbf E}^\pm) = -k^2 \tilde{\mathbf E}^\pm$, e dunque $-j\mathbf k^\pm \times \frac{\mathbf k^\pm \times \tilde{\mathbf E}^\pm}{\omega\mu} = \frac{jk^2}{\omega\mu}\tilde{\mathbf E}^\pm = j\omega\varepsilon\,\tilde{\mathbf E}^\pm$.
 
     \subsection*{Onda piana elementare e dominio del tempo}
     Ogni soluzione temperata in spazio omogeneo è quindi sovrapposizione di \emph{onde piane} elementari, che si isolano concentrando lo spettro in un singolo vettore d'onda $\mathbf k_0 = k_{x0}\mathbf u_x + k_{y0}\mathbf u_y + k_{z0}\mathbf u_z$, ovvero ponendo $\tilde{\mathbf E}^+(k_x, k_y) = (2\pi)^2 \mathbf E_0(\omega)\,\delta(k_x - k_{x0})\delta(k_y - k_{y0})$ e $\tilde{\mathbf E}^- = \mathbf 0$:
@@ -360,4 +362,16 @@
 
 \section{Irradiazione in spazio libero}
     Si considerino ora i campi in presenza di sorgenti elettriche $\mathbf J_e, \rho_e$ e magnetiche $\mathbf J_m, \rho_m$.
-    La principale domanda diventa: come è possibile determinare i campi note le sorgenti?
+    La principale domanda è: come determinare i campi note le sorgenti?
+
+    Siano $\mathbf E_e, \mathbf E_m$ soluzioni tali per cui, rispettivamente, $\mathbf J_e = 0, \mathbf J_m = 0$.
+    Per linearità delle soluzioni di Maxwell si ha che $\mathbf E := \mathbf E_e + \mathbf E_m$
+
+    % La soluzione è offerta dalla funzione di Green
+    % \[
+    %     \begin{aligned}
+    %         \hat{\mathbf E}(\mathbf r) &= - j \omega \mu \int_{V} \underline{\underline{\mathbf G}}(\mathbf r - \mathbf r')  \hat{\mathbf J}_e(\mathbf r') \: dV' - \int_{V} \qty[\nabla \times \underline{\underline{\mathbf G}}(\mathbf r - \mathbf r')]  \hat{\mathbf J}_m(\mathbf r') \: dV' \\
+    %         \hat{\mathbf H}(\mathbf r) &= - j \omega \varepsilon \int_{V} \underline{\underline{\mathbf G}}(\mathbf r - \mathbf r') \hat{\mathbf J}_e(\mathbf r') \: dV' + \int_{V} \qty[\nabla \times \underline{\underline{\mathbf G}}(\mathbf r - \mathbf r')]  \hat{\mathbf J}_m(\mathbf r') \: dV' \\
+    %     \end{aligned}
+    % \]
+    % dove $V$ è il volume contenente le sorgenti, $dV' = dx'\,dy'\,dz'$ l'elemento di volume (scalare) attorno al punto sorgente $\mathbf r'$, e $\underline{\underline{\mathbf G}} \in \mathbb C^{3 \times 3}$ una matrice, detta \emph{diade di Green}.
