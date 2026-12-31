@@ -147,3 +147,34 @@
             P_{al, T} \, g_T \, g_R \, \frac{h_T^2 h_R^2}{r^4}
         \]
         Fino a $r = \frac{4 h_T h_R}{\lambda}$, ultimo massimo, la potenza oscilla tra zero e quattro volte quella in spazio libero; molto oltre decade come $\frac{1}{r^4}$ anziché $\frac{1}{r^2}$, e aumenta con l'altezza delle antenne.
+
+
+\section{Schiere di antenne}
+    \begin{definition}[Schiera di antenne]
+        Una \emph{schiera di antenne} è una collezione di antenne identiche ed equiorientate.
+    \end{definition}
+
+    La principale utilità di una schiera di antenne è il poter costruire una nuova antenna equivalente con direzionalità e prestazioni differenti rispetto alle antenne costitutive.
+    In una schiera di antenne uguali aventi identico orientamento il campo (in approssimazione di campo lontano) è dato da
+    \[
+        \hat{\mathbf E}(r, \theta, \varphi) = \hat{\mathbf E}_0(r, \theta, \varphi) F(\theta, \varphi)
+    \]
+    dove $\hat{\mathbf E}_0$ è il campo radiato dal singolo elemento dell'array e $F(\theta, \varphi)$ è detto \emph{fattore di schiera}.
+
+    \subsection{Calcolo del fattore di schiera}
+        Si ipotizzi una identica distribuzione di corrente elettrica, a meno di un coefficiente complesso di alimentazione $I_n$, nelle posizioni $\mathbf r_0, \dots, \mathbf r_{N-1}$. Allora
+        \[
+            \begin{aligned}
+                \hat{\mathbf J}_{e, n}(\mathbf r)   &= \hat{\mathbf J}_{e, 0}(\mathbf r) * I_n \delta(\mathbf r - \mathbf r_n) \\
+                \hat{\mathbf J}_{e, tot}(\mathbf r) &= \sum_{n=0}^{N-1} \hat{\mathbf J}_{e, n}(\mathbf r) = \hat{\mathbf J}_{e, 0}(\mathbf r) * \sum_{n=0}^{N-1} I_n \delta(\mathbf r - \mathbf r_n)
+            \end{aligned}
+        \]
+
+        Dalla formula per il campo elettrico in approssimazione di campo lontano a partire da sorgenti di corrente
+        \[
+            \begin{aligned}
+                \hat{\mathbf E}(r, \theta, \varphi) &\approx -j \frac{Z_0}{2 r \lambda} e^{-j k r} \: \mathbf I_{tr} \: \mathcal{F}_{xyz}\{\hat{\mathbf J}_{e, tot}\}|_{k \mathbf u_r} \\
+                &= -j \frac{Z_0}{2 r \lambda} e^{-j k r} \: \mathbf I_{tr} \: \mathcal{F}_{xyz} \left.\qty{\hat{\mathbf J}_{e, 0}(\mathbf r') * \sum_{n=0}^{N-1} I_n \delta(\mathbf r' - \mathbf r_n)}\right|_{k \mathbf u_r} \\
+                &= -j \frac{Z_0}{2 r \lambda} e^{-j k r} \: \mathbf I_{tr} \: \mathcal{F}_{xyz} \left.\qty{\hat{\mathbf J}_{e, 0}(\mathbf r')} \sum_{n=0}^{N-1} I_n \delta(\mathbf r' - \mathbf r_n)\right|_{k \mathbf u_r} \\
+            \end{aligned}
+        \]
