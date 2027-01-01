@@ -149,6 +149,7 @@
         Fino a $r = \frac{4 h_T h_R}{\lambda}$, ultimo massimo, la potenza oscilla tra zero e quattro volte quella in spazio libero; molto oltre decade come $\frac{1}{r^4}$ anziché $\frac{1}{r^2}$, e aumenta con l'altezza delle antenne.
 
 
+\newpage
 \section{Schiere di antenne}
     \begin{definition}[Schiera di antenne]
         Una \emph{schiera di antenne} è una collezione di antenne identiche ed equiorientate.
@@ -160,6 +161,20 @@
         \hat{\mathbf E}(r, \theta, \varphi) = \hat{\mathbf E}_0(r, \theta, \varphi) F(\theta, \varphi)
     \]
     dove $\hat{\mathbf E}_0$ è il campo radiato dal singolo elemento dell'array e $F(\theta, \varphi)$ è detto \emph{fattore di schiera}.
+
+    \subsection{Approssimazione di campo lontano in presenza di sorgenti}
+        Considerando un'infinitesima quantità di corrente elettrica $\hat{\mathbf J}_e(\mathbf r')\, dV'$ in $\mathbf r'$, il campo sferico irradiato da essa è proporzionale alla sola componente trasversa rispetto alla direzione di osservazione $\mathbf u_r$ (proiettata tramite la diade $\mathbf I_{t,r} = \mathbf I - \mathbf u_r \mathbf u_r$):
+        \[
+            d \hat{\mathbf E}(\mathbf r) \propto \mathbf I_{t,r} \cdot \hat{\mathbf J}_e(\mathbf r') \frac{e^{-j k |\mathbf r - \mathbf r'|}}{|\mathbf r - \mathbf r'|}\: dV'
+        \]
+        Attraverso l'approssimazione di campo lontano $|\mathbf r - \mathbf r'| \approx r$ al denominatore e $|\mathbf r - \mathbf r'| \approx r - \mathbf r' \cdot \mathbf u_r$ nella fase, integrando la densità di corrente si ottiene
+        \[
+            \begin{aligned}
+                \hat{\mathbf E}(\mathbf r) &\propto \iiint_{\mathbb R^3} \mathbf I_{t,r} \cdot \hat{\mathbf J}_e(\mathbf r') \frac{e^{-j k r}}{r} e^{j k \mathbf u_r \cdot \mathbf r'}\, dV' \\
+                &= \frac{e^{-j k r}}{r}\, \mathbf I_{t,r} \cdot \iiint_{\mathbb R^3} \hat{\mathbf J}_e(\mathbf r') e^{j k \mathbf u_r \cdot \mathbf r'}\, dV' \\
+                &= \frac{e^{-j k r}}{r}\, \mathbf I_{t,r} \cdot \left.\mathcal{F}_{xyz} \{\hat{\mathbf J}_e(\mathbf r')\} \right|_{k \mathbf u_r}
+            \end{aligned}
+        \]
 
     \subsection{Calcolo del fattore di schiera}
         Si ipotizzi una identica distribuzione di corrente elettrica, a meno di un coefficiente complesso di alimentazione $I_n$, nelle posizioni $\mathbf r_0, \dots, \mathbf r_{N-1}$. Allora
@@ -173,8 +188,150 @@
         Dalla formula per il campo elettrico in approssimazione di campo lontano a partire da sorgenti di corrente
         \[
             \begin{aligned}
-                \hat{\mathbf E}(r, \theta, \varphi) &\approx -j \frac{Z_0}{2 r \lambda} e^{-j k r} \: \mathbf I_{tr} \: \mathcal{F}_{xyz}\{\hat{\mathbf J}_{e, tot}\}|_{k \mathbf u_r} \\
-                &= -j \frac{Z_0}{2 r \lambda} e^{-j k r} \: \mathbf I_{tr} \: \mathcal{F}_{xyz} \left.\qty{\hat{\mathbf J}_{e, 0}(\mathbf r') * \sum_{n=0}^{N-1} I_n \delta(\mathbf r' - \mathbf r_n)}\right|_{k \mathbf u_r} \\
-                &= -j \frac{Z_0}{2 r \lambda} e^{-j k r} \: \mathbf I_{tr} \: \mathcal{F}_{xyz} \left.\qty{\hat{\mathbf J}_{e, 0}(\mathbf r')} \sum_{n=0}^{N-1} I_n \delta(\mathbf r' - \mathbf r_n)\right|_{k \mathbf u_r} \\
+                \hat{\mathbf E}(r, \theta, \varphi) &\approx -j \frac{Z_0}{2 r \lambda} e^{-j k r} \: \mathbf I_{t,r} \cdot \left.\mathcal{F}_{xyz}\{\hat{\mathbf J}_{e, tot}(\mathbf r')\}\right|_{k \mathbf u_r} \\
+                &= -j \frac{Z_0}{2 r \lambda} e^{-j k r} \: \mathbf I_{t,r} \cdot \left.\mathcal{F}_{xyz} \qty{\hat{\mathbf J}_{e, 0}(\mathbf r') * \sum_{n=0}^{N-1} I_n \delta(\mathbf r' - \mathbf r_n)}\right|_{k \mathbf u_r} \\
+                &= -j \frac{Z_0}{2 r \lambda} e^{-j k r} \: \underbrace{\mathbf I_{t,r} \cdot \left.\mathcal{F}_{xyz} \qty{\hat{\mathbf J}_{e, 0}(\mathbf r')}\right|_{k \mathbf u_r}}_{\mathbf P_{e,0}(\theta, \varphi)} \underbrace{\sum_{n=0}^{N-1} I_n e^{j k \mathbf u_r \cdot \mathbf r_n}}_{F(\theta, \varphi)} \\
+                &= \hat{\mathbf E}_0(r, \theta, \varphi) F(\theta, \varphi)
             \end{aligned}
         \]
+        dove $\mathbf P_{e, 0}(\theta, \varphi)$ è il momento elettrico generalizzato di una singola antenna e $F(\theta, \varphi)$ il fattore di schiera.
+
+
+    \subsection{Schiere lineari equispaziate a sfasamento costante}
+        Si consideri una schiera di $N$ antenne lungo l'asse $z$ distanti $d$ l'una dall'altra e sfasate progressivamente di $\phi$, ovvero
+        \[
+            \mathbf r_n = nd \mathbf u_z, \qquad I_n = I_0 e^{j n \phi}, \qquad 0 \leq n \leq N - 1
+        \]
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[>=latex]
+                % z-axis
+                \draw[->, thick] (0, -0.4) -- (0, 3.8) node[above] {$z$};
+
+                % Array elements
+                \fill (0, 0) circle (2.2pt) node[left=4pt] {$n = 0$};
+                \fill (0, 1.3) circle (2.2pt) node[left=4pt] {$n = 1$};
+                \node at (-0.35, 2.08) {$\vdots$};
+                \fill (0, 2.8) circle (2.2pt) node[left=4pt] {$n = N - 1$};
+
+                % Spacing d
+                \draw[<->] (-1.45, 0) -- node[left] {$d$} (-1.45, 1.3);
+
+                % Parallel far-field rays along u_r (at theta = 45 deg from z)
+                \draw[->, semithick, blue!70!black] (0, 0) -- ++(45:2.6);
+                \draw[->, semithick, blue!70!black] (0, 1.3) -- ++(45:2.6);
+                \draw[->, semithick, blue!70!black] (0, 2.8) -- ++(45:2.6) node[above right] {$\mathbf u_r$};
+
+                % Angle theta from z-axis
+                \draw (0, 2.8) ++(90:0.55) arc (90:45:0.55);
+                \node at (0.28, 3.48) {$\theta$};
+
+                % Wavefront and path-length difference d cos(theta)
+                \draw[dashed, gray!80!black] (0, 1.3) -- (0.65, 0.65);
+                \draw[very thick, red!75!black] (0, 0) -- (0.65, 0.65);
+                \node[red!75!black, below right=1pt] at (0.32, 0.32) {$d\cos\theta$};
+                % Right-angle mark at (0.65, 0.65)
+                \draw[gray!80!black] (0.65, 0.65) ++(135:0.15) -- ++(45:0.15) -- ++(-45:0.15);
+            \end{tikzpicture}
+        \end{figure}
+        Poiché $\mathbf u_r \cdot \mathbf u_z = \cos\theta$, il fattore di schiera dipende solo da $\theta$ (invariante per rotazioni in $\varphi$ attorno all'asse $z$):
+        \[
+            F(\theta, \varphi) = \sum_{n = 0}^{N - 1} I_n e^{j k \mathbf u_r \cdot \mathbf r_n} = \sum_{n = 0}^{N - 1} I_0 e^{j(k n d \cos \theta + n \phi)} = \sum_{n = 0}^{N - 1} I_0 e^{j n \psi}, \qquad \psi = kd \cos \theta + \phi
+        \]
+        \[
+            -kd + \phi \leq \psi \leq kd + \phi
+        \]
+
+        Normalizzando $I_0 = 1$, si ottiene
+        \[
+            F(\theta) 
+            = \sum_{n = 0}^{N - 1} e^{j n \psi} 
+            = \frac{e^{j N \psi} - 1}{e^{j \psi} - 1} 
+            = \frac{e^{j \frac{N \psi}{2}}}{e^{j \frac{\psi}{2}}} \frac{e^{j \frac{N \psi}{2}} - e^{-j \frac{N \psi}{2}}}{e^{j \frac{\psi}{2}} - e^{-j \frac{\psi}{2}}}
+            = e^{j \frac{(N - 1) \psi}{2}} \frac{\sin\qty(\frac{N \psi}{2})}{\sin\qty(\frac{\psi}{2})}
+        \]
+        \[
+            |F(\theta)| = \qty|\frac{\sin\qty(\frac{N \psi}{2})}{\sin\qty(\frac{\psi}{2})}|, \qquad |F_{N}(\theta)| = \frac{1}{N} |F(\theta)|
+        \]
+        Dove $|F_N(\theta)|$ è il fattore di schiera normalizzato. Si osservi la forma del grafico di $|F_N(\psi)|$ (qui per $N = 6$):
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[>=latex, xscale=2.2, yscale=2.6]
+                % Axes
+                \draw[->, thick] (-2.45, 0) -- (2.55, 0) node[right] {$\psi$};
+                \draw[->, thick] (0, -0.1) -- (0, 1.2) node[above] {$|F_N(\psi)|$};
+
+                % Reference line y = 1
+                \draw[dashed, gray!60] (-2.35, 1) -- (2.35, 1);
+                \node[left=2pt, fill=white, inner sep=1pt] at (0, 1) {$1$};
+
+                % Normalized array factor |F_6(u*pi)| = |cos(90u) + cos(270u) + cos(450u)| / 3
+                \draw[thick, domain=-2.35:2.35, samples=480]
+                    plot (\x, {abs(cos(90*\x) + cos(270*\x) + cos(450*\x))/3});
+
+                % Ticks on psi-axis
+                \foreach \x/\lbl in {-2/{$-2\pi$}, -1/{$-\pi$}, 1/{$\pi$}, 2/{$2\pi$}} {
+                    \draw (\x, 0.03) -- (\x, -0.03) node[below] {\lbl};
+                }
+                \node[below left=1pt] at (0, 0) {$0$};
+
+                % First null at 2pi/N (u = 1/3)
+                \draw (0.3333, 0.03) -- (0.3333, -0.03)
+                    node[below] {$\frac{2\pi}{N}$};
+            \end{tikzpicture}
+        \end{figure}
+        $|F_N(\psi)|$ è una funzione pari e periodica di periodo $2\pi$, con massimi principali in $\psi = 2 k \pi$, $N - 1$ nulli e primo nullo in $\psi = \frac{2\pi}{N}$ e $N - 2$ lobi secondari per periodo.
+        Per avere un'idea di come $|F_N(\psi)|$ sia legato a $\theta$, si mappa la \emph{regione visibile} $V_{\theta} = [0, \pi]$ attraverso $\psi(\theta, \phi)$
+        \[
+            V_{\psi} = \psi(V_{\theta}, \phi) = [-kd + \phi, kd + \phi]
+        \]
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[>=latex, xscale=2.2, yscale=2.6]
+                % Shaded visible region V_psi (here kd = 0.9*pi, phi = 0.35*pi -> [-0.55*pi, 1.25*pi])
+                \fill[gray!12] (-0.55, 0) rectangle (1.25, 1.08);
+
+                % Axes
+                \draw[->, thick] (-2.45, 0) -- (2.55, 0) node[right] {$\psi$};
+                \draw[->, thick] (0, -0.1) -- (0, 1.35) node[above] {$|F_N(\psi)|$};
+
+                % Reference line y = 1
+                \draw[dashed, gray!50] (-2.35, 1) -- (2.35, 1);
+                \node[left=2pt, fill=white, inner sep=1pt] at (0, 1) {$1$};
+
+                % Full curve in light gray (non-visible parts)
+                \draw[semithick, gray!55, domain=-2.35:2.35, samples=480]
+                    plot (\x, {abs(cos(90*\x) + cos(270*\x) + cos(450*\x))/3});
+
+                % Visible portion in thick black
+                \draw[very thick, black, domain=-0.55:1.25, samples=220]
+                    plot (\x, {abs(cos(90*\x) + cos(270*\x) + cos(450*\x))/3});
+
+                % Boundaries and center of V_psi
+                \draw[dashed, thick] (-0.55, -0.22) -- (-0.55, 1.08)
+                    node[above] {\small $\theta = \pi$};
+                \draw[dotted, semithick] (0.35, -0.22) -- (0.35, 1.08)
+                    node[above] {\small $\theta = \frac{\pi}{2}$};
+                \draw[dashed, thick] (1.25, -0.22) -- (1.25, 1.08)
+                    node[above] {\small $\theta = 0$};
+
+                % Ticks on psi-axis
+                \foreach \x/\lbl in {-2/{$-2\pi$}, 2/{$2\pi$}} {
+                    \draw (\x, 0.03) -- (\x, -0.03) node[below] {\lbl};
+                }
+                \node[below left=1pt] at (0, 0) {$0$};
+
+                % Interval markers below axis
+                \node[below, font=\footnotesize] at (-0.55, -0.22) {$-kd + \phi$};
+                \node[below, font=\footnotesize] at (0.35, -0.22) {$\phi$};
+                \node[below, font=\footnotesize] at (1.25, -0.22) {$kd + \phi$};
+
+                % Brace for V_psi
+                \draw[decorate, decoration={brace, amplitude=5pt, mirror}]
+                    (-0.55, -0.42) -- (1.25, -0.42)
+                    node[midway, below=6pt] {$V_\psi$ (ampiezza $2kd$)};
+            \end{tikzpicture}
+        \end{figure}
+
+        La parte in nero mostra tutti i possibili valori che il fattore di schiera può assumere al variare di $\theta \in V_{\theta}$.
+        L'immagine $V_\psi = [-kd + \phi,\; kd + \phi]$ è centrata in $\psi = \phi$ ($\theta = \frac{\pi}{2}$) ed ha ampiezza $2kd$.
