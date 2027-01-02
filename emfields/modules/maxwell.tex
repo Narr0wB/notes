@@ -361,17 +361,71 @@
 
 
 \section{Irradiazione in spazio libero}
-    Si considerino ora i campi in presenza di sorgenti elettriche $\mathbf J_e, \rho_e$ e magnetiche $\mathbf J_m, \rho_m$.
-    La principale domanda è: come determinare i campi note le sorgenti?
+    Come si determinano i campi a partire da sorgenti elettriche $\mathbf J_e, \rho_e$ e magnetiche $\mathbf J_m, \rho_m$?
+    Innanzi tutto, sono necessarie solo le densità di corrente $\mathbf J_e$ e $\mathbf J_m$ in quanto, per \Cref{eq:continuity-electric}, \Cref{eq:continuity-magnetic}
+    \[
+        \begin{aligned}
+            \hat{\rho}_e &= - \frac{1}{j \omega} \nabla \cdot \hat{\mathbf J}_e \\
+            \hat{\rho}_m &= - \frac{1}{j \omega} \nabla \cdot \hat{\mathbf J}_m
+        \end{aligned}
+    \]
+    Una determinata distribuzione spaziale di densità di corrente, elettrica o magnetica che sia, individua allora una specifica distribuzione dei campi generata dalla \emph{sorgente}.
+
+    Si considerino le equazioni al rotore nel dominio della frequenza e si applichi la trasformata tripla spaziale $\mathcal{F}_{xyz}$ (con $\nabla \to -j\mathbf k$):
+    \[
+        \begin{aligned}
+            \nabla \times \hat{\mathbf E}(\mathbf r) &= -j \omega \mu \hat{\mathbf H}(\mathbf r) - \hat{\mathbf J}_m(\mathbf r) &&\implies& j \mathbf k \times \bar{\mathbf E}(\mathbf k) &= j \omega \mu \bar{\mathbf H}(\mathbf k) + \bar{\mathbf J}_m(\mathbf k) \\
+            \nabla \times \hat{\mathbf H}(\mathbf r) &= j \omega \varepsilon \hat{\mathbf E}(\mathbf r) + \hat{\mathbf J}_e(\mathbf r) &&\implies& -j \mathbf k \times \bar{\mathbf H}(\mathbf k) &= j \omega \varepsilon \bar{\mathbf E}(\mathbf k) + \bar{\mathbf J}_e(\mathbf k)
+        \end{aligned}
+    \]
+    Il sistema di equazioni ottenuto è rappresentabile nella seguente forma
+    \[
+        \underbrace{\begin{bmatrix}
+            -j\omega\varepsilon\,\mathbf I & -j\mathbf k \times \mathbf I \\
+            j\mathbf k \times \mathbf I & -j\omega\mu\,\mathbf I
+        \end{bmatrix}}_{\mathcal{L}(\mathbf k)}
+        \begin{bmatrix}
+            \bar{\mathbf E}(\mathbf k) \\
+            \bar{\mathbf H}(\mathbf k)
+        \end{bmatrix}
+        =
+        \begin{bmatrix}
+            \bar{\mathbf J}_e(\mathbf k) \\
+            \bar{\mathbf J}_m(\mathbf k)
+        \end{bmatrix}
+        \implies
+        \begin{bmatrix}
+            \bar{\mathbf E} \\
+            \bar{\mathbf H}
+        \end{bmatrix} 
+        = \mathcal{L}(\mathbf k)^{-1} 
+        \begin{bmatrix}
+            \bar{\mathbf J}_e \\
+            \bar{\mathbf J}_m
+        \end{bmatrix}
+    \]
+    L'inversa $\mathcal{L}(\mathbf k)^{-1}$ ha forma
+    \[
+        \mathcal{L}(\mathbf k)^{-1} 
+        = (ad - bc)^{-1} 
+        \begin{bmatrix}
+            d & -b \\
+            -c & a
+        \end{bmatrix}
+    \]
+    e la funzione di Green è definita come
+    \[
+        \mathbf G(\mathbf k) := (ad - bc)^{-1} = \qty[- \omega^2 \varepsilon \mu \mathbf I - (\mathbf k \times \mathbf I)(\mathbf k \times \mathbf I)]^{-1}
+    \]
 
     Siano $(\mathbf E_e, \mathbf H_e), (\mathbf E_m, \mathbf H_m)$ soluzioni tali per cui, rispettivamente, $\mathbf J_m = 0, \mathbf J_e = 0$.
     Per linearità delle soluzioni di Maxwell si ha che $\mathbf E := \mathbf E_e + \mathbf E_m$ è soluzione anch'essa, e per dualità una volta trovata una soluzione per $\mathbf E$ la soluzione per $\mathbf H$ è ottenibile in maniera triviale.
 
-    Si cominci con la soluzione $\mathbf E_e$, nel dominio di Fourier
+    Si cominci con la soluzione $\mathbf E_e$ nel dominio di Fourier:
     \[
         \begin{aligned}
-            \nabla \times \hat{\mathbf E}_e &= -j \omega \mu \hat{\mathbf H}_e \\
-            \nabla \times \hat{\mathbf H}_e &= j \omega \varepsilon \hat{\mathbf E}_e  + \hat{\mathbf J}_e \\
+            \nabla \times \hat{\mathbf E}_e &= -j \omega \mu \hat{\mathbf H}_e &&\implies& j \mathbf k \times \bar{\mathbf E}_e &= j \omega \mu \bar{\mathbf H}_e \\
+            \nabla \times \hat{\mathbf H}_e &= j \omega \varepsilon \hat{\mathbf E}_e + \hat{\mathbf J}_e &&\implies& -j \mathbf k \times \bar{\mathbf H}_e &= j \omega \varepsilon \bar{\mathbf E}_e + \bar{\mathbf J}_e
         \end{aligned}
     \]
 

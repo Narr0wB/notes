@@ -1,0 +1,49 @@
+% Figura precompilata: dopo ogni modifica eseguire `make` in questa cartella
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[>=latex, xscale=2.2, yscale=2.6]
+    % Shaded visible region V_psi (here kd = 0.9*pi, phi = 0.35*pi -> [-0.55*pi, 1.25*pi])
+    \fill[gray!12] (-0.55, 0) rectangle (1.25, 1.08);
+
+    % Axes
+    \draw[->, thick] (-2.45, 0) -- (2.55, 0) node[right] {$\psi$};
+    \draw[->, thick] (0, -0.1) -- (0, 1.35) node[above] {$|F_N(\psi)|$};
+
+    % Reference line y = 1
+    \draw[dashed, gray!50] (-2.35, 1) -- (2.35, 1);
+    \node[left=2pt, fill=white, inner sep=1pt] at (0, 1) {$1$};
+
+    % Full curve in light gray (non-visible parts)
+    \draw[semithick, gray!55, domain=-2.35:2.35, samples=480]
+        plot (\x, {abs(cos(90*\x) + cos(270*\x) + cos(450*\x))/3});
+
+    % Visible portion in thick black
+    \draw[very thick, black, domain=-0.55:1.25, samples=220]
+        plot (\x, {abs(cos(90*\x) + cos(270*\x) + cos(450*\x))/3});
+
+    % Boundaries and center of V_psi
+    \draw[dashed, thick] (-0.55, -0.22) -- (-0.55, 1.08)
+        node[above] {\small $\theta = \pi$};
+    \draw[dotted, semithick] (0.35, -0.22) -- (0.35, 1.08)
+        node[above] {\small $\theta = \frac{\pi}{2}$};
+    \draw[dashed, thick] (1.25, -0.22) -- (1.25, 1.08)
+        node[above] {\small $\theta = 0$};
+
+    % Ticks on psi-axis
+    \foreach \x/\lbl in {-2/{$-2\pi$}, 2/{$2\pi$}} {
+        \draw (\x, 0.03) -- (\x, -0.03) node[below] {\lbl};
+    }
+    \node[below left=1pt] at (0, 0) {$0$};
+
+    % Interval markers below axis
+    \node[below, font=\footnotesize] at (-0.55, -0.22) {$-kd + \phi$};
+    \node[below, font=\footnotesize] at (0.35, -0.22) {$\phi$};
+    \node[below, font=\footnotesize] at (1.25, -0.22) {$kd + \phi$};
+
+    % Brace for V_psi
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror}]
+        (-0.55, -0.42) -- (1.25, -0.42)
+        node[midway, below=6pt] {$V_\psi$ (ampiezza $2kd$)};
+\end{tikzpicture}
+\end{document}
