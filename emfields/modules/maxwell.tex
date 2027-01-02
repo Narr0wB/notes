@@ -404,7 +404,7 @@
             \bar{\mathbf J}_m
         \end{bmatrix}
     \]
-    L'inversa $\mathcal{L}(\mathbf k)^{-1}$ ha forma
+    Dove $\mathbf I$ è l'operatore diadico identità e $\mathbf k \times \mathbf I$ è l'operatore diadico vettoriale che corrisponde a, dato un vettore $\mathbf v$, proiettare $\mathbf v$ sul piano perpendicolare a $\mathbf k$, ruotare tale proiezione di 90 gradi rispetto a $\mathbf k$ secondo la regola della mano destra, e scalare il risultato finale di $|\mathbf k|$. L'inversa $\mathcal{L}(\mathbf k)^{-1}$ ha forma
     \[
         \mathcal{L}(\mathbf k)^{-1} 
         = (ad - bc)^{-1} 
@@ -417,17 +417,96 @@
     \[
         \mathbf G(\mathbf k) := (ad - bc)^{-1} = \qty[- \omega^2 \varepsilon \mu \mathbf I - (\mathbf k \times \mathbf I)(\mathbf k \times \mathbf I)]^{-1}
     \]
+    dalla definizione di $\mathbf k \times \mathbf I$, applicando tale operatore due volte equivale a proiettare un vettore sul piano perpendicolare a $\mathbf k$, ruotare tale proiezione di 180 gradi rispetto a $\mathbf k$ (quindi moltiplicare per $-1$), e scalarla di $|\mathbf k|^2$, ovvero
+    \[
+        \mathbf G(\mathbf k) = \qty[- k_0^2 \mathbf I + k^2 (\mathbf I - \mathbf{\hat k \hat k})]^{-1} = \qty[(k^2 - k_0^2) \mathbf I - k^2 \mathbf{\hat k \hat k}]^{-1}
+    \]
+    dove $k_0^2 = \omega^2 \varepsilon \mu$, $k = |\mathbf k|$ e $\mathbf{\hat k}$ è il versore di $\mathbf k$. L'operatore $\mathbf{\hat k \hat k}$ equivale a $(\mathbf{\hat k} \cdot \mathbf v)\mathbf{\hat k}$ su un generico vettore $\mathbf v$.
 
-    Siano $(\mathbf E_e, \mathbf H_e), (\mathbf E_m, \mathbf H_m)$ soluzioni tali per cui, rispettivamente, $\mathbf J_m = 0, \mathbf J_e = 0$.
-    Per linearità delle soluzioni di Maxwell si ha che $\mathbf E := \mathbf E_e + \mathbf E_m$ è soluzione anch'essa, e per dualità una volta trovata una soluzione per $\mathbf E$ la soluzione per $\mathbf H$ è ottenibile in maniera triviale.
+    Per calcolare l'inversa in modo indipendente dalle coordinate, si fissi $\mathbf k \neq \mathbf 0$ e si introducano i due proiettori ortogonali sulla retta parallela a $\mathbf k$ e sul piano ad esso ortogonale:
+    \[
+        \mathbf P_\parallel := \mathbf{\hat k \hat k}, \qquad \mathbf P_\perp := \mathbf I - \mathbf{\hat k \hat k}
+    \]
+    Poiché $\mathbf{\hat k} \cdot \mathbf{\hat k} = 1$, tali operatori soddisfano le identità
+    \[
+        \mathbf P_\parallel + \mathbf P_\perp = \mathbf I,
+        \qquad
+        \mathbf P_\parallel^2 = \mathbf P_\parallel,
+        \qquad
+        \mathbf P_\perp^2 = \mathbf P_\perp,
+        \qquad
+        \mathbf P_\parallel \mathbf P_\perp = \mathbf P_\perp \mathbf P_\parallel = \mathbf 0
+    \]
+    Detto $\mathbf M(\mathbf k) := (k^2 - k_0^2) \mathbf I - k^2 \mathbf{\hat k \hat k}$ l'operatore da invertire, sostituendo $\mathbf I = \mathbf P_\parallel + \mathbf P_\perp$ si ottiene
+    \[
+        \mathbf M(\mathbf k) = (k^2 - k_0^2)(\mathbf P_\parallel + \mathbf P_\perp) - k^2 \mathbf P_\parallel = -k_0^2 \mathbf P_\parallel + (k^2 - k_0^2) \mathbf P_\perp
+    \]
+    Per $k_0 \neq 0$ e $k \neq k_0$, si verifica allora direttamente che
+    \[
+        \mathbf G(\mathbf k) = -\frac{1}{k_0^2}\, \mathbf P_\parallel + \frac{1}{k^2 - k_0^2}\, \mathbf P_\perp
+        = -\frac{1}{k_0^2}\, \mathbf{\hat k \hat k} + \frac{1}{k^2 - k_0^2}\, (\mathbf I - \mathbf{\hat k \hat k})
+        = \frac{1}{k^2 - k_0^2} \, \qty[\mathbf I - \frac{k^2}{k_0^2} \mathbf{\hat k \hat k}]
+    \]
+    Infatti, i termini misti si annullano e si ha
+    \[
+        \mathbf M(\mathbf k)\,\mathbf G(\mathbf k)
+        = (-k_0^2)\!\left(-\frac{1}{k_0^2}\right)\mathbf P_\parallel^2 + (k^2 - k_0^2)\!\left(\frac{1}{k^2 - k_0^2}\right)\mathbf P_\perp^2
+        = \mathbf P_\parallel + \mathbf P_\perp = \mathbf I
+    \]
+    e analogamente $\mathbf G(\mathbf k)\,\mathbf M(\mathbf k) = \mathbf I$ per commutatività dei proiettori. Per unicità dell'inversa, $\mathbf G(\mathbf k) = \mathbf M(\mathbf k)^{-1}$.
+    Ricordando che $\mathbf{\hat k \hat k} = \frac{\mathbf {kk}}{k^2}$ e che $(-j)^2 = -1$, si ottiene
+    \[
+        \mathbf G(\mathbf k) = \qty[\mathbf I + \frac{k^2}{k_0^2} \frac{(-j \mathbf k) (-j \mathbf k)}{k^2}] \frac{1}{k^2 - k_0^2} 
+        \rightarrow 
+        \mathbf G(\mathbf r) = \qty[\mathbf I + \frac{\nabla \nabla}{k_0^2}] \varphi(\mathbf r)
+    \]
 
-    Si cominci con la soluzione $\mathbf E_e$ nel dominio di Fourier:
+    Tornando al sistema, si ottiene
+    \[
+        \begin{bmatrix}
+            \bar{\mathbf E}(\mathbf k) \\
+            \bar{\mathbf H}(\mathbf k)
+        \end{bmatrix}
+        = \mathcal{L}(\mathbf k)^{-1}
+        \begin{bmatrix}
+            \bar{\mathbf J}_e(\mathbf k) \\
+            \bar{\mathbf J}_m(\mathbf k)
+        \end{bmatrix}
+        = \mathbf G(\mathbf k)
+        \begin{bmatrix}
+            -j \omega \mu\,\mathbf I & j \mathbf k \times \mathbf I \\
+            -j \mathbf k \times \mathbf I & -j \omega \varepsilon\,\mathbf I
+        \end{bmatrix}
+        \begin{bmatrix}
+            \bar{\mathbf J}_e(\mathbf k) \\
+            \bar{\mathbf J}_m(\mathbf k)
+        \end{bmatrix}
+    \]
+    da cui, esplicitando le due equazioni,
     \[
         \begin{aligned}
-            \nabla \times \hat{\mathbf E}_e &= -j \omega \mu \hat{\mathbf H}_e &&\implies& j \mathbf k \times \bar{\mathbf E}_e &= j \omega \mu \bar{\mathbf H}_e \\
-            \nabla \times \hat{\mathbf H}_e &= j \omega \varepsilon \hat{\mathbf E}_e + \hat{\mathbf J}_e &&\implies& -j \mathbf k \times \bar{\mathbf H}_e &= j \omega \varepsilon \bar{\mathbf E}_e + \bar{\mathbf J}_e
+            \bar{\mathbf E}(\mathbf k) &= -j \omega \mu\,\mathbf G(\mathbf k)\,\bar{\mathbf J}_e(\mathbf k) + j \mathbf k \times \mathbf G(\mathbf k)\,\bar{\mathbf J}_m(\mathbf k) \\
+            \bar{\mathbf H}(\mathbf k) &= -j \mathbf k \times \mathbf G(\mathbf k)\,\bar{\mathbf J}_e(\mathbf k) - j \omega \varepsilon\,\mathbf G(\mathbf k)\,\bar{\mathbf J}_m(\mathbf k)
         \end{aligned}
     \]
+    Antitrasformando secondo $\mathcal{F}_{xyz}$
+    \[
+        \begin{aligned}
+            \hat{\mathbf E}(\mathbf r) &= -j \omega \mu\,\mathbf G(\mathbf r) * \hat{\mathbf J}_e(\mathbf r) - \nabla \times \mathbf G(\mathbf r) * \hat{\mathbf J}_m(\mathbf r) \\
+            \hat{\mathbf H}(\mathbf r) &= \nabla \times \mathbf G(\mathbf r) * \hat{\mathbf J}_e(\mathbf r) - j \omega \varepsilon\,\mathbf G(\mathbf r) * \hat{\mathbf J}_m(\mathbf r)
+        \end{aligned}
+    \]
+
+    % Siano $(\mathbf E_e, \mathbf H_e), (\mathbf E_m, \mathbf H_m)$ soluzioni tali per cui, rispettivamente, $\mathbf J_m = 0, \mathbf J_e = 0$.
+    % Per linearità delle soluzioni di Maxwell si ha che $\mathbf E := \mathbf E_e + \mathbf E_m$ è soluzione anch'essa, e per dualità una volta trovata una soluzione per $\mathbf E$ la soluzione per $\mathbf H$ è ottenibile in maniera triviale.
+
+    % Si cominci con la soluzione $\mathbf E_e$ nel dominio di Fourier:
+    % \[
+    %     \begin{aligned}
+    %         \nabla \times \hat{\mathbf E}_e &= -j \omega \mu \hat{\mathbf H}_e &&\implies& j \mathbf k \times \bar{\mathbf E}_e &= j \omega \mu \bar{\mathbf H}_e \\
+    %         \nabla \times \hat{\mathbf H}_e &= j \omega \varepsilon \hat{\mathbf E}_e + \hat{\mathbf J}_e &&\implies& -j \mathbf k \times \bar{\mathbf H}_e &= j \omega \varepsilon \bar{\mathbf E}_e + \bar{\mathbf J}_e
+    %     \end{aligned}
+    % \]
 
     % La soluzione è offerta dalla funzione di Green
     % \[
